@@ -95,7 +95,7 @@ export function AccountMenu() {
   }, []);
 
   return (
-    <div ref={menuRef} className="relative z-50">
+    <div ref={menuRef} className="relative z-30">
       <button
         type="button"
         aria-label="حساب کاربری"
