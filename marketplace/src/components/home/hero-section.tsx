@@ -32,7 +32,7 @@ export function HeroSection() {
       className="mx-auto w-full max-w-[1580px] px-4 pb-8 pt-5 sm:px-6 sm:pb-10 sm:pt-7 lg:px-8 lg:pb-12 lg:pt-8"
       dir="rtl"
     >
-      {/* در RTL، کارت اصلی اولین ستون و در سمت راست است */}
+      <style jsx>{`\n        @keyframes heroSlideEnter {\n          from { opacity: 0; transform: translateY(10px); filter: blur(3px); }\n          to { opacity: 1; transform: translateY(0); filter: blur(0); }\n        }\n        .hero-slide-copy { animation: heroSlideEnter 650ms cubic-bezier(0.22, 1, 0.36, 1) both; }\n        @media (prefers-reduced-motion: reduce) {\n          .hero-slide-copy { animation: none; }\n        }\n      `}</style>\n\n      {/* در RTL، کارت اصلی اولین ستون و در سمت راست است */}
       <div className="grid grid-cols-1 gap-4 md:grid-cols-[minmax(0,2.45fr)_minmax(0,1fr)] md:gap-5 lg:gap-6">
         {/* اسلایدر اصلی؛ شش اسلاید فعلاً با محتوای یکسان */}
         <div
@@ -43,7 +43,7 @@ export function HeroSection() {
           <div className="absolute inset-0 -z-10 bg-[linear-gradient(115deg,#30394A_0%,#202938_62%,#1F2734_100%)]" />
 
           {/* تصویر آیفون با اندازه طبیعی و بدون کشیده شدن به تمام عرض */}
-          <div className="pointer-events-none absolute bottom-0 left-0 z-0 h-[88%] w-[56%] sm:h-[96%] sm:w-[55%] md:h-[104%] md:w-[54%]">
+          <div className="pointer-events-none absolute bottom-0 left-0 z-30 h-[88%] w-[56%] sm:h-[96%] sm:w-[55%] md:h-[104%] md:w-[54%]">
             <Image
               src="/images/home/herro/iphone_18.jpg"
               alt="گوشی هوشمند"
@@ -55,7 +55,7 @@ export function HeroSection() {
           </div>
 
           {/* محتوای متنی اسلاید */}
-          <div className="relative z-10 ml-auto flex w-full flex-col items-start px-5 pt-8 text-right sm:px-8 sm:pt-10 md:w-[54%] md:px-6 md:pt-10 lg:px-9 lg:pt-12">
+          <div key={slide.id} className="hero-slide-copy relative z-10 ml-auto flex w-full flex-col items-start px-5 pt-8 text-right sm:px-8 sm:pt-10 md:w-[54%] md:px-6 md:pt-10 lg:px-9 lg:pt-12">
             <p className="text-[10px] font-medium text-white/75 sm:text-[11px]">
               {slide.eyebrow}
             </p>
@@ -84,7 +84,7 @@ export function HeroSection() {
           </div>
 
           {/* نشانگر شش اسلاید */}
-          <div className="absolute bottom-[108px] right-5 z-30 flex items-center gap-1.5 sm:bottom-[116px] sm:right-7" dir="ltr">
+          <div className="absolute left-4 top-4 z-40 flex items-center gap-1.5 rounded-full border border-white/20 bg-white/10 px-3 py-2 shadow-lg backdrop-blur-xl sm:left-6 sm:top-5 sm:px-3.5 sm:py-2.5" dir="ltr">
             {heroSlides.map((item, index) => (
               <button
                 key={item.id}
@@ -92,7 +92,7 @@ export function HeroSection() {
                 aria-label={`رفتن به اسلاید ${index + 1}`}
                 aria-current={activeSlide === index ? "true" : undefined}
                 onClick={() => setActiveSlide(index)}
-                className={`h-1.5 rounded-full transition-all duration-300 ${
+                className={`h-1.5 rounded-full transition-all duration-500 ${
                   activeSlide === index
                     ? "w-6 bg-white"
                     : "w-1.5 bg-white/45 hover:bg-white/80"
