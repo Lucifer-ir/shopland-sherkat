@@ -32,7 +32,33 @@ export function HeroSection() {
       className="mx-auto w-full max-w-[1580px] px-4 pb-8 pt-5 sm:px-6 sm:pb-10 sm:pt-7 lg:px-8 lg:pb-12 lg:pt-8"
       dir="rtl"
     >
-      <style jsx>{`\n        @keyframes heroSlideEnter {\n          from { opacity: 0; transform: translateY(10px); filter: blur(3px); }\n          to { opacity: 1; transform: translateY(0); filter: blur(0); }\n        }\n        .hero-slide-copy { animation: heroSlideEnter 650ms cubic-bezier(0.22, 1, 0.36, 1) both; }\n        @media (prefers-reduced-motion: reduce) {\n          .hero-slide-copy { animation: none; }\n        }\n      `}</style>\n\n      {/* در RTL، کارت اصلی اولین ستون و در سمت راست است */}
+      <style jsx>{`
+        @keyframes heroSlideEnter {
+          from {
+            opacity: 0;
+            transform: translate3d(0, 18px, 0);
+            filter: blur(5px);
+          }
+          to {
+            opacity: 1;
+            transform: translate3d(0, 0, 0);
+            filter: blur(0);
+          }
+        }
+
+        .hero-slide-copy {
+          animation: heroSlideEnter 700ms cubic-bezier(0.22, 1, 0.36, 1) both;
+          will-change: opacity, transform, filter;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+          .hero-slide-copy {
+            animation: none;
+          }
+        }
+      `}</style>
+
+      {/* در RTL، کارت اصلی اولین ستون و در سمت راست است */}
       <div className="grid grid-cols-1 gap-4 md:grid-cols-[minmax(0,2.45fr)_minmax(0,1fr)] md:gap-5 lg:gap-6">
         {/* اسلایدر اصلی؛ شش اسلاید فعلاً با محتوای یکسان */}
         <div
