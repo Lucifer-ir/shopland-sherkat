@@ -159,7 +159,7 @@ export function HeroSection() {
             fill
             priority
             sizes="(max-width: 767px) 100vw, 30vw"
-            className="watch-image-enter object-contain object-bottom p-0 md:object-cover md:object-center transition-transform duration-700 group-hover:scale-[1.015]"
+            className="watch-image-enter object-contain object-left-bottom p-0 md:object-cover md:object-center transition-transform duration-700 group-hover:scale-[1.015]"
           />
 
           <div className="pointer-events-none absolute inset-0 z-[1] bg-gradient-to-b from-[#F4F6F8]/95 via-transparent to-transparent" />
