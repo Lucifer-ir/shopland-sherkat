@@ -1,19 +1,111 @@
+"use client";
+
 import Image from "next/image";
 import Link from "next/link";
+import { useEffect, useState } from "react";
 import { ArrowLeft, BadgeCheck, ShieldCheck } from "lucide-react";
 
+const heroSlides = Array.from({ length: 6 }, (_, index) => ({
+  id: index + 1,
+  eyebrow: "هر چیزی که به دنبالش هستی، همینجاست!",
+  title: "خرید به‌روزترین گوشی‌ها،",
+  description:
+    "از جدیدترین محصولات دیجیتال تا لوازم خانگی، پوشاک و سبک زندگی؛ هر چیزی که نیاز داری را چند کلیک پیدا کن.",
+}));
+
 export function HeroSection() {
+  const [activeSlide, setActiveSlide] = useState(0);
+
+  useEffect(() => {
+    const timer = window.setInterval(() => {
+      setActiveSlide((current) => (current + 1) % heroSlides.length);
+    }, 5000);
+
+    return () => window.clearInterval(timer);
+  }, []);
+
+  const slide = heroSlides[activeSlide];
+
   return (
     <section
       aria-label="پیشنهادهای ویژه لودو"
       className="mx-auto w-full max-w-[1580px] px-4 pb-8 pt-5 sm:px-6 sm:pb-10 sm:pt-7 lg:px-8 lg:pb-12 lg:pt-8"
       dir="rtl"
     >
-      <div className="grid grid-cols-1 gap-4 md:grid-cols-[minmax(0,1fr)_minmax(0,2.45fr)] md:gap-5 lg:gap-6">
-        {/* کارت ساعت در سمت چپ در دسکتاپ */}
+      {/* در RTL، کارت اصلی اولین ستون و در سمت راست است */}
+      <div className="grid grid-cols-1 gap-4 md:grid-cols-[minmax(0,2.45fr)_minmax(0,1fr)] md:gap-5 lg:gap-6">
+        {/* اسلایدر اصلی؛ شش اسلاید فعلاً با محتوای یکسان */}
+        <div
+          className="relative isolate order-1 h-[400px] overflow-hidden rounded-[22px] bg-[#222B3A] text-white"
+          aria-roledescription="carousel"
+          aria-label="اسلایدهای ویژه"
+        >
+          <div className="absolute inset-0 -z-10 bg-[linear-gradient(115deg,#30394A_0%,#202938_62%,#1F2734_100%)]" />
+
+          {/* تصویر آیفون با اندازه طبیعی و بدون کشیده شدن به تمام عرض */}
+          <div className="pointer-events-none absolute bottom-0 left-0 z-0 h-[88%] w-[56%] sm:h-[96%] sm:w-[55%] md:h-[104%] md:w-[54%]">
+            <Image
+              src="/images/home/herro/iphone_18.jpg"
+              alt="گوشی هوشمند"
+              fill
+              priority
+              sizes="(max-width: 767px) 56vw, 54vw"
+              className="object-contain object-bottom"
+            />
+          </div>
+
+          {/* محتوای متنی اسلاید */}
+          <div className="relative z-10 ml-auto flex w-full flex-col items-start px-5 pt-8 text-right sm:px-8 sm:pt-10 md:w-[54%] md:px-6 md:pt-10 lg:px-9 lg:pt-12">
+            <p className="text-[10px] font-medium text-white/75 sm:text-[11px]">
+              {slide.eyebrow}
+            </p>
+            <h1 className="mt-3 text-[23px] font-black leading-[1.7] tracking-tight sm:text-[27px] md:text-[24px] lg:text-[29px]">
+              {slide.title}
+            </h1>
+            <p className="mt-2 max-w-[490px] text-[11px] leading-7 text-white/75 sm:text-[12px] sm:leading-8 md:text-[11px] lg:text-[12px]">
+              {slide.description}
+            </p>
+          </div>
+
+          {/* باکس ضمانت تمام‌عرض در پایین بنر */}
+          <div className="absolute bottom-4 left-4 right-4 z-20 flex min-h-[76px] items-center gap-3 rounded-xl bg-white px-4 py-3 text-[#263746] sm:bottom-5 sm:left-6 sm:right-6 sm:min-h-[82px] sm:px-5 md:bottom-5 md:left-7 md:right-7 lg:left-8 lg:right-8">
+            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#F0F7FC] text-[#398BC5]">
+              <ShieldCheck size={18} strokeWidth={1.8} />
+            </span>
+            <div className="min-w-0 flex-1 text-right">
+              <h2 className="text-[11px] font-bold leading-6 sm:text-[12px]">
+                ضمانت اصالت و اورجینال بودن
+              </h2>
+              <p className="mt-0.5 text-[10px] leading-5 text-[#7B858F] sm:text-[11px]">
+                تضمین اصالت و کیفیت کالا، با خیالی آسوده از فروشنده معتبر خرید کنید.
+              </p>
+            </div>
+            <BadgeCheck className="shrink-0 text-[#398BC5]" size={17} />
+          </div>
+
+          {/* نشانگر شش اسلاید */}
+          <div className="absolute bottom-[108px] right-5 z-30 flex items-center gap-1.5 sm:bottom-[116px] sm:right-7" dir="ltr">
+            {heroSlides.map((item, index) => (
+              <button
+                key={item.id}
+                type="button"
+                aria-label={`رفتن به اسلاید ${index + 1}`}
+                aria-current={activeSlide === index ? "true" : undefined}
+                onClick={() => setActiveSlide(index)}
+                className={`h-1.5 rounded-full transition-all duration-300 ${
+                  activeSlide === index
+                    ? "w-6 bg-white"
+                    : "w-1.5 bg-white/45 hover:bg-white/80"
+                }`}
+              />
+            ))}
+          </div>
+        </div>
+
+        {/* کارت ساعت در سمت چپ */}
         <Link
           href="/shops"
-          className="group relative order-1 h-[400px] overflow-hidden rounded-[22px] bg-[#F4F6F8] md:h-[400px]"
+          className="group relative order-2 h-[400px] overflow-hidden rounded-[22px] bg-[#F4F6F8]"
         >
           <Image
             src="/images/home/herro/whatch.jpg"
@@ -39,51 +131,6 @@ export function HeroSection() {
             </span>
           </div>
         </Link>
-
-        {/* بنر اصلی آیفون در سمت راست؛ تصویر تمام‌عرض و پشت باکس ضمانت */}
-        <div className="relative isolate order-2 h-[400px] overflow-hidden rounded-[22px] bg-[#222B3A] text-white">
-          <div className="absolute inset-0 -z-10 bg-[linear-gradient(115deg,#30394A_0%,#202938_62%,#1F2734_100%)]" />
-
-          <div className="pointer-events-none absolute inset-0 z-0">
-            <Image
-              src="/images/home/herro/iphone_18.jpg"
-              alt="گوشی هوشمند"
-              fill
-              priority
-              sizes="(max-width: 767px) 100vw, 70vw"
-              className="object-cover object-left"
-            />
-            <div className="absolute inset-0 bg-gradient-to-l from-[#202938] via-[#202938]/90 to-transparent md:from-[#202938] md:via-[#202938]/75 md:to-transparent" />
-          </div>
-
-          <div className="relative z-10 ml-auto flex w-full flex-col items-start px-5 pt-8 text-right sm:px-8 sm:pt-10 md:w-[54%] md:px-6 md:pt-10 lg:w-[53%] lg:px-9 lg:pt-12">
-            <p className="text-[10px] font-medium text-white/75 sm:text-[11px]">
-              هر چیزی که به دنبالش هستی، همینجاست!
-            </p>
-            <h1 className="mt-3 text-[23px] font-black leading-[1.7] tracking-tight sm:text-[27px] md:text-[24px] lg:text-[29px]">
-              خرید به‌روزترین گوشی‌ها،
-            </h1>
-            <p className="mt-2 max-w-[490px] text-[11px] leading-7 text-white/75 sm:text-[12px] sm:leading-8 md:text-[11px] lg:text-[12px]">
-              از جدیدترین محصولات دیجیتال تا لوازم خانگی، پوشاک و سبک زندگی؛ هر چیزی که نیاز داری را چند کلیک پیدا کن.
-            </p>
-          </div>
-
-          {/* باکس ضمانت روی تصویر قرار می‌گیرد */}
-          <div className="absolute bottom-5 right-4 z-20 flex w-[calc(100%-2rem)] items-start gap-3 rounded-xl bg-white px-4 py-4 text-[#263746] sm:bottom-7 sm:right-7 sm:w-[65%] sm:px-5 sm:py-5 md:bottom-6 md:right-auto md:left-6 md:w-[58%] lg:bottom-7 lg:left-8 lg:px-5 lg:py-5">
-            <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#F0F7FC] text-[#398BC5]">
-              <ShieldCheck size={18} strokeWidth={1.8} />
-            </span>
-            <div className="min-w-0">
-              <h2 className="text-[11px] font-bold leading-6 sm:text-[12px]">
-                ضمانت اصالت و اورجینال بودن
-              </h2>
-              <p className="mt-1 text-[10px] leading-6 text-[#7B858F] sm:text-[11px]">
-                تضمین اصالت و کیفیت کالا، با خیالی آسوده از فروشنده معتبر خرید کنید.
-              </p>
-            </div>
-            <BadgeCheck className="mr-auto mt-1 hidden shrink-0 text-[#398BC5] sm:block" size={16} />
-          </div>
-        </div>
       </div>
     </section>
   );
