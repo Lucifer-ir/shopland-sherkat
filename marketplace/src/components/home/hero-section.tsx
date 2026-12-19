@@ -82,7 +82,7 @@ export function HeroSection() {
       <div className="grid grid-cols-1 gap-4 md:grid-cols-[minmax(0,2.45fr)_minmax(0,1fr)] md:gap-5 lg:gap-6">
         {/* اسلایدر اصلی */}
         <div
-          className="relative isolate order-1 h-[400px] overflow-hidden rounded-[22px] bg-[#222B3A] text-white"
+          className="relative isolate order-1 h-[360px] overflow-hidden rounded-[20px] bg-[#222B3A] text-white md:h-[400px] md:rounded-[22px]"
           aria-roledescription="carousel"
           aria-label="اسلایدهای ویژه"
         >
@@ -90,7 +90,7 @@ export function HeroSection() {
 
           {/* تنها یک لایه اسلاید در هر لحظه؛ عناصر با فاصله زمانی وارد می‌شوند */}
           <div key={slide.id} className="absolute inset-0">
-            <div className="hero-image-enter pointer-events-none absolute bottom-0 left-0 z-30 h-[72%] w-[56%] sm:h-[78%] sm:w-[55%] md:h-[82%] md:w-[54%]">
+            <div className="hero-image-enter pointer-events-none absolute bottom-0 left-[-3%] z-30 h-[57%] w-[76%] sm:left-0 sm:h-[64%] sm:w-[68%] md:left-0 md:h-[82%] md:w-[54%]">
               <Image
                 src="/images/home/herro/iphone_18.png"
                 alt="گوشی هوشمند"
@@ -101,31 +101,31 @@ export function HeroSection() {
               />
             </div>
 
-            <div className="hero-text-enter relative z-10 ml-auto flex w-full flex-col items-start px-5 pt-8 text-right sm:px-8 sm:pt-10 md:w-[54%] md:px-6 md:pt-10 lg:px-9 lg:pt-12">
-              <p className="text-[10px] font-medium text-white/75 sm:text-[11px]">
+            <div className="hero-text-enter relative z-10 ml-auto flex w-full flex-col items-start px-4 pt-7 text-right sm:px-6 sm:pt-8 md:w-[54%] md:px-6 md:pt-10 lg:px-9 lg:pt-12">
+              <p className="max-w-[72%] text-[9px] font-medium leading-4 text-white/75 sm:max-w-none sm:text-[11px]">
                 {slide.eyebrow}
               </p>
-              <h1 className="mt-3 whitespace-nowrap text-[21px] font-black leading-[1.7] tracking-tight sm:text-[25px] md:text-[23px] lg:text-[29px]">
+              <h1 className="mt-1 max-w-[78%] text-[18px] font-black leading-[1.65] tracking-tight sm:mt-2 sm:text-[22px] md:mt-3 md:max-w-none md:whitespace-nowrap md:text-[23px] lg:text-[29px]">
                 {slide.title}
               </h1>
-              <p className="mt-2 max-w-[490px] text-[11px] leading-7 text-white/75 sm:text-[12px] sm:leading-8 md:text-[11px] lg:text-[12px]">
+              <p className="mt-1 max-w-[78%] text-[9px] leading-5 text-white/75 sm:mt-2 sm:max-w-[85%] sm:text-[10px] sm:leading-6 md:mt-2 md:max-w-[490px] md:text-[11px] md:leading-7 lg:text-[12px]">
                 {slide.description}
               </p>
             </div>
 
-            <div className="hero-guarantee-enter absolute bottom-4 left-4 right-4 z-20 flex min-h-[76px] items-center gap-3 rounded-xl bg-white px-4 py-3 text-[#263746] sm:bottom-5 sm:left-6 sm:right-6 sm:min-h-[82px] sm:px-5 md:bottom-5 md:left-7 md:right-7 lg:left-8 lg:right-8">
-              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#F0F7FC] text-[#398BC5]">
+            <div className="hero-guarantee-enter absolute bottom-[82px] left-3 right-3 z-20 flex min-h-[66px] items-center gap-2 rounded-xl bg-white px-3 py-2 text-[#263746] sm:bottom-[88px] sm:left-5 sm:right-5 sm:min-h-[72px] sm:px-4 md:bottom-5 md:left-7 md:right-7 md:min-h-[82px] md:gap-3 md:px-5 md:py-3 lg:left-8 lg:right-8">
+              <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#F0F7FC] text-[#398BC5] md:h-8 md:w-8">
                 <ShieldCheck size={18} strokeWidth={1.8} />
               </span>
               <div className="min-w-0 flex-1 text-right">
-                <h2 className="text-[11px] font-bold leading-6 sm:text-[12px]">
+                <h2 className="text-[9px] font-bold leading-5 sm:text-[10px] md:text-[12px] md:leading-6">
                   ضمانت اصالت و اورجینال بودن
                 </h2>
-                <p className="mt-0.5 text-[10px] leading-5 text-[#7B858F] sm:text-[11px]">
+                <p className="mt-0.5 text-[8px] leading-4 text-[#7B858F] sm:text-[9px] md:text-[11px] md:leading-5">
                   تضمین اصالت و کیفیت کالا، با خیالی آسوده از فروشنده معتبر خرید کنید.
                 </p>
               </div>
-              <BadgeCheck className="shrink-0 text-[#398BC5]" size={17} />
+              <BadgeCheck className="shrink-0 text-[#398BC5]" size={15} />
             </div>
           </div>
 
@@ -151,7 +151,7 @@ export function HeroSection() {
         {/* کارت ساعت در سمت چپ */}
         <Link
           href="/shops"
-          className="group relative order-2 h-[400px] overflow-hidden rounded-[22px] bg-[#F4F6F8]"
+          className="group relative order-2 h-[132px] overflow-hidden rounded-[18px] bg-[#F4F6F8] md:h-[400px] md:rounded-[22px]"
         >
           <Image
             src="/images/home/herro/whatch.png"
@@ -164,16 +164,16 @@ export function HeroSection() {
 
           <div className="pointer-events-none absolute inset-0 z-[1] bg-gradient-to-b from-[#F4F6F8]/95 via-transparent to-transparent" />
 
-          <div className="relative z-10 flex flex-col items-start p-5 sm:p-7 lg:p-8">
-            <p className="text-[15px] font-bold leading-7 text-[#202833] sm:text-[17px] lg:text-[19px]">
+          <div className="relative z-10 flex flex-col items-start p-3 sm:p-4 md:p-7 lg:p-8">
+            <p className="text-[12px] font-bold leading-5 text-[#202833] sm:text-[14px] md:text-[17px] md:leading-7 lg:text-[19px]">
               ساعت‌های <span className="text-[#398BC5]">هوشمند اپل</span>
             </p>
-            <p className="mt-1 text-[11px] leading-6 text-[#7D8792] sm:text-[12px]">
+            <p className="mt-0.5 text-[8px] leading-4 text-[#7D8792] sm:text-[9px] md:mt-1 md:text-[12px] md:leading-6">
               خرید ساعت‌های اپل و دیگر برندها
             </p>
-            <span className="mt-3 inline-flex items-center gap-2 text-[11px] font-semibold text-[#398BC5] transition-all duration-300 group-hover:gap-3 sm:text-[12px]">
+            <span className="mt-1 inline-flex items-center gap-1 text-[8px] font-semibold text-[#398BC5] transition-all duration-300 group-hover:gap-2 sm:text-[9px] md:mt-3 md:gap-2 md:text-[12px]">
               مشاهده فروشندگان
-              <ArrowLeft size={15} />
+              <ArrowLeft size={12} className="md:!h-[15px] md:!w-[15px]" />
             </span>
           </div>
         </Link>
