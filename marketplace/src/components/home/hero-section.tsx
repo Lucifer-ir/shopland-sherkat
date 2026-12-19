@@ -82,7 +82,7 @@ export function HeroSection() {
           <div key={slide.id} className="absolute inset-0">
             <div className="hero-image-enter pointer-events-none absolute bottom-0 left-0 z-30 h-[72%] w-[56%] sm:h-[78%] sm:w-[55%] md:h-[82%] md:w-[54%]">
               <Image
-                src="/images/home/herro/iphone_18.jpg"
+                src="/images/home/herro/iphone_18.png"
                 alt="گوشی هوشمند"
                 fill
                 priority
@@ -144,7 +144,7 @@ export function HeroSection() {
           className="group relative order-2 h-[400px] overflow-hidden rounded-[22px] bg-[#F4F6F8]"
         >
           <Image
-            src="/images/home/herro/whatch.jpg"
+            src="/images/home/herro/whatch.png"
             alt="ساعت‌های هوشمند اپل"
             fill
             priority
