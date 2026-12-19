@@ -90,7 +90,7 @@ export function HeroSection() {
 
           {/* تنها یک لایه اسلاید در هر لحظه؛ عناصر با فاصله زمانی وارد می‌شوند */}
           <div key={slide.id} className="absolute inset-0">
-            <div className="hero-image-enter pointer-events-none absolute bottom-0 left-[-3%] z-30 h-[57%] w-[76%] sm:left-0 sm:h-[64%] sm:w-[68%] md:left-0 md:h-[82%] md:w-[54%]">
+            <div className="hero-image-enter pointer-events-none absolute bottom-0 left-[-2%] z-30 h-[46%] w-[62%] sm:left-0 sm:h-[54%] sm:w-[60%] md:left-0 md:h-[82%] md:w-[54%]">
               <Image
                 src="/images/home/herro/iphone_18.png"
                 alt="گوشی هوشمند"
@@ -159,7 +159,7 @@ export function HeroSection() {
             fill
             priority
             sizes="(max-width: 767px) 100vw, 30vw"
-            className="watch-image-enter object-cover object-center transition-transform duration-700 group-hover:scale-[1.015]"
+            className="watch-image-enter object-contain object-bottom p-0 md:object-cover md:object-center transition-transform duration-700 group-hover:scale-[1.015]"
           />
 
           <div className="pointer-events-none absolute inset-0 z-[1] bg-gradient-to-b from-[#F4F6F8]/95 via-transparent to-transparent" />
