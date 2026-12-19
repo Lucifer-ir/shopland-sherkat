@@ -46,13 +46,47 @@ export function HeroSection() {
           }
         }
 
+        @keyframes heroVisualRise {
+          from {
+            opacity: 0;
+            transform: translate3d(0, 42px, 0);
+          }
+          to {
+            opacity: 1;
+            transform: translate3d(0, 0, 0);
+          }
+        }
+
+        @keyframes heroGuaranteeRise {
+          from {
+            opacity: 0;
+            transform: translate3d(0, 26px, 0);
+          }
+          to {
+            opacity: 1;
+            transform: translate3d(0, 0, 0);
+          }
+        }
+
         .hero-slide-copy {
           animation: heroSlideEnter 700ms cubic-bezier(0.22, 1, 0.36, 1) both;
           will-change: opacity, transform, filter;
         }
 
+        .hero-slide-visual {
+          animation: heroVisualRise 900ms cubic-bezier(0.16, 1, 0.3, 1) both;
+          will-change: opacity, transform;
+        }
+
+        .hero-slide-guarantee {
+          animation: heroGuaranteeRise 760ms 120ms cubic-bezier(0.16, 1, 0.3, 1) both;
+          will-change: opacity, transform;
+        }
+
         @media (prefers-reduced-motion: reduce) {
-          .hero-slide-copy {
+          .hero-slide-copy,
+          .hero-slide-visual,
+          .hero-slide-guarantee {
             animation: none;
           }
         }
@@ -69,7 +103,7 @@ export function HeroSection() {
           <div className="absolute inset-0 -z-10 bg-[linear-gradient(115deg,#30394A_0%,#202938_62%,#1F2734_100%)]" />
 
           {/* تصویر آیفون با اندازه طبیعی و بدون کشیده شدن به تمام عرض */}
-          <div className="pointer-events-none absolute bottom-0 left-0 z-30 h-[88%] w-[56%] sm:h-[96%] sm:w-[55%] md:h-[104%] md:w-[54%]">
+          <div key={slide.id} className="hero-slide-visual pointer-events-none absolute bottom-0 left-0 z-30 h-[76%] w-[56%] sm:h-[82%] sm:w-[55%] md:h-[88%] md:w-[54%]">
             <Image
               src="/images/home/herro/iphone_18.jpg"
               alt="گوشی هوشمند"
@@ -94,7 +128,7 @@ export function HeroSection() {
           </div>
 
           {/* باکس ضمانت تمام‌عرض در پایین بنر */}
-          <div className="absolute bottom-4 left-4 right-4 z-20 flex min-h-[76px] items-center gap-3 rounded-xl bg-white px-4 py-3 text-[#263746] sm:bottom-5 sm:left-6 sm:right-6 sm:min-h-[82px] sm:px-5 md:bottom-5 md:left-7 md:right-7 lg:left-8 lg:right-8">
+          <div key={slide.id} className="hero-slide-guarantee absolute bottom-4 left-4 right-4 z-20 flex min-h-[76px] items-center gap-3 rounded-xl bg-white px-4 py-3 text-[#263746] sm:bottom-5 sm:left-6 sm:right-6 sm:min-h-[82px] sm:px-5 md:bottom-5 md:left-7 md:right-7 lg:left-8 lg:right-8">
             <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#F0F7FC] text-[#398BC5]">
               <ShieldCheck size={18} strokeWidth={1.8} />
             </span>
