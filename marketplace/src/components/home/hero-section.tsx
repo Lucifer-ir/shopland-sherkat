@@ -10,24 +10,21 @@ export function HeroSection() {
       dir="rtl"
     >
       <div className="grid grid-cols-1 gap-4 md:grid-cols-[minmax(0,1fr)_minmax(0,2.45fr)] md:gap-5 lg:gap-6">
-        {/* بنر ساعت؛ تصویر کامل، بدون برش و بدون سایه */}
+        {/* کارت ساعت در سمت چپ در دسکتاپ */}
         <Link
           href="/shops"
-          className="group relative order-2 min-h-[390px] overflow-hidden rounded-[22px] bg-[#F4F6F8] md:order-1 md:min-h-[500px] lg:min-h-[540px]"
+          className="group relative order-1 h-[400px] overflow-hidden rounded-[22px] bg-[#F4F6F8] md:h-[400px]"
         >
-          <div className="absolute inset-0">
-            <Image
-              src="/images/home/herro/whatch.jpg"
-              alt="ساعت‌های هوشمند اپل"
-              fill
-              priority
-              sizes="(max-width: 767px) 100vw, 30vw"
-              className="object-contain object-bottom transition-transform duration-700 group-hover:scale-[1.015]"
-            />
-          </div>
+          <Image
+            src="/images/home/herro/whatch.jpg"
+            alt="ساعت‌های هوشمند اپل"
+            fill
+            priority
+            sizes="(max-width: 767px) 100vw, 30vw"
+            className="object-contain object-center transition-transform duration-700 group-hover:scale-[1.015]"
+          />
 
-          {/* لایه روشن فقط پشت نوشته‌هاست؛ روی تصویر سایه یا فیلتر اعمال نمی‌شود */}
-          <div className="pointer-events-none absolute inset-x-0 top-0 z-[1] h-[43%] bg-gradient-to-b from-[#F4F6F8] via-[#F4F6F8]/95 to-transparent" />
+          <div className="pointer-events-none absolute inset-x-0 top-0 z-[1] h-[38%] bg-gradient-to-b from-[#F4F6F8] via-[#F4F6F8]/95 to-transparent" />
 
           <div className="relative z-10 flex flex-col items-start p-5 sm:p-7 lg:p-8">
             <p className="text-[15px] font-bold leading-7 text-[#202833] sm:text-[17px] lg:text-[19px]">
@@ -43,23 +40,22 @@ export function HeroSection() {
           </div>
         </Link>
 
-        {/* بنر اصلی گوشی */}
-        <div className="relative order-1 isolate min-h-[560px] overflow-hidden rounded-[22px] bg-[#222B3A] text-white sm:min-h-[600px] md:order-2 md:min-h-[500px] lg:min-h-[540px]">
-          <div className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_24%_48%,rgba(107,125,155,0.28),transparent_48%),linear-gradient(115deg,#30394A_0%,#202938_62%,#1F2734_100%)]" />
+        {/* بنر اصلی آیفون در سمت راست؛ تصویر تمام‌عرض و پشت باکس ضمانت */}
+        <div className="relative isolate order-2 h-[400px] overflow-hidden rounded-[22px] bg-[#222B3A] text-white">
+          <div className="absolute inset-0 -z-10 bg-[linear-gradient(115deg,#30394A_0%,#202938_62%,#1F2734_100%)]" />
 
-          {/* تصویر گوشی بزرگ‌تر شده و از پایین بنر بیرون می‌آید؛ باکس ضمانت روی آن قرار می‌گیرد */}
-          <div className="pointer-events-none absolute bottom-[-7%] left-[-3%] z-0 h-[88%] w-[66%] sm:left-0 sm:h-[96%] sm:w-[62%] md:bottom-[-9%] md:left-[1%] md:h-[112%] md:w-[55%] lg:left-[3%] lg:w-[53%]">
+          <div className="pointer-events-none absolute inset-0 z-0">
             <Image
               src="/images/home/herro/iphone_18.jpg"
               alt="گوشی هوشمند"
               fill
               priority
-              sizes="(max-width: 767px) 75vw, 55vw"
-              className="object-contain object-bottom"
+              sizes="(max-width: 767px) 100vw, 70vw"
+              className="object-cover object-left"
             />
+            <div className="absolute inset-0 bg-gradient-to-l from-[#202938] via-[#202938]/90 to-transparent md:from-[#202938] md:via-[#202938]/75 md:to-transparent" />
           </div>
 
-          {/* متن سمت راست */}
           <div className="relative z-10 ml-auto flex w-full flex-col items-start px-5 pt-8 text-right sm:px-8 sm:pt-10 md:w-[54%] md:px-6 md:pt-10 lg:w-[53%] lg:px-9 lg:pt-12">
             <p className="text-[10px] font-medium text-white/75 sm:text-[11px]">
               هر چیزی که به دنبالش هستی، همینجاست!
@@ -72,7 +68,7 @@ export function HeroSection() {
             </p>
           </div>
 
-          {/* باکس ضمانت روی تصویر گوشی */}
+          {/* باکس ضمانت روی تصویر قرار می‌گیرد */}
           <div className="absolute bottom-5 right-4 z-20 flex w-[calc(100%-2rem)] items-start gap-3 rounded-xl bg-white px-4 py-4 text-[#263746] sm:bottom-7 sm:right-7 sm:w-[65%] sm:px-5 sm:py-5 md:bottom-6 md:right-auto md:left-6 md:w-[58%] lg:bottom-7 lg:left-8 lg:px-5 lg:py-5">
             <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#F0F7FC] text-[#398BC5]">
               <ShieldCheck size={18} strokeWidth={1.8} />
