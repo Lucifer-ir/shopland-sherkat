@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { HeaderTop } from "./header-top";
 import { HeaderNavigation } from "./header-navigation";
 
@@ -8,54 +8,30 @@ export function SiteHeader() {
   const [showNavigation, setShowNavigation] = useState(true);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
-  const lastScrollY = useRef(0);
-  const accumulatedScroll = useRef(0);
-  const scrollDirection = useRef<"up" | "down" | null>(null);
-
   useEffect(() => {
-    lastScrollY.current = window.scrollY;
+    // جهت ورودی واقعی اسکرول را می‌خوانیم، نه تغییر scrollY؛
+    // جمع شدن هدر دیگر باعث تغییر جهت کاذب و چشمک‌زدن نمی‌شود.
+    const handleWheel = (event: WheelEvent) => {
+      if (window.innerWidth < 768) return;
 
-    const handleScroll = () => {
-      const currentScrollY = window.scrollY;
-      const delta = currentScrollY - lastScrollY.current;
-
-      lastScrollY.current = currentScrollY;
-
-      // نزدیک ابتدای صفحه، نوار دسته‌بندی همیشه نمایش داده شود.
-      if (currentScrollY <= 70) {
-        accumulatedScroll.current = 0;
-        scrollDirection.current = null;
+      if (event.deltaY > 0) {
+        setShowNavigation(false);
+      } else if (event.deltaY < 0) {
         setShowNavigation(true);
-        return;
-      }
-
-      // حرکت‌های بسیار کوچک ناشی از لرزش اسکرول نادیده گرفته شوند.
-      if (Math.abs(delta) < 1) return;
-
-      const nextDirection = delta > 0 ? "down" : "up";
-
-      // با عوض شدن جهت، حرکت قبلی از ابتدا محاسبه شود.
-      if (scrollDirection.current !== nextDirection) {
-        scrollDirection.current = nextDirection;
-        accumulatedScroll.current = 0;
-      }
-
-      accumulatedScroll.current += Math.abs(delta);
-
-      // برای مخفی شدن و نمایش مجدد، حرکت پیوسته و معنادار لازم است.
-      const threshold = nextDirection === "down" ? 22 : 30;
-
-      if (accumulatedScroll.current >= threshold) {
-        setShowNavigation(nextDirection === "up");
-        accumulatedScroll.current = 0;
       }
     };
 
-    window.addEventListener("scroll", handleScroll, { passive: true });
+    window.addEventListener("wheel", handleWheel, { passive: true });
 
     return () => {
-      window.removeEventListener("scroll", handleScroll);
+      window.removeEventListener("wheel", handleWheel);
     };
+  }, []);
+
+  useEffect(() => {
+    if (window.scrollY <= 10) {
+      setShowNavigation(true);
+    }
   }, []);
 
   return (
@@ -69,7 +45,6 @@ export function SiteHeader() {
           }`}
         />
 
-        {/* نوار دسته‌بندی فقط در دسکتاپ و با آستانه حرکتی پایدار نمایش داده می‌شود */}
         <div
           className={`hidden overflow-hidden transition-[grid-template-rows,opacity] duration-300 ease-in-out md:grid ${
             showNavigation
