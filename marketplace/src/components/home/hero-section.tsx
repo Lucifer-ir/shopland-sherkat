@@ -48,6 +48,15 @@ export function HeroSection() {
           to { opacity: 1; transform: translate3d(0, 0, 0); }
         }
 
+        @keyframes watchImageEnter {
+          from { opacity: 0; transform: translate3d(0, 22px, 0) scale(.985); }
+          to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+        }
+
+        .watch-image-enter {
+          animation: watchImageEnter 900ms cubic-bezier(.16, 1, .3, 1) 180ms both;
+        }
+
         .hero-image-enter {
           animation: heroImageEnter 850ms cubic-bezier(.16, 1, .3, 1) 80ms both;
         }
@@ -63,7 +72,8 @@ export function HeroSection() {
         @media (prefers-reduced-motion: reduce) {
           .hero-image-enter,
           .hero-text-enter,
-          .hero-guarantee-enter {
+          .hero-guarantee-enter,
+          .watch-image-enter {
             animation: none;
           }
         }
@@ -76,7 +86,7 @@ export function HeroSection() {
           aria-roledescription="carousel"
           aria-label="اسلایدهای ویژه"
         >
-          <div className="absolute inset-0 -z-10 bg-[linear-gradient(115deg,#30394A_0%,#202938_62%,#1F2734_100%)]" />
+          <div className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_24%_58%,rgba(139,160,190,0.34)_0%,rgba(91,113,145,0.18)_25%,transparent_54%),linear-gradient(115deg,#3B4659_0%,#263244_52%,#1F2734_100%)]" />
 
           {/* تنها یک لایه اسلاید در هر لحظه؛ عناصر با فاصله زمانی وارد می‌شوند */}
           <div key={slide.id} className="absolute inset-0">
@@ -149,10 +159,10 @@ export function HeroSection() {
             fill
             priority
             sizes="(max-width: 767px) 100vw, 30vw"
-            className="object-contain object-center transition-transform duration-700 group-hover:scale-[1.015]"
+            className="watch-image-enter object-cover object-center transition-transform duration-700 group-hover:scale-[1.015]"
           />
 
-          <div className="pointer-events-none absolute inset-x-0 top-0 z-[1] h-[38%] bg-gradient-to-b from-[#F4F6F8] via-[#F4F6F8]/95 to-transparent" />
+          <div className="pointer-events-none absolute inset-0 z-[1] bg-gradient-to-b from-[#F4F6F8]/95 via-transparent to-transparent" />
 
           <div className="relative z-10 flex flex-col items-start p-5 sm:p-7 lg:p-8">
             <p className="text-[15px] font-bold leading-7 text-[#202833] sm:text-[17px] lg:text-[19px]">
