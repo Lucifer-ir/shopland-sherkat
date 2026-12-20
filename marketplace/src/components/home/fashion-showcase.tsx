@@ -57,18 +57,20 @@ export function FashionShowcase() {
         <Link
           href="/categories/fashion"
           aria-label="مشاهده پرفروش‌ترین‌های مد و پوشاک"
-          className="group relative order-1 block h-[132px] w-full shrink-0 overflow-hidden rounded-[18px] bg-[#F32F3B] text-white transition-transform duration-300 hover:-translate-y-0.5 sm:h-[150px] lg:order-2 lg:h-[392px] lg:w-[262px] lg:rounded-[24px]"
+          className="group relative order-1 block h-[132px] w-full shrink-0 overflow-hidden rounded-[9px] bg-[#F32F3B] text-white transition-transform duration-300 hover:-translate-y-0.5 sm:h-[150px] lg:order-2 lg:h-[392px] lg:w-[262px] lg:rounded-[12px]"
         >
-          <picture className="absolute inset-0">
-            <source media="(max-width: 1023px)" srcSet="/images/home/desgin/1-mobile.png" />
-            <Image
-              src="/images/home/desgin/1.png"
-              alt="پرفروش‌ترین‌های مد و پوشاک"
-              fill
-              sizes="(max-width: 1023px) 100vw, 230px"
-              className="object-cover object-center transition-transform duration-700 group-hover:scale-[1.025]"
-            />
-          </picture>
+          <div className="pointer-events-none absolute bottom-0 left-0 h-[88%] w-[82%] sm:h-[90%] sm:w-[84%] lg:h-[86%] lg:w-[84%]">
+            <picture className="absolute inset-0">
+              <source media="(max-width: 1023px)" srcSet="/images/home/desgin/1-mobile.png" />
+              <Image
+                src="/images/home/desgin/1.png"
+                alt="پرفروش‌ترین‌های مد و پوشاک"
+                fill
+                sizes="(max-width: 1023px) 82vw, 220px"
+                className="object-contain object-left-bottom transition-transform duration-700 group-hover:scale-[1.025]"
+              />
+            </picture>
+          </div>
           <span className="absolute inset-0 bg-gradient-to-t from-black/25 via-transparent to-black/10" />
           <span className="absolute right-4 top-4 z-10 flex max-w-[72%] flex-col text-right sm:right-6 sm:top-6">
             <span className="text-[13px] font-extrabold leading-6 sm:text-[17px] sm:leading-7">پرفروش‌ترین‌های مد و پوشاک</span>
