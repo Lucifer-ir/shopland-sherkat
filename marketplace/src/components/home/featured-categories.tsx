@@ -2,13 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import {
-  ArrowLeft,
-  ChevronDownLeft,
-  ChevronDownRight,
-  ChevronUpLeft,
-  ChevronUpRight,
-} from "lucide-react";
+import { ArrowLeft } from "lucide-react";
 
 const categoryCards = [
   {
@@ -18,7 +12,7 @@ const categoryCards = [
     tag: "لوازم تحریر",
     image: "/images/home/top-category/خودکار.png",
     href: "/categories/stationery",
-    DirectionIcon: ChevronUpLeft,
+    direction: "-rotate-45",
   },
   {
     id: "home",
@@ -27,7 +21,7 @@ const categoryCards = [
     tag: "خانه و آشپزخانه",
     image: "/images/home/top-category/دیجیتال.png",
     href: "/categories/home",
-    DirectionIcon: ChevronDownRight,
+    direction: "rotate-135",
   },
   {
     id: "fashion",
@@ -36,7 +30,7 @@ const categoryCards = [
     tag: "مد و پوشاک",
     image: "/images/home/top-category/پوشاک.png",
     href: "/categories/fashion",
-    DirectionIcon: ChevronUpRight,
+    direction: "rotate-45",
   },
   {
     id: "television",
@@ -45,7 +39,7 @@ const categoryCards = [
     tag: "تکنولوژی",
     image: "/images/home/top-category/تلویزیون.png",
     href: "/categories/television",
-    DirectionIcon: ChevronDownLeft,
+    direction: "rotate-[225deg]",
   },
 ];
 
@@ -58,7 +52,7 @@ export function FeaturedCategories() {
     >
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:gap-4">
         {categoryCards.map((item) => {
-          const DirectionIcon = item.DirectionIcon;
+          const direction = item.direction;
 
           return (
             <Link
@@ -93,9 +87,9 @@ export function FeaturedCategories() {
               </div>
 
               {/* آیکون جهت‌دار بزرگ، بدون خط و دنباله */}
-              <DirectionIcon
+              <ArrowLeft
                 aria-hidden="true"
-                className="pointer-events-none absolute bottom-[78px] left-4 z-10 h-[76px] w-[76px] text-[#AEB5BD]"
+                className={`pointer-events-none absolute bottom-[78px] left-4 z-10 h-[76px] w-[76px] text-[#AEB5BD] ${direction}`}
                 strokeWidth={1.7}
               />
 
