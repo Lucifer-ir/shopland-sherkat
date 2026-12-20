@@ -84,7 +84,7 @@ export function FeaturedCategories() {
               {/* آیکون جهت‌دار بزرگ، بدون خط و دنباله */}
               <ChevronLeft
                 aria-hidden="true"
-                className={`pointer-events-none absolute z-10 h-[2100px] w-[2100px] text-[#B8B8B8]/10 ${iconPosition} ${direction}`}
+                className={`pointer-events-none absolute z-10 h-[420px] w-[420px] text-[#B8B8B8]/10 ${iconPosition} ${direction}`}
                 strokeWidth={1.7}
               />
 
