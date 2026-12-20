@@ -2,17 +2,26 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useMemo, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   ArrowLeft,
   ArrowRight,
   Check,
   Heart,
+  LoaderCircle,
+  Minus,
   Plus,
   Search,
   ShoppingCart,
+  Trash2,
   X,
 } from "lucide-react";
+
+type ProductOption = {
+  label: string;
+  value: string;
+  color: string;
+};
 
 type Product = {
   id: string;
@@ -23,6 +32,9 @@ type Product = {
   oldPrice?: string;
   badge?: string;
   href: string;
+  maxQuantity?: number;
+  optionLabel?: string;
+  options?: ProductOption[];
 };
 
 const products: Product[] = [
@@ -35,6 +47,12 @@ const products: Product[] = [
     oldPrice: "۲۲۰٬۰۰۰٬۰۰۰",
     badge: "دیجیتال پلاس",
     href: "/products/daewoo-smart-tv",
+    optionLabel: "انتخاب سایز",
+    options: [
+      { label: "۵۵ اینچ", value: "55", color: "#D8E0E8" },
+      { label: "۶۵ اینچ", value: "65", color: "#AAB8C8" },
+      { label: "۷۵ اینچ", value: "75", color: "#65788D" },
+    ],
   },
   {
     id: "adapter",
@@ -45,6 +63,7 @@ const products: Product[] = [
     oldPrice: "۳٬۴۰۰٬۰۰۰",
     badge: "پیشنهاد ویژه",
     href: "/products/apple-adapter",
+    maxQuantity: 1,
   },
   {
     id: "ps5",
@@ -55,6 +74,11 @@ const products: Product[] = [
     oldPrice: "۲۲۰٬۰۰۰٬۰۰۰",
     badge: "دیجیتال پلاس",
     href: "/products/playstation-5-pro",
+    optionLabel: "انتخاب مدل",
+    options: [
+      { label: "دیجیتال", value: "digital", color: "#F5F5F5" },
+      { label: "دیسک‌خور", value: "disc", color: "#C9D2DC" },
+    ],
   },
   {
     id: "laptop",
@@ -65,6 +89,12 @@ const products: Product[] = [
     oldPrice: "۲۲۰٬۰۰۰٬۰۰۰",
     badge: "پیشنهاد ویژه",
     href: "/products/lenovo-ideapad-gaming",
+    optionLabel: "انتخاب رنگ",
+    options: [
+      { label: "خاکستری", value: "gray", color: "#68717D" },
+      { label: "مشکی", value: "black", color: "#20242A" },
+      { label: "نقره‌ای", value: "silver", color: "#D8DDE2" },
+    ],
   },
 ];
 
@@ -75,41 +105,317 @@ const filters = [
   { id: "all", label: "همه" },
 ] as const;
 
+type CartState = {
+  quantity: number;
+  selectedOption?: string;
+};
+
+function ProductCard({
+  product,
+  isFavorite,
+  onToggleFavorite,
+  onQuickView,
+}: {
+  product: Product;
+  isFavorite: boolean;
+  onToggleFavorite: () => void;
+  onQuickView: () => void;
+}) {
+  const [cart, setCart] = useState<CartState>({ quantity: 0 });
+  const [loading, setLoading] = useState(false);
+  const [addedPulse, setAddedPulse] = useState(false);
+  const [showOptions, setShowOptions] = useState(false);
+  const [expandedQuantity, setExpandedQuantity] = useState(false);
+  const [selectedOption, setSelectedOption] = useState<ProductOption | null>(null);
+  const [showTrash, setShowTrash] = useState(false);
+  const collapseTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const feedbackTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const isLimited = product.maxQuantity === 1;
+  const hasOptions = Boolean(product.options?.length);
+
+  useEffect(() => {
+    return () => {
+      if (collapseTimer.current) clearTimeout(collapseTimer.current);
+      if (feedbackTimer.current) clearTimeout(feedbackTimer.current);
+    };
+  }, []);
+
+  const scheduleCollapse = () => {
+    if (collapseTimer.current) clearTimeout(collapseTimer.current);
+    collapseTimer.current = setTimeout(() => setExpandedQuantity(false), 2600);
+  };
+
+  const animateAdd = (option?: ProductOption) => {
+    if (loading || cart.quantity > 0) return;
+    if (collapseTimer.current) clearTimeout(collapseTimer.current);
+    setLoading(true);
+    setShowOptions(false);
+    setSelectedOption(option ?? null);
+
+    window.setTimeout(() => {
+      setLoading(false);
+      setCart({ quantity: 1, selectedOption: option?.value });
+      setAddedPulse(true);
+
+      if (isLimited) {
+        feedbackTimer.current = setTimeout(() => setShowTrash(true), 1300);
+      } else {
+        setExpandedQuantity(true);
+        scheduleCollapse();
+      }
+    }, 550);
+  };
+
+  const removeFromCart = () => {
+    if (loading) return;
+    setLoading(true);
+    window.setTimeout(() => {
+      setCart({ quantity: 0 });
+      setLoading(false);
+      setAddedPulse(false);
+      setShowTrash(false);
+      setExpandedQuantity(false);
+      setSelectedOption(null);
+    }, 350);
+  };
+
+  const changeQuantity = (delta: number) => {
+    if (loading) return;
+    if (delta < 0 && cart.quantity <= 1) {
+      removeFromCart();
+      return;
+    }
+
+    setCart((current) => ({
+      ...current,
+      quantity: Math.max(1, current.quantity + delta),
+    }));
+    setExpandedQuantity(true);
+    setAddedPulse(true);
+    scheduleCollapse();
+  };
+
+  const handleMainAction = () => {
+    if (cart.quantity > 0) {
+      if (isLimited || showTrash) {
+        removeFromCart();
+      } else {
+        setExpandedQuantity((value) => !value);
+        scheduleCollapse();
+      }
+      return;
+    }
+
+    if (hasOptions) {
+      setShowOptions((value) => !value);
+    } else {
+      animateAdd();
+    }
+  };
+
+  return (
+    <article className="group relative flex w-[72%] min-w-[72%] snap-start flex-col rounded-[17px] border border-[#EEF1F4] bg-white p-2.5 shadow-[0_3px_16px_rgba(25,42,58,0.035)] transition-all duration-500 hover:-translate-y-1 hover:shadow-[0_12px_30px_rgba(25,42,58,0.08)] sm:w-[42%] sm:min-w-[42%] sm:p-3 md:w-[calc(25%-12px)] md:min-w-[calc(25%-12px)]">
+      <div className="relative h-[170px] overflow-hidden rounded-[13px] bg-[#F8F9FA] sm:h-[190px] md:h-[150px] lg:h-[180px]">
+        <Link href={product.href} className="absolute inset-0">
+          <Image
+            src={product.image}
+            alt={product.title}
+            fill
+            sizes="(max-width: 640px) 72vw, (max-width: 1024px) 42vw, 25vw"
+            className="object-contain p-2 transition-transform duration-700 group-hover:scale-[1.045]"
+          />
+        </Link>
+
+        {product.badge && (
+          <span className="absolute bottom-2 right-2 rounded-md bg-[#EAF4FB] px-2 py-1 text-[8px] font-medium text-[#398BC5]">
+            {product.badge}
+          </span>
+        )}
+
+        <div className="absolute left-2 top-2 flex items-center gap-1.5">
+          <button
+            type="button"
+            onClick={onToggleFavorite}
+            aria-label={isFavorite ? "حذف از علاقه‌مندی‌ها" : "افزودن به علاقه‌مندی‌ها"}
+            aria-pressed={isFavorite}
+            className={`flex h-7 w-7 items-center justify-center rounded-full bg-white/90 shadow-sm backdrop-blur transition hover:scale-110 ${
+              isFavorite ? "text-rose-500" : "text-[#7E8790]"
+            }`}
+          >
+            <Heart size={14} fill={isFavorite ? "currentColor" : "none"} />
+          </button>
+          <button
+            type="button"
+            onClick={onQuickView}
+            aria-label="مشاهده سریع محصول"
+            className="flex h-7 w-7 items-center justify-center rounded-full bg-white/90 text-[#7E8790] shadow-sm backdrop-blur transition hover:scale-110 hover:text-[#398BC5]"
+          >
+            <Search size={14} />
+          </button>
+        </div>
+
+        {showOptions && hasOptions && (
+          <div className="absolute bottom-2 left-2 right-2 z-20 rounded-xl border border-white/80 bg-white/95 p-3 shadow-[0_10px_30px_rgba(24,42,60,0.16)] backdrop-blur-xl animate-in fade-in slide-in-from-bottom-2 duration-200">
+            <div className="mb-2 flex items-center justify-between gap-2">
+              <span className="text-[9px] font-bold text-[#34414D]">{product.optionLabel}</span>
+              <button
+                type="button"
+                onClick={() => setShowOptions(false)}
+                aria-label="بستن انتخاب متغیر"
+                className="flex h-5 w-5 items-center justify-center rounded-full bg-[#F1F4F6] text-[#7D8790]"
+              >
+                <X size={11} />
+              </button>
+            </div>
+            <div className="flex flex-wrap items-center gap-2">
+              {product.options?.map((option) => (
+                <button
+                  key={option.value}
+                  type="button"
+                  title={option.label}
+                  onClick={() => animateAdd(option)}
+                  className="group/option flex items-center gap-1.5 rounded-full border border-[#E8EDF1] bg-white py-1 pl-2 pr-1 transition hover:border-[#398BC5] hover:bg-[#F3F9FD]"
+                >
+                  <span
+                    className="h-5 w-5 rounded-full border border-black/10 shadow-inner"
+                    style={{ backgroundColor: option.color }}
+                  />
+                  <span className="text-[8px] font-medium text-[#58636E]">{option.label}</span>
+                </button>
+              ))}
+            </div>
+          </div>
+        )}
+      </div>
+
+      <Link href={product.href} className="mt-2 min-h-[48px]">
+        <h3 className="line-clamp-2 text-[10px] font-semibold leading-5 text-[#303B46] transition-colors group-hover:text-[#398BC5] sm:text-[11px]">
+          {product.title}
+        </h3>
+        {selectedOption && cart.quantity > 0 && (
+          <p className="mt-0.5 text-[8px] text-[#8B959F]">{selectedOption.label}</p>
+        )}
+      </Link>
+
+      <div className="mt-auto flex items-end justify-between gap-2 border-t border-[#F0F2F4] pt-2">
+        <div className="relative flex min-h-8 items-center">
+          {cart.quantity === 0 ? (
+            <button
+              type="button"
+              onClick={handleMainAction}
+              disabled={loading}
+              aria-label={hasOptions ? "انتخاب ویژگی و افزودن به سبد" : "افزودن به سبد خرید"}
+              className="flex h-8 w-8 items-center justify-center rounded-full bg-gradient-to-br from-[#55A9D7] to-[#287FB5] text-white shadow-[0_3px_8px_rgba(57,139,197,0.2)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_5px_13px_rgba(57,139,197,0.3)] disabled:opacity-70"
+            >
+              {loading ? <LoaderCircle size={16} className="animate-spin" /> : <Plus size={17} />}
+            </button>
+          ) : isLimited ? (
+            <button
+              type="button"
+              onClick={removeFromCart}
+              aria-label="حذف از سبد خرید"
+              className={`flex h-8 w-8 items-center justify-center rounded-full text-white shadow-sm transition-all duration-300 ${
+                showTrash ? "bg-gradient-to-br from-[#F18B91] to-[#D94E5D]" : "bg-gradient-to-br from-[#36C89A] to-[#08A879]"
+              }`}
+            >
+              {loading ? (
+                <LoaderCircle size={15} className="animate-spin" />
+              ) : showTrash ? (
+                <Trash2 size={15} className="animate-in zoom-in duration-200" />
+              ) : (
+                <Check size={16} className="animate-in zoom-in duration-200" />
+              )}
+            </button>
+          ) : (
+            <div
+              className="flex items-center gap-1.5"
+              onMouseEnter={() => {
+                if (collapseTimer.current) clearTimeout(collapseTimer.current);
+                setExpandedQuantity(true);
+              }}
+              onMouseLeave={scheduleCollapse}
+            >
+              <button
+                type="button"
+                onClick={() => setExpandedQuantity((value) => !value)}
+                aria-label="نمایش تعداد در سبد خرید"
+                className={`relative flex h-8 w-8 items-center justify-center rounded-full bg-gradient-to-br from-[#55A9D7] to-[#287FB5] text-white shadow-[0_3px_8px_rgba(57,139,197,0.2)] transition-all duration-300 ${
+                  expandedQuantity ? "scale-90 opacity-0" : "scale-100 opacity-100"
+                }`}
+              >
+                <ShoppingCart size={15} />
+                <span className="absolute -right-1 -top-1 flex h-4 min-w-4 items-center justify-center rounded-full border border-white bg-[#263746] px-1 text-[8px] font-bold text-white">
+                  {cart.quantity}
+                </span>
+              </button>
+
+              <div
+                className={`absolute left-0 flex h-8 items-center gap-1 rounded-full border border-[#E8EEF3] bg-white px-1 shadow-[0_4px_14px_rgba(25,42,58,0.1)] transition-all duration-300 ${
+                  expandedQuantity ? "translate-x-0 scale-100 opacity-100" : "pointer-events-none -translate-x-2 scale-90 opacity-0"
+                }`}
+              >
+                <button
+                  type="button"
+                  onClick={() => changeQuantity(-1)}
+                  aria-label={cart.quantity === 1 ? "حذف محصول از سبد" : "کاهش تعداد"}
+                  className="flex h-6 w-6 items-center justify-center rounded-full bg-[#F3F5F7] text-[#66717C] transition hover:bg-rose-50 hover:text-rose-500"
+                >
+                  {cart.quantity === 1 ? <Trash2 size={12} /> : <Minus size={13} />}
+                </button>
+                <span className="min-w-4 text-center text-[10px] font-bold tabular-nums text-[#34414D]">
+                  {cart.quantity}
+                </span>
+                <button
+                  type="button"
+                  onClick={() => changeQuantity(1)}
+                  aria-label="افزایش تعداد"
+                  className="flex h-6 w-6 items-center justify-center rounded-full bg-[#EAF4FB] text-[#398BC5] transition hover:bg-[#DCEFFA]"
+                >
+                  <Plus size={13} />
+                </button>
+              </div>
+
+              <button
+                type="button"
+                onClick={() => setExpandedQuantity(true)}
+                aria-label="سبد خرید"
+                className="flex h-8 w-8 items-center justify-center rounded-full bg-gradient-to-br from-[#55A9D7] to-[#287FB5] text-white transition hover:scale-105"
+              >
+                <ShoppingCart size={15} />
+              </button>
+            </div>
+          )}
+        </div>
+
+        <div className="min-w-0 text-left">
+          {product.oldPrice && (
+            <p className="text-[8px] text-[#A6ADB4] line-through">{product.oldPrice} ریال</p>
+          )}
+          <p className="whitespace-nowrap text-[10px] font-extrabold tabular-nums text-[#202833] sm:text-[11px]">
+            {product.price} <span className="text-[8px] font-normal text-[#8B949D]">ریال</span>
+          </p>
+        </div>
+      </div>
+    </article>
+  );
+}
+
 export function AmazingProducts() {
-  const [activeFilter, setActiveFilter] = useState<(typeof filters)[number]["id"]>("iphone");
+  const [activeFilter, setActiveFilter] = useState<(typeof filters)[number]["id"]>("all");
   const [favorites, setFavorites] = useState<string[]>([]);
-  const [cartItems, setCartItems] = useState<string[]>([]);
   const [quickView, setQuickView] = useState<Product | null>(null);
   const carouselRef = useRef<HTMLDivElement>(null);
 
-  const visibleProducts = useMemo(
-    () =>
-      activeFilter === "all"
-        ? products
-        : products.filter((product) => product.category === activeFilter),
-    [activeFilter],
-  );
+  const visibleProducts =
+    activeFilter === "all"
+      ? products
+      : products.filter((product) => product.category === activeFilter);
 
   const scrollCarousel = (direction: "next" | "prev") => {
     const element = carouselRef.current;
     if (!element) return;
     const distance = Math.max(element.clientWidth * 0.78, 220);
-    element.scrollBy({
-      left: direction === "next" ? -distance : distance,
-      behavior: "smooth",
-    });
-  };
-
-  const toggleFavorite = (id: string) => {
-    setFavorites((current) =>
-      current.includes(id) ? current.filter((item) => item !== id) : [...current, id],
-    );
-  };
-
-  const addToCart = (id: string) => {
-    setCartItems((current) =>
-      current.includes(id) ? current : [...current, id],
-    );
+    element.scrollBy({ left: direction === "next" ? -distance : distance, behavior: "smooth" });
   };
 
   return (
@@ -118,7 +424,7 @@ export function AmazingProducts() {
       dir="rtl"
       className="mx-auto w-full max-w-[1580px] px-4 pb-10 pt-2 sm:px-6 sm:pb-12 lg:px-8"
     >
-      <div className="mb-4 flex flex-col gap-4 sm:mb-5 sm:flex-row sm:items-end sm:justify-between">
+      <div className="mb-4 flex flex-col gap-3 sm:mb-5 sm:flex-row sm:items-end sm:justify-between">
         <div className="min-w-0">
           <h2
             id="amazing-products-title"
@@ -177,93 +483,25 @@ export function AmazingProducts() {
         ref={carouselRef}
         className="amazing-products-track flex snap-x snap-mandatory gap-3 overflow-x-auto scroll-smooth pb-2 sm:gap-4"
       >
-        {visibleProducts.map((product) => {
-          const isFavorite = favorites.includes(product.id);
-          const isAdded = cartItems.includes(product.id);
-
-          return (
-            <article
-              key={product.id}
-              className="group relative flex w-[72%] min-w-[72%] snap-start flex-col rounded-[17px] border border-[#F0F2F4] bg-white p-2.5 shadow-[0_3px_16px_rgba(25,42,58,0.035)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_12px_30px_rgba(25,42,58,0.09)] sm:w-[42%] sm:min-w-[42%] sm:p-3 md:w-[calc(25%-12px)] md:min-w-[calc(25%-12px)]"
-            >
-              <div className="relative h-[170px] overflow-hidden rounded-[13px] bg-[#F8F9FA] sm:h-[190px] md:h-[150px] lg:h-[180px]">
-                <Link href={product.href} className="absolute inset-0">
-                  <Image
-                    src={product.image}
-                    alt={product.title}
-                    fill
-                    sizes="(max-width: 640px) 72vw, (max-width: 1024px) 42vw, 25vw"
-                    className="object-contain p-2 transition-transform duration-700 group-hover:scale-[1.045]"
-                  />
-                </Link>
-
-                {product.badge && (
-                  <span className="absolute bottom-2 right-2 rounded-md bg-[#EAF4FB] px-2 py-1 text-[8px] font-medium text-[#398BC5]">
-                    {product.badge}
-                  </span>
-                )}
-
-                <div className="absolute left-2 top-2 flex items-center gap-1.5">
-                  <button
-                    type="button"
-                    onClick={() => toggleFavorite(product.id)}
-                    aria-label={isFavorite ? "حذف از علاقه‌مندی‌ها" : "افزودن به علاقه‌مندی‌ها"}
-                    aria-pressed={isFavorite}
-                    className={`flex h-7 w-7 items-center justify-center rounded-full bg-white/90 shadow-sm backdrop-blur transition hover:scale-110 ${
-                      isFavorite ? "text-rose-500" : "text-[#7E8790]"
-                    }`}
-                  >
-                    <Heart size={14} fill={isFavorite ? "currentColor" : "none"} />
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setQuickView(product)}
-                    aria-label="مشاهده سریع محصول"
-                    className="flex h-7 w-7 items-center justify-center rounded-full bg-white/90 text-[#7E8790] shadow-sm backdrop-blur transition hover:scale-110 hover:text-[#398BC5]"
-                  >
-                    <Search size={14} />
-                  </button>
-                </div>
-              </div>
-
-              <Link href={product.href} className="mt-2 min-h-[48px]">
-                <h3 className="line-clamp-2 text-[10px] font-semibold leading-5 text-[#303B46] transition-colors group-hover:text-[#398BC5] sm:text-[11px]">
-                  {product.title}
-                </h3>
-              </Link>
-
-              <div className="mt-auto flex items-end justify-between gap-2 border-t border-[#F0F2F4] pt-2">
-                <button
-                  type="button"
-                  onClick={() => addToCart(product.id)}
-                  aria-label={isAdded ? "محصول به سبد اضافه شده" : "افزودن به سبد خرید"}
-                  className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full transition-all duration-300 ${
-                    isAdded
-                      ? "bg-emerald-500 text-white"
-                      : "bg-[#398BC5] text-white hover:scale-105 hover:bg-[#287BAF]"
-                  }`}
-                >
-                  {isAdded ? <Check size={16} /> : <Plus size={17} />}
-                </button>
-
-                <div className="min-w-0 text-left">
-                  {product.oldPrice && (
-                    <p className="text-[8px] text-[#A6ADB4] line-through">{product.oldPrice} ریال</p>
-                  )}
-                  <p className="whitespace-nowrap text-[10px] font-extrabold tabular-nums text-[#202833] sm:text-[11px]">
-                    {product.price} <span className="text-[8px] font-normal text-[#8B949D]">ریال</span>
-                  </p>
-                </div>
-              </div>
-            </article>
-          );
-        })}
+        {visibleProducts.map((product) => (
+          <ProductCard
+            key={product.id}
+            product={product}
+            isFavorite={favorites.includes(product.id)}
+            onToggleFavorite={() =>
+              setFavorites((current) =>
+                current.includes(product.id)
+                  ? current.filter((id) => id !== product.id)
+                  : [...current, product.id],
+              )
+            }
+            onQuickView={() => setQuickView(product)}
+          />
+        ))}
       </div>
 
       <div className="mt-3 flex items-center justify-between">
-        <p className="text-[9px] text-[#9AA1A9]">
-          {cartItems.length > 0 ? `${cartItems.length} محصول به سبد خرید اضافه شد` : "برای دیدن محصولات بیشتر، اسلاید کنید"}
-        </p>
+        <p className="text-[9px] text-[#9AA1A9]">برای دیدن محصولات بیشتر، اسلاید کنید</p>
         <Link
           href="/products"
           className="inline-flex items-center gap-2 text-[9px] font-medium text-[#398BC5] transition-all hover:gap-3 sm:text-[10px]"
@@ -299,23 +537,19 @@ export function AmazingProducts() {
             <h3 className="mt-3 text-[13px] font-bold text-[#263746]">{quickView.title}</h3>
             <p className="mt-2 text-[12px] font-extrabold text-[#202833]">{quickView.price} ریال</p>
             <div className="mt-4 flex gap-2">
-              <button
-                type="button"
-                onClick={() => {
-                  addToCart(quickView.id);
-                  setQuickView(null);
-                }}
-                className="flex flex-1 items-center justify-center gap-2 rounded-xl bg-[#398BC5] px-4 py-3 text-[11px] font-semibold text-white transition hover:bg-[#287BAF]"
-              >
-                <ShoppingCart size={15} />
-                افزودن به سبد خرید
-              </button>
               <Link
                 href={quickView.href}
-                className="flex items-center justify-center rounded-xl bg-[#F1F5F8] px-4 text-[10px] font-semibold text-[#398BC5]"
+                className="flex flex-1 items-center justify-center rounded-xl bg-gradient-to-br from-[#55A9D7] to-[#287FB5] px-4 py-3 text-[11px] font-semibold text-white transition hover:brightness-105"
               >
-                جزئیات
+                مشاهده محصول
               </Link>
+              <button
+                type="button"
+                onClick={() => setQuickView(null)}
+                className="flex items-center justify-center rounded-xl bg-[#F1F5F8] px-4 text-[10px] font-semibold text-[#66717C]"
+              >
+                بستن
+              </button>
             </div>
           </div>
         </div>
