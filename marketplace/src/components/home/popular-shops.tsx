@@ -65,7 +65,7 @@ function ShopCard({ shop, large = false }: { shop: Shop; large?: boolean }) {
   return (
     <Link
       href={`/shops/${shop.id}`}
-      className={`group relative isolate block min-w-0 overflow-hidden rounded-[20px] bg-[#202B38] text-white ${large ? "h-[290px] sm:h-[360px] lg:col-start-3 lg:row-span-2 lg:h-full" : "h-[132px] sm:h-[150px]"}`}
+      className={`group relative isolate block min-w-0 overflow-hidden rounded-[20px] bg-[#202B38] text-white ${large ? "h-[290px] sm:h-[360px] lg:col-start-3 lg:row-span-2 lg:h-full" : "h-[190px] sm:h-[205px]"}`}
     >
       <Image
         src={shop.image}
@@ -148,15 +148,27 @@ export function PopularShops() {
         ))}
       </div>
 
-      <div className="mt-5 flex items-center justify-between">
-        <div className="flex items-center gap-2 text-[10px] font-medium text-[#398BC5]">
-          <Link href="/shops" className="transition-colors hover:text-[#176FA9]">
-            مشاهده همه فروشگاه‌ها
-          </Link>
+      <div className="mt-6 flex items-center justify-between gap-4">
+        <Link
+          href="/shops"
+          className="order-1 inline-flex items-center gap-2 text-[10px] font-medium text-[#398BC5] transition-colors hover:text-[#176FA9] sm:text-[11px]"
+        >
+          مشاهده همه فروشگاه‌ها
           <ArrowLeft size={14} />
-        </div>
-        <div className="hidden items-center gap-1.5 lg:flex" aria-label="فروشگاه‌های بیشتر">
-          <span className="text-[9px] text-[#A0A7AE]">از میان فروشگاه‌های منتخب</span>
+        </Link>
+
+        <div className="order-2 flex items-center gap-3" dir="rtl">
+          <div className="flex -space-x-3 [direction:rtl]">
+            <span className="flex h-8 w-8 items-center justify-center rounded-full border-2 border-white bg-[#17191F] text-[13px] font-bold text-white shadow-sm">✦</span>
+            <span className="flex h-8 w-8 items-center justify-center rounded-full border-2 border-white bg-[#D52B8A] text-[13px] font-bold text-white shadow-sm">◆</span>
+            <span className="flex h-8 w-8 items-center justify-center rounded-full border-2 border-white bg-[#5750D8] text-[13px] font-bold text-white shadow-sm">✦</span>
+            <span className="flex h-8 w-8 items-center justify-center rounded-full border-2 border-white bg-[#E4B51E] text-[13px] font-bold text-white shadow-sm">✦</span>
+            <span className="flex h-9 min-w-9 items-center justify-center rounded-full border-2 border-white bg-white px-1 text-[10px] font-extrabold text-[#252B33] shadow-md">+۱۰</span>
+          </div>
+          <div className="text-right">
+            <p className="text-[11px] font-extrabold text-[#252B33] sm:text-xs">از ۱۵ فروشنده معتبر</p>
+            <p className="mt-0.5 text-[9px] text-[#9299A1]">دسترسی به محصولات متنوع از فروشگاه‌های مختلف</p>
+          </div>
         </div>
       </div>
 
