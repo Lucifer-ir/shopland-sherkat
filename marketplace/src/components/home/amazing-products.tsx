@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import {
+  ArrowLeft,
   Check,
   Heart,
   LoaderCircle,
@@ -286,7 +287,7 @@ function ProductCard({
         )}
       </Link>
 
-      <div className="mt-auto flex items-end justify-between gap-2 border-t border-[#F0F2F4] pt-2">
+      <div className="mt-auto flex items-end justify-between gap-2 border-t border-[#E6E9ED] pt-3">
         <div className="min-w-0 text-left">
           {product.oldPrice && <p className="text-[8px] text-[#A6ADB4] line-through">{product.oldPrice} ریال</p>}
           <p className="whitespace-nowrap text-[10px] font-extrabold tabular-nums text-[#202833] sm:text-[11px]">
