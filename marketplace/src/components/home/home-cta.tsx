@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { assetPath } from "@/lib/asset-path";
 
 export function HomeCta() {
   return (
@@ -26,7 +27,7 @@ export function HomeCta() {
 
         <div className="pointer-events-none absolute left-[-2%] top-[-24%] z-10 h-[124%] w-[58%] sm:left-0 sm:top-[-27%] sm:h-[127%] sm:w-[57%] md:top-[-30%] md:h-[130%]">
           <Image
-            src="/images/home/cta/cta.png"
+            src={assetPath("/images/home/cta/cta.png")}
             alt=""
             fill
             sizes="(max-width: 640px) 56vw, 55vw"
