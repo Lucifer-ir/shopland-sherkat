@@ -1,8 +1,8 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import Link from "next/link";
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft, ArrowRight } from "lucide-react";
 import { ProductCard, type Product } from "@/components/home/amazing-products";
 
 const bestSellingProducts: Product[] = [
@@ -120,6 +120,43 @@ export function BestSellingMobile() {
   const [activeFilter, setActiveFilter] = useState<(typeof filters)[number]["id"]>("all");
   const [quickView, setQuickView] = useState<Product | null>(null);
   const [favorites, setFavorites] = useState<string[]>([]);
+  const carouselRef = useRef<HTMLDivElement>(null);
+  const dragState = useRef({ active: false, startX: 0, startScrollLeft: 0, moved: false });
+  const suppressClick = useRef(false);
+
+  const handlePointerDown = (event: React.PointerEvent<HTMLDivElement>) => {
+    if (event.pointerType === "mouse" && event.button !== 0) return;
+    if ((event.target as HTMLElement).closest("button, a, input")) return;
+    const element = carouselRef.current;
+    if (!element) return;
+    dragState.current = { active: true, startX: event.clientX, startScrollLeft: element.scrollLeft, moved: false };
+    suppressClick.current = false;
+    element.setPointerCapture(event.pointerId);
+  };
+
+  const handlePointerMove = (event: React.PointerEvent<HTMLDivElement>) => {
+    const element = carouselRef.current;
+    if (!element || !dragState.current.active) return;
+    const distance = event.clientX - dragState.current.startX;
+    if (Math.abs(distance) > 5) dragState.current.moved = true;
+    if (dragState.current.moved) element.scrollLeft = dragState.current.startScrollLeft - distance;
+  };
+
+  const handlePointerUp = (event: React.PointerEvent<HTMLDivElement>) => {
+    const element = carouselRef.current;
+    if (element?.hasPointerCapture(event.pointerId)) element.releasePointerCapture(event.pointerId);
+    suppressClick.current = dragState.current.moved;
+    dragState.current.active = false;
+    if (suppressClick.current) window.setTimeout(() => { suppressClick.current = false; }, 0);
+  };
+
+  const moveSlide = (direction: "next" | "previous") => {
+    const element = carouselRef.current;
+    if (!element) return;
+    const card = element.querySelector<HTMLElement>("[data-best-selling-slide]");
+    const distance = (card?.getBoundingClientRect().width ?? 300) + 16;
+    element.scrollBy({ left: direction === "next" ? -distance : distance, behavior: "smooth" });
+  };
 
   const visibleProducts = useMemo(
     () =>
@@ -150,75 +187,53 @@ export function BestSellingMobile() {
       aria-labelledby="best-selling-mobile-title"
       className="mx-auto w-full max-w-[1580px] px-4 pb-10 pt-2 sm:px-6 sm:pb-12 lg:px-8"
     >
-      <div dir="rtl" className="flex flex-col gap-0 lg:flex-row lg:items-stretch lg:gap-0">
-        <aside dir="rtl" className="relative z-0 order-2 mt-5 flex min-h-[150px] w-full shrink-0 flex-col overflow-hidden rounded-[24px] bg-gradient-to-br from-[#55A6D8] via-[#268BCB] to-[#0876B9] px-4 pt-5 text-white sm:min-h-[160px] lg:order-1 lg:mt-0 lg:relative lg:top-0 lg:z-0 lg:h-full lg:min-h-[460px] lg:w-[220px] lg:self-stretch lg:flex-none lg:rounded-[24px] lg:px-5 lg:pt-7">
-          <div className="absolute -left-12 -top-14 h-44 w-44 rounded-full bg-white/10 blur-2xl" />
-          <div className="absolute -bottom-16 -right-10 h-48 w-48 rounded-full bg-[#075D9A]/20 blur-2xl" />
-          <div className="relative z-20 ml-auto flex w-full max-w-[145px] shrink-0 flex-col items-end self-start text-right lg:w-full lg:max-w-none">
-            <h2 id="best-selling-mobile-title" className="text-right text-[19px] font-extrabold leading-8 sm:text-[22px] lg:text-[18px] lg:leading-7">پرفروش‌ترین‌های موبایل</h2>
-            <p className="mt-1 text-right text-[11px] text-white/85 sm:text-[12px]">برترین‌ها را بخرید</p>
-            <Link href="/products?category=mobile&sort=best-selling" className="mt-5 inline-flex items-center gap-2 rounded-full bg-white/15 px-3 py-2 text-[10px] font-semibold text-white backdrop-blur-sm transition-colors hover:bg-white/25">
-              مشاهده محصولات <ArrowLeft size={14} />
-            </Link>
-          </div>
-        </aside>
-
-        <div dir="rtl" className="relative z-10 order-1 flex min-w-0 w-full flex-col gap-3 lg:order-2 lg:relative lg:z-10 lg:-mr-5 lg:flex-1">
-          <div dir="rtl" className="hidden w-full items-center justify-end text-left lg:flex lg:pr-16">
-            <div
-              role="tablist"
-              aria-label="دسته‌بندی پرفروش‌ها"
-              className="inline-flex max-w-full items-center gap-1 overflow-x-auto rounded-full bg-[#F3F5F7] p-1"
-            >
-              {filters.map((filter) => {
-                const active = activeFilter === filter.id;
-                return (
-                  <button
-                    key={filter.id}
-                    type="button"
-                    role="tab"
-                    aria-selected={active}
-                    onClick={() => setActiveFilter(filter.id)}
-                    className={`shrink-0 rounded-full px-4 py-2.5 text-[10px] font-medium transition-all duration-300 sm:px-5 sm:text-[11px] ${
-                      active
-                        ? "bg-white text-[#398BC5] shadow-[0_1px_4px_rgba(30,55,75,0.10)]"
-                        : "text-[#737D87] hover:text-[#263746]"
-                    }`}
-                  >
-                    {filter.label}
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-
-          <div key={`desktop-${activeFilter}`} className="best-selling-products-enter hidden min-w-0 flex-1 grid-cols-4 gap-3 lg:grid">
-            {visibleProducts.map((product) => (
-              <div key={product.id} className="min-w-0">
-                {renderProduct(product)}
-              </div>
-            ))}
-            {visibleProducts.length === 0 && (
-              <div className="col-span-4 flex min-h-[220px] items-center justify-center rounded-[18px] bg-[#F5F7F9] text-[12px] text-[#8996A1]">
-                محصولی در این دسته‌بندی موجود نیست.
-              </div>
-            )}
-          </div>
-
-          <div key={`mobile-${activeFilter}`} className="best-selling-products-enter best-selling-mobile-track -mx-4 flex snap-x snap-mandatory justify-center gap-3 overflow-x-auto px-4 pb-2 sm:-mx-6 sm:px-6 lg:hidden">
-            {visibleProducts.map((product) => (
-              <div key={product.id} className="w-[65%] min-w-[65%] translate-x-[-15px] snap-start sm:w-[308px] sm:min-w-[308px] sm:translate-x-0">
-                {renderProduct(product)}
-              </div>
-            ))}
-            {visibleProducts.length === 0 && (
-              <div className="flex min-h-[220px] w-full items-center justify-center rounded-[18px] bg-[#F5F7F9] text-[12px] text-[#8996A1]">
-                محصولی در این دسته‌بندی موجود نیست.
-              </div>
-            )}
-          </div>
+      <div className="mb-4 flex flex-col gap-3 sm:mb-5 sm:flex-row sm:items-end sm:justify-between">
+        <div className="min-w-0 text-right">
+          <h2 id="best-selling-mobile-title" className="text-[17px] font-extrabold leading-7 text-[#202833] sm:text-[20px]">پرفروش‌ترین‌های موبایل</h2>
+          <p className="mt-1 text-[10px] leading-5 text-[#9299A1] sm:text-[11px]">برترین‌ها را با بهترین قیمت بخرید</p>
         </div>
+        <div role="tablist" aria-label="دسته‌بندی پرفروش‌ها" className="flex w-fit max-w-full items-center gap-1 overflow-x-auto rounded-full bg-[#F3F5F7] p-1">
+          {filters.map((filter) => {
+            const active = activeFilter === filter.id;
+            return (
+              <button key={filter.id} type="button" role="tab" aria-selected={active} onClick={() => setActiveFilter(filter.id)}
+                className={`shrink-0 rounded-full px-4 py-2.5 text-[10px] font-medium transition-all duration-300 sm:px-5 sm:text-[11px] ${active ? "bg-white text-[#398BC5] shadow-[0_1px_4px_rgba(30,55,75,0.10)]" : "text-[#737D87] hover:text-[#263746]"}`}>
+                {filter.label}
+              </button>
+            );
+          })}
+        </div>
+      </div>
 
+      <div className="relative isolate w-full">
+        <aside aria-hidden="true" className="pointer-events-none absolute -bottom-2 -right-1 top-5 z-0 hidden w-[220px] rounded-[24px] bg-gradient-to-br from-[#55A6D8] via-[#268BCB] to-[#0876B9] lg:block" />
+        <div ref={carouselRef} dir="rtl" onPointerDown={handlePointerDown} onPointerMove={handlePointerMove} onPointerUp={handlePointerUp} onPointerCancel={handlePointerUp}
+          onDragStart={(event) => event.preventDefault()}
+          onClickCapture={(event) => {
+            if (suppressClick.current) {
+              event.preventDefault();
+              event.stopPropagation();
+              suppressClick.current = false;
+            }
+          }}
+          className="best-selling-track relative z-10 flex w-full snap-x snap-mandatory gap-3 overflow-x-auto px-1 pb-2 pt-5 cursor-grab select-none active:cursor-grabbing sm:gap-4">
+          {visibleProducts.map((product) => (
+            <div key={product.id} data-best-selling-slide className="best-selling-card-enter w-[72%] min-w-[72%] shrink-0 snap-start sm:w-[308px] sm:min-w-[308px] lg:w-[calc((100%-48px)/4)] lg:min-w-[calc((100%-48px)/4)]">
+              {renderProduct(product)}
+            </div>
+          ))}
+          {visibleProducts.length === 0 && (
+            <div className="flex min-h-[220px] w-full shrink-0 items-center justify-center rounded-[18px] bg-[#F5F7F9] text-[12px] text-[#8996A1]">محصولی در این دسته‌بندی موجود نیست.</div>
+          )}
+        </div>
+      </div>
+
+      <div className="mt-3 flex items-center justify-between">
+        <p className="text-[9px] text-[#9AA1A9]">برای جابه‌جایی محصولات، اسلایدر را بکشید یا از دکمه‌ها استفاده کنید.</p>
+        <div className="flex items-center gap-2" dir="ltr">
+          <button type="button" onClick={() => moveSlide("previous")} aria-label="اسلاید قبلی" className="flex h-8 w-8 items-center justify-center rounded-full border border-[#E8EDF1] bg-white text-[#687783] transition-colors hover:border-[#398BC5] hover:text-[#398BC5]"><ArrowLeft size={15} /></button>
+          <button type="button" onClick={() => moveSlide("next")} aria-label="اسلاید بعدی" className="flex h-8 w-8 items-center justify-center rounded-full border border-[#E8EDF1] bg-white text-[#687783] transition-colors hover:border-[#398BC5] hover:text-[#398BC5]"><ArrowRight size={15} /></button>
+        </div>
       </div>
 
       {quickView && (
@@ -255,18 +270,18 @@ export function BestSellingMobile() {
       )}
 
       <style jsx>{`
-        .best-selling-mobile-track { scrollbar-width: none; -ms-overflow-style: none; }
-        .best-selling-mobile-track::-webkit-scrollbar { display: none; }
-        .best-selling-products-enter > div { animation: best-selling-card-enter 560ms cubic-bezier(.22,.7,.25,1) both; }
-        .best-selling-products-enter > div:nth-child(2) { animation-delay: 45ms; }
-        .best-selling-products-enter > div:nth-child(3) { animation-delay: 90ms; }
-        .best-selling-products-enter > div:nth-child(4) { animation-delay: 135ms; }
+        .best-selling-track { scrollbar-width: none; -ms-overflow-style: none; touch-action: pan-y; }
+        .best-selling-track::-webkit-scrollbar { display: none; }
+        .best-selling-card-enter { animation: best-selling-card-enter 560ms cubic-bezier(.22,.7,.25,1) both; }
+        .best-selling-card-enter:nth-child(2) { animation-delay: 45ms; }
+        .best-selling-card-enter:nth-child(3) { animation-delay: 90ms; }
+        .best-selling-card-enter:nth-child(4) { animation-delay: 135ms; }
         @keyframes best-selling-card-enter {
           from { opacity: 0; transform: translate3d(0, 16px, 0) scale(.985); filter: blur(3px); }
           to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); filter: blur(0); }
         }
         @media (prefers-reduced-motion: reduce) {
-          .best-selling-products-enter > div { animation: none !important; }
+          .best-selling-card-enter { animation: none !important; }
         }
       `}</style>
     </section>
