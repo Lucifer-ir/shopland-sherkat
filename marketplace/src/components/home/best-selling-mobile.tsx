@@ -94,7 +94,7 @@ export function BestSellingMobile() {
       aria-labelledby="best-selling-mobile-title"
       className="mx-auto w-full max-w-[1580px] px-4 pb-10 pt-2 sm:px-6 sm:pb-12 lg:px-8"
     >
-      <div dir="ltr" className="flex flex-col gap-0 lg:flex-row lg:items-stretch lg:gap-4">
+      <div dir="ltr" className="flex flex-col gap-0 lg:flex-row lg:items-stretch lg:gap-0">
         <aside dir="rtl" className="relative z-0 order-1 flex h-[414px] w-[65%] shrink-0 self-end flex-col justify-start overflow-hidden rounded-[24px] bg-gradient-to-br from-[#55A6D8] via-[#268BCB] to-[#0876B9] px-4 pt-5 text-white sm:h-[440px] lg:order-2 lg:h-[540px] lg:min-h-[540px] lg:flex-none lg:shrink-0 lg:w-[220px] lg:self-start lg:justify-start lg:rounded-[22px] lg:px-5 lg:pt-7">
           <div className="absolute -left-12 -top-14 h-44 w-44 rounded-full bg-white/10 blur-2xl" />
           <div className="absolute -bottom-16 -right-10 h-48 w-48 rounded-full bg-[#075D9A]/20 blur-2xl" />
@@ -119,7 +119,7 @@ export function BestSellingMobile() {
           <ArrowLeft className="absolute left-5 top-1/2 -translate-y-1/2 text-white/80" size={18} />
         </aside>
 
-        <div dir="rtl" className="relative z-10 order-2 -mt-[334px] flex min-w-0 flex-1 flex-col gap-3 lg:order-1 lg:-mr-16 lg:mt-0">
+        <div dir="rtl" className="relative z-10 order-2 -mt-[334px] flex min-w-0 flex-1 flex-col gap-3 lg:order-1 lg:mr-0 lg:mt-0 lg:w-[calc(100%-156px)] lg:flex-none">
           <div dir="rtl" className="hidden w-full items-center justify-end text-left lg:flex lg:pr-16">
             <div
               role="tablist"
