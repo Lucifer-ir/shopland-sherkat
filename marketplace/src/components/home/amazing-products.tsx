@@ -97,6 +97,82 @@ const products: Product[] = [
       { label: "نقره‌ای", value: "silver", color: "#D8DDE2" },
     ],
   },
+  {
+    id: "laptop-repeat-1",
+    title: "لپ‌تاپ گیمینگ لنوو IdeaPad Gaming",
+    image: "/images/home/amazing_product/laptob.png",
+    category: "xiaomi",
+    price: "۲۰۰٬۹۴۹٬۰۰۰",
+    oldPrice: "۲۲۰٬۰۰۰٬۰۰۰",
+    badge: "پیشنهاد ویژه",
+    topBadge: "جدید",
+    href: "/products/lenovo-ideapad-gaming",
+    optionLabel: "انتخاب رنگ",
+    options: [
+      { label: "خاکستری", value: "gray", color: "#68717D" },
+      { label: "مشکی", value: "black", color: "#20242A" },
+      { label: "نقره‌ای", value: "silver", color: "#D8DDE2" },
+    ],
+  },
+  {
+    id: "ps5-repeat-1",
+    title: "کنسول بازی سونی مدل PlayStation 5 Pro",
+    image: "/images/home/amazing_product/ps5.png",
+    category: "samsung",
+    price: "۲۰۰٬۹۴۹٬۰۰۰",
+    oldPrice: "۲۲۰٬۰۰۰٬۰۰۰",
+    badge: "دیجیتال پلاس",
+    href: "/products/playstation-5-pro",
+    optionLabel: "انتخاب مدل",
+    options: [
+      { label: "دیجیتال", value: "digital", color: "#F5F5F5" },
+      { label: "دیسک‌خور", value: "disc", color: "#C9D2DC" },
+    ],
+  },
+  {
+    id: "tv-repeat-1",
+    title: "تلویزیون LED هوشمند دوو مدل ۵۵ اینچ",
+    image: "/images/home/amazing_product/tv.png",
+    category: "samsung",
+    price: "۲۰۰٬۹۴۹٬۰۰۰",
+    oldPrice: "۲۲۰٬۰۰۰٬۰۰۰",
+    badge: "دیجیتال پلاس",
+    href: "/products/daewoo-smart-tv",
+    optionLabel: "انتخاب سایز",
+    options: [
+      { label: "۵۵ اینچ", value: "55", color: "#D8E0E8" },
+      { label: "۶۵ اینچ", value: "65", color: "#AAB8C8" },
+      { label: "۷۵ اینچ", value: "75", color: "#65788D" },
+    ],
+  },
+  {
+    id: "adapter-repeat-1",
+    title: "آداپتور شارژر دیواری اپل مدل USB-C",
+    image: "/images/home/amazing_product/adaptour.png",
+    category: "iphone",
+    price: "۲٬۹۴۹٬۰۰۰",
+    oldPrice: "۳٬۴۰۰٬۰۰۰",
+    badge: "پیشنهاد ویژه",
+    href: "/products/apple-adapter",
+    maxQuantity: 1,
+  },
+  {
+    id: "laptop-repeat-2",
+    title: "لپ‌تاپ گیمینگ لنوو IdeaPad Gaming",
+    image: "/images/home/amazing_product/laptob.png",
+    category: "xiaomi",
+    price: "۲۰۰٬۹۴۹٬۰۰۰",
+    oldPrice: "۲۲۰٬۰۰۰٬۰۰۰",
+    badge: "پیشنهاد ویژه",
+    topBadge: "جدید",
+    href: "/products/lenovo-ideapad-gaming",
+    optionLabel: "انتخاب رنگ",
+    options: [
+      { label: "خاکستری", value: "gray", color: "#68717D" },
+      { label: "مشکی", value: "black", color: "#20242A" },
+      { label: "نقره‌ای", value: "silver", color: "#D8DDE2" },
+    ],
+  },
 ];
 
 const filters = [
@@ -464,6 +540,19 @@ export function AmazingProducts() {
             </div>
           );
         })}
+        <div className="shrink-0 w-[72%] min-w-[72%] sm:w-[308px] sm:min-w-[308px]">
+          <Link
+            href="/products"
+            aria-label="مشاهده همه پیشنهادها"
+            className="group flex h-[420px] w-full flex-col items-center justify-center rounded-[18px] border border-dashed border-[#C9DCE9] bg-gradient-to-br from-[#F8FBFD] to-[#EEF6FB] p-5 text-center transition-colors duration-300 hover:border-[#398BC5] hover:from-[#F1F8FC] hover:to-[#E7F2F9] sm:h-[453px]"
+          >
+            <span className="mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-white text-[#398BC5] shadow-sm transition-transform duration-300 group-hover:translate-x-[-3px]">
+              <ArrowLeft size={23} />
+            </span>
+            <span className="text-[13px] font-extrabold text-[#263746]">مشاهده همه</span>
+            <span className="mt-2 text-[10px] leading-5 text-[#8996A1]">همه پیشنهادهای ویژه را ببینید</span>
+          </Link>
+        </div>
       </div>
 
       <div className="mt-3 flex items-center justify-between">
