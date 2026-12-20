@@ -305,15 +305,14 @@ function ProductCard({
               <ShoppingCart size={15} />
               <span className="absolute -right-1 -top-1 flex h-4 min-w-4 items-center justify-center rounded-full border border-white bg-[#263746] px-1 text-[8px] font-bold text-white">{cart.quantity}</span>
             </Link>
-            <button
-              type="button"
-              onClick={removeFromCart}
-              aria-label="حذف محصول از سبد خرید"
-              className="relative hidden h-8 w-8 items-center justify-center rounded-full bg-gradient-to-br from-[#43C99A] to-[#159B70] text-white shadow-[0_3px_9px_rgba(21,155,112,0.24)] transition-all duration-300 active:scale-95 md:flex"
+            <Link
+              href="/cart"
+              aria-label="رفتن به سبد خرید"
+              className="relative hidden h-8 w-8 items-center justify-center rounded-full bg-gradient-to-br from-[#43C99A] to-[#159B70] text-white transition-transform duration-200 active:scale-95 md:flex"
             >
-              {loading ? <LoaderCircle size={15} className="animate-spin" /> : <ShoppingCart size={15} />}
+              <ShoppingCart size={15} />
               <span className="absolute -right-1 -top-1 flex h-4 min-w-4 animate-in zoom-in items-center justify-center rounded-full border border-white bg-[#263746] px-1 text-[8px] font-bold text-white">{cart.quantity}</span>
-            </button>
+            </Link>
             </>
           ) : (
             <>
@@ -333,19 +332,14 @@ function ProductCard({
               }}
               onMouseLeave={scheduleCollapse}
             >
-              <button
-                type="button"
-                onClick={() => {
-                  if (collapseTimer.current) clearTimeout(collapseTimer.current);
-                  setExpandedQuantity(true);
-                  scheduleCollapse();
-                }}
-                aria-label="سبد خرید"
+              <Link
+                href="/cart"
+                aria-label="رفتن به سبد خرید"
                 className="relative z-10 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#43C99A] to-[#159B70] text-white transition-transform duration-200 active:scale-95"
               >
                 <ShoppingCart size={15} />
                 <span className="absolute -right-1 -top-1 flex h-4 min-w-4 animate-in zoom-in items-center justify-center rounded-full border border-white bg-[#263746] px-1 text-[8px] font-bold text-white">{cart.quantity}</span>
-              </button>
+              </Link>
 
               <div className="flex h-8 w-0 items-center justify-between overflow-hidden rounded-full border-0 border-transparent bg-white px-0 opacity-0 transition-[width,opacity] duration-300 ease-out group-hover/quantity:w-[88px] group-hover/quantity:border group-hover/quantity:border-[#E6EBEF] group-hover/quantity:px-1 group-hover/quantity:opacity-100">
                 <button
