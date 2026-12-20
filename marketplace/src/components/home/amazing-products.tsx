@@ -38,7 +38,7 @@ export type Product = {
   options?: ProductOption[];
 };
 
-const products: Product[] = [
+export const products: Product[] = [
   {
     id: "tv",
     title: "تلویزیون LED هوشمند دوو مدل ۵۵ اینچ",
