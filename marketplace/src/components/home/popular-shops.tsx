@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowLeft, ShieldCheck, Star } from "lucide-react";
 import { useRef } from "react";
+import { assetPath } from "@/lib/asset-path";
 
 type Shop = {
   id: number;
@@ -68,7 +69,7 @@ function ShopCard({ shop, large = false }: { shop: Shop; large?: boolean }) {
       className={`group relative isolate block min-w-0 overflow-hidden rounded-[20px] bg-[#202B38] text-white ${large ? "h-[290px] sm:h-[360px] lg:col-start-3 lg:row-span-2 lg:h-full" : "h-[220px] sm:h-[235px]"}`}
     >
       <Image
-        src={shop.image}
+        src={assetPath(shop.image)}
         alt={shop.name}
         fill
         priority={shop.featured}
