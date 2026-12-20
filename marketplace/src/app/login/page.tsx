@@ -80,7 +80,7 @@ export default function LoginPage() {
   };
 
   return (
-    <main className="login-shell min-h-screen bg-white p-0 sm:bg-[#F4F4F4] sm:p-3 lg:p-5" dir="rtl">
+    <main className="mobile-readable-type login-shell min-h-screen bg-white p-0 sm:bg-[#F4F4F4] sm:p-3 lg:p-5" dir="rtl">
       <style jsx>{`
         @keyframes registerReveal {
           from { opacity: 0; transform: translateY(13px); }
