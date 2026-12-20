@@ -65,7 +65,7 @@ function ShopCard({ shop, large = false }: { shop: Shop; large?: boolean }) {
   return (
     <Link
       href={`/shops/${shop.id}`}
-      className={`group relative isolate block min-w-0 overflow-hidden rounded-[20px] bg-[#202B38] text-white ${large ? "h-[290px] sm:h-[360px] lg:col-start-3 lg:row-span-2 lg:h-full" : "h-[205px] sm:h-[220px]"}`}
+      className={`group relative isolate block min-w-0 overflow-hidden rounded-[20px] bg-[#202B38] text-white ${large ? "h-[290px] sm:h-[360px] lg:col-start-3 lg:row-span-2 lg:h-full" : "h-[132px] sm:h-[150px]"}`}
     >
       <Image
         src={shop.image}
@@ -129,7 +129,7 @@ export function PopularShops() {
         </p>
       </header>
 
-      <div dir="ltr" className="hidden grid-cols-3 grid-rows-2 gap-3 lg:grid lg:gap-4">
+      <div dir="ltr" className="hidden grid-cols-[1fr_1fr_1.08fr] grid-rows-2 gap-3 lg:grid lg:gap-4">
         <div className="col-start-3 row-span-2 min-h-0"><ShopCard shop={shops[0]} large /></div>
         <div className="col-start-2 row-start-1 min-h-0"><ShopCard shop={shops[1]} /></div>
         <div className="col-start-1 row-start-1 min-h-0"><ShopCard shop={shops[2]} /></div>
