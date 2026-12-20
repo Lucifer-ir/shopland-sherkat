@@ -4,6 +4,7 @@ import { useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { ProductCard, type Product } from "@/components/home/amazing-products";
+import { assetPath } from "@/lib/asset-path";
 
 const bestSellingProducts: Product[] = [
   {
