@@ -13,7 +13,7 @@ import { FooterBottom } from "./footer-bottom";
 
 export function SiteFooter() {
   return (
-    <footer dir="rtl" className="w-full border-t border-[#EDF0F2] bg-white text-[#263746]">
+    <footer dir="rtl" className="w-full bg-white text-[#263746]">
       <div className="mx-auto w-full max-w-[1580px] px-4 sm:px-6 lg:px-8">
         <FooterBenefits />
         <FooterTop socials={footerSocials} />
