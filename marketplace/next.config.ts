@@ -6,8 +6,6 @@ const nextConfig: NextConfig = {
   trailingSlash: true,
   images: { unoptimized: true, loader: "custom", loaderFile: "./src/lib/image-loader.ts" },
   /* config options here */
-  cacheComponents: true,
-  partialPrefetching: true,
   turbopack: {
     rules: {
       "*.css": {
