@@ -150,7 +150,6 @@ export function BestSellingMobile() {
             )}
           </div>
         </div>
-      </div>
 
         <aside dir="rtl" className="relative z-0 order-2 mt-5 flex min-h-[150px] w-full shrink-0 flex-col overflow-hidden rounded-[24px] bg-gradient-to-br from-[#55A6D8] via-[#268BCB] to-[#0876B9] px-4 pt-5 text-white sm:min-h-[160px] lg:mt-6 lg:min-h-[170px] lg:w-full lg:rounded-[22px] lg:px-8 lg:pt-7">
           <div className="absolute -left-12 -top-14 h-44 w-44 rounded-full bg-white/10 blur-2xl" />
