@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import {
   ArrowLeft,
+  ArrowRight,
   Check,
   Heart,
   LoaderCircle,
@@ -478,7 +479,7 @@ export function AmazingProducts() {
     const distance = event.clientX - dragState.current.startX;
     if (Math.abs(distance) > 5) dragState.current.moved = true;
     if (dragState.current.moved) {
-      element.scrollLeft = dragState.current.startScrollLeft + distance;
+      element.scrollLeft = dragState.current.startScrollLeft - distance;
     }
   };
 
@@ -500,6 +501,15 @@ export function AmazingProducts() {
     activeFilter === "all"
       ? products
       : products.filter((product) => product.category === activeFilter);
+  const showViewAllCard = visibleProducts.length > 14;
+  const carouselProducts = visibleProducts.slice(0, showViewAllCard ? 13 : 14);
+
+  const scrollCarousel = (direction: "previous" | "next") => {
+    const element = carouselRef.current;
+    if (!element) return;
+    const distance = Math.max(280, Math.round(element.clientWidth * 0.75));
+    element.scrollBy({ left: direction === "next" ? -distance : distance, behavior: "smooth" });
+  };
 
   return (
     <section
@@ -569,56 +579,64 @@ export function AmazingProducts() {
             suppressClick.current = false;
           }
         }}
-        className="amazing-products-track flex cursor-grab select-none snap-x snap-mandatory gap-3 overflow-x-auto scroll-smooth pb-2 active:cursor-grabbing sm:gap-4"
+        className="amazing-products-track mx-2 flex cursor-grab select-none snap-x snap-mandatory gap-3 overflow-x-auto scroll-smooth px-2 pb-2 active:cursor-grabbing sm:mx-3 sm:gap-4 sm:px-3"
       >
-        {products.map((product) => {
-          const isVisible = activeFilter === "all" || product.category === activeFilter;
-
-          return (
-            <div
-              key={product.id}
-              aria-hidden={!isVisible}
-              className={`amazing-product-enter shrink-0 overflow-hidden transition-[width,min-width,opacity,transform] duration-500 ease-[cubic-bezier(.22,.7,.25,1)] ${isVisible ? "w-[72%] min-w-[72%] translate-y-0 opacity-100 sm:w-[308px] sm:min-w-[308px]" : "w-0 min-w-0 translate-y-2 opacity-0"}`}
-            >
-              <ProductCard
-                product={product}
-                isFavorite={favorites.includes(product.id)}
-                onToggleFavorite={() =>
-                  setFavorites((current) =>
-                    current.includes(product.id)
-                      ? current.filter((id) => id !== product.id)
-                      : [...current, product.id],
-                  )
-                }
-                onQuickView={() => setQuickView(product)}
-              />
-            </div>
-          );
-        })}
-        <div className="shrink-0 w-[72%] min-w-[72%] sm:w-[308px] sm:min-w-[308px]">
-          <Link
-            href="/products"
-            aria-label="مشاهده همه پیشنهادها"
-            className="group flex h-[420px] w-full flex-col items-center justify-center rounded-[18px] border border-dashed border-[#C9DCE9] bg-gradient-to-br from-[#F8FBFD] to-[#EEF6FB] p-5 text-center transition-colors duration-300 hover:border-[#398BC5] hover:from-[#F1F8FC] hover:to-[#E7F2F9] sm:h-[453px]"
+        {carouselProducts.map((product) => (
+          <div
+            key={product.id}
+            className="amazing-product-enter w-[72%] min-w-[72%] shrink-0 overflow-hidden transition-transform duration-500 ease-[cubic-bezier(.22,.7,.25,1)] sm:w-[308px] sm:min-w-[308px]"
           >
-            <span className="mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-white text-[#398BC5] shadow-sm transition-transform duration-300 group-hover:translate-x-[-3px]">
-              <ArrowLeft size={23} />
-            </span>
-            <span className="text-[13px] font-extrabold text-[#263746]">مشاهده همه</span>
-            <span className="mt-2 text-[10px] leading-5 text-[#8996A1]">همه پیشنهادهای ویژه را ببینید</span>
-          </Link>
-        </div>
+            <ProductCard
+              product={product}
+              isFavorite={favorites.includes(product.id)}
+              onToggleFavorite={() =>
+                setFavorites((current) =>
+                  current.includes(product.id)
+                    ? current.filter((id) => id !== product.id)
+                    : [...current, product.id],
+                )
+              }
+              onQuickView={() => setQuickView(product)}
+            />
+          </div>
+        ))}
+        {showViewAllCard && (
+          <div className="w-[72%] min-w-[72%] shrink-0 sm:w-[308px] sm:min-w-[308px]">
+            <Link
+              href="/products"
+              aria-label="مشاهده همه پیشنهادها"
+              className="group flex h-[420px] w-full flex-col items-center justify-center rounded-[18px] border border-[#E8EEF3] bg-[#F8FAFC] p-5 text-center transition-colors duration-300 hover:border-[#C8DCEB] hover:bg-[#F1F7FB] sm:h-[453px]"
+            >
+              <span className="mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-white text-[#398BC5] transition-transform duration-300 group-hover:-translate-x-1">
+                <ArrowLeft size={21} />
+              </span>
+              <span className="text-[13px] font-extrabold text-[#263746]">مشاهده همه</span>
+              <span className="mt-2 text-[10px] leading-5 text-[#8996A1]">تمام پیشنهادهای ویژه</span>
+            </Link>
+          </div>
+        )}
       </div>
 
       <div className="mt-3 flex items-center justify-between">
-        <p className="text-[9px] text-[#9AA1A9]">برای دیدن محصولات بیشتر، اسلاید کنید</p>
-        <Link
-          href="/products"
-          className="inline-flex items-center gap-2 text-[9px] font-medium text-[#398BC5] transition-all hover:gap-3 sm:text-[10px]"
-        >
-          مشاهده همه پیشنهادها
-          <ArrowLeft size={13} />
-        </Link>
+        <p className="text-[9px] text-[#9AA1A9]">برای جابه‌جایی محصولات از دکمه‌ها یا کشیدن اسلایدر استفاده کنید</p>
+        <div className="flex items-center gap-2" dir="ltr">
+          <button
+            type="button"
+            onClick={() => scrollCarousel("previous")}
+            aria-label="اسلاید قبلی"
+            className="flex h-8 w-8 items-center justify-center rounded-full border border-[#E8EDF1] bg-white text-[#687783] transition-colors hover:border-[#398BC5] hover:text-[#398BC5]"
+          >
+            <ArrowLeft size={15} />
+          </button>
+          <button
+            type="button"
+            onClick={() => scrollCarousel("next")}
+            aria-label="اسلاید بعدی"
+            className="flex h-8 w-8 items-center justify-center rounded-full border border-[#E8EDF1] bg-white text-[#687783] transition-colors hover:border-[#398BC5] hover:text-[#398BC5]"
+          >
+            <ArrowRight size={15} />
+          </button>
+        </div>
       </div>
 
       {quickView && (
