@@ -3,18 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { FormEvent, useEffect, useRef, useState } from "react";
-import {
-  ArrowRight,
-  ArrowLeft,
-  CheckCircle2,
-  ChevronLeft,
-  LoaderCircle,
-  LockKeyhole,
-  MessageCircle,
-  Phone,
-  ShieldCheck,
-  Sparkles,
-} from "lucide-react";
+import { ArrowRight, ArrowLeft, CheckCircle2, ChevronLeft, LoaderCircle, Phone, ShieldCheck } from "lucide-react";
 import { assetPath } from "@/lib/asset-path";
 
 type Step = "phone" | "code" | "success";
@@ -23,16 +12,10 @@ export default function LoginPage() {
   const [step, setStep] = useState<Step>("phone");
   const [mobile, setMobile] = useState("");
   const [code, setCode] = useState("");
-  const [loading, setLoading] = useState(true);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const [seconds, setSeconds] = useState(0);
   const codeRef = useRef<HTMLInputElement>(null);
-
-  useEffect(() => {
-    const timer = window.setTimeout(() => setLoading(false), 650);
-    return () => window.clearTimeout(timer);
-  }, []);
 
   useEffect(() => {
     if (seconds <= 0) return;
@@ -41,18 +24,17 @@ export default function LoginPage() {
   }, [seconds]);
 
   useEffect(() => {
-    if (step === "code") {
-      const timer = window.setTimeout(() => codeRef.current?.focus(), 350);
-      return () => window.clearTimeout(timer);
-    }
+    if (step !== "code") return;
+    const timer = window.setTimeout(() => codeRef.current?.focus(), 350);
+    return () => window.clearTimeout(timer);
   }, [step]);
 
-  const normalizeMobile = (value: string) => value.replace(/\\D/g, "").slice(0, 11);
+  const normalizeMobile = (value: string) => value.replace(/\D/g, "").slice(0, 11);
 
   const submitPhone = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     setError("");
-    if (!/^09\\d{9}$/.test(mobile)) {
+    if (!/^09\d{9}$/.test(mobile)) {
       setError("شماره موبایل باید با ۰۹ شروع شود و ۱۱ رقم باشد.");
       return;
     }
@@ -62,13 +44,13 @@ export default function LoginPage() {
       setCode("");
       setStep("code");
       setSeconds(90);
-    }, 750);
+    }, 650);
   };
 
   const submitCode = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     setError("");
-    if (!/^\\d{6}$/.test(code)) {
+    if (!/^\d{6}$/.test(code)) {
       setError("کد تأیید باید ۶ رقم باشد.");
       return;
     }
@@ -76,7 +58,7 @@ export default function LoginPage() {
     window.setTimeout(() => {
       setBusy(false);
       setStep("success");
-    }, 850);
+    }, 700);
   };
 
   const resendCode = () => {
@@ -88,7 +70,7 @@ export default function LoginPage() {
       setSeconds(90);
       setCode("");
       codeRef.current?.focus();
-    }, 650);
+    }, 600);
   };
 
   const backToPhone = () => {
@@ -97,137 +79,132 @@ export default function LoginPage() {
     setError("");
   };
 
-  if (loading) {
-    return (
-      <main className="login-shell flex min-h-screen items-center justify-center bg-[#F7F9FB]" dir="rtl">
-        <div className="flex flex-col items-center gap-5">
-          <span className="text-[34px] font-black tracking-tight text-[#398BC5]">LODO</span>
-          <span className="h-1 w-32 overflow-hidden rounded-full bg-[#E5EDF3]">
-            <span className="login-loading-bar block h-full rounded-full bg-[#398BC5]" />
-          </span>
-          <span className="text-[11px] text-[#98A3AE]">در حال آماده‌سازی تجربه ورود...</span>
-        </div>
-      </main>
-    );
-  }
-
   return (
-    <main className="login-shell min-h-screen bg-[#F7F9FB] p-0 sm:p-5 lg:p-7" dir="rtl">
-      <div className="login-card mx-auto grid min-h-[calc(100vh-40px)] w-full max-w-[1440px] overflow-hidden bg-white shadow-[0_24px_80px_rgba(27,48,68,0.08)] sm:min-h-[680px] sm:rounded-[24px] lg:min-h-[min(820px,calc(100vh-56px))] lg:grid-cols-2">
-        <section className="login-art relative order-1 min-h-[245px] overflow-hidden bg-[#17191D] sm:min-h-[300px] lg:order-1 lg:min-h-full">
-          <Image
-            src={assetPath("/images/register/register.png")}
-            alt="تجربه خرید از فروشگاه‌های لودو"
-            fill
-            priority
-            sizes="(max-width: 1023px) 100vw, 50vw"
-            className="object-cover object-center"
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-black/5 lg:bg-gradient-to-r lg:from-black/10 lg:via-transparent lg:to-black/10" />
-          <div className="absolute bottom-5 right-5 left-5 z-10 text-white sm:bottom-7 sm:right-7 lg:bottom-10 lg:right-10">
-            <span className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-black/20 px-3 py-2 text-[10px] backdrop-blur-md">
-              <Sparkles size={13} />
-              خرید ساده‌تر، انتخاب هوشمندانه‌تر
-            </span>
-            <h2 className="mt-3 max-w-[440px] text-[18px] font-black leading-[1.8] sm:text-[22px] lg:text-[28px]">
-              دنیای خریدت را با لودو، یک‌جا تجربه کن.
-            </h2>
-            <p className="mt-1 max-w-[420px] text-[10px] leading-6 text-white/75 sm:text-[11px]">
-              از فروشگاه‌های متنوع دیدن کن، مقایسه کن و با خیال راحت انتخاب کن.
-            </p>
+    <main className="login-shell min-h-screen bg-white p-0 sm:bg-[#F4F4F4] sm:p-3 lg:p-5" dir="rtl">
+      <style jsx>{`
+        @keyframes registerReveal {
+          from { opacity: 0; transform: translateY(13px); }
+          to { opacity: 1; transform: translateY(0); }
+        }
+        .register-reveal { opacity: 0; animation: registerReveal 560ms cubic-bezier(.2,.75,.25,1) forwards; }
+        .register-d1 { animation-delay: 80ms; }
+        .register-d2 { animation-delay: 170ms; }
+        .register-d3 { animation-delay: 260ms; }
+        .register-d4 { animation-delay: 350ms; }
+        .register-d5 { animation-delay: 440ms; }
+        .register-d6 { animation-delay: 530ms; }
+        @media (prefers-reduced-motion: reduce) {
+          .register-reveal { opacity: 1; animation: none; }
+        }
+      `}</style>
+
+      <div className="mx-auto grid min-h-screen w-full max-w-[1440px] grid-cols-1 overflow-hidden bg-white sm:min-h-[calc(100vh-24px)] sm:rounded-[10px] lg:min-h-[calc(100vh-40px)] lg:grid-cols-[58%_42%]">
+        {/* تصویر تبلیغاتی؛ در موبایل مطابق مرجع نمایش داده نمی‌شود */}
+        <section dir="ltr" className="relative hidden min-h-[620px] bg-white p-[10px] lg:block">
+          <div className="relative h-full min-h-[600px] overflow-hidden rounded-[9px] bg-[#17191D]">
+            <Image
+              src={assetPath("/images/register/register.png")}
+              alt="LODO online shopping"
+              fill
+              priority
+              sizes="58vw"
+              className="object-cover object-center"
+            />
           </div>
         </section>
 
-        <section className="relative order-2 flex min-w-0 items-center justify-center px-5 py-8 sm:px-10 sm:py-12 lg:px-12 xl:px-20">
-          <div className="absolute right-6 top-6 hidden lg:block">
-            <Link href="/" aria-label="صفحه اصلی لودو" className="text-[30px] font-black tracking-tight text-[#398BC5]">LODO</Link>
-          </div>
-          <div className="w-full max-w-[390px]">
-            <div className="mb-9 flex items-center justify-between lg:mb-14">
-              <Link href="/" aria-label="صفحه اصلی لودو" className="text-[27px] font-black tracking-tight text-[#398BC5] lg:hidden">LODO</Link>
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#F2F8FC] px-3 py-2 text-[9px] font-medium text-[#398BC5]">
-                <ShieldCheck size={13} />
-                ورود امن و سریع
-              </span>
-            </div>
+        <section className="relative flex min-h-screen min-w-0 items-start justify-center bg-white px-6 pb-8 pt-7 sm:min-h-[calc(100vh-24px)] sm:px-10 lg:min-h-0 lg:items-center lg:px-10 xl:px-16">
+          <Link href="/" aria-label="صفحه اصلی لودو" className="register-reveal register-d1 absolute right-6 top-6 text-[27px] font-black leading-none tracking-tight text-[#398BC5] lg:right-8 lg:top-7 lg:text-[30px]">
+            LODO
+          </Link>
 
-            <div key={step} className="login-step-enter">
+          <div className="w-full max-w-[340px] pt-20 sm:pt-24 lg:pt-8">
+            <div key={step} className="register-step">
               {step === "phone" && (
                 <>
-                  <div className="mb-7">
-                    <p className="mb-2 text-[10px] font-semibold text-[#398BC5]">خوش آمدید</p>
-                    <h1 className="text-[23px] font-black tracking-tight text-[#202833] sm:text-[26px]">ورود یا ثبت‌نام</h1>
-                    <p className="mt-2 text-[11px] leading-6 text-[#929BA5]">برای ادامه، شماره موبایل خود را وارد کنید.</p>
+                  <div className="register-reveal register-d1 mb-6 text-right">
+                    <h1 className="text-[20px] font-extrabold leading-8 text-[#222831]">ورود یا ثبت نام</h1>
+                    <p className="mt-1 text-[10px] leading-5 text-[#92979D]">برای ادامه، شماره موبایل خود را وارد کنید.</p>
                   </div>
-                  <form onSubmit={submitPhone} className="space-y-4">
-                    <label className="block">
-                      <span className="mb-2 block text-[10px] font-semibold text-[#4C5662]">شماره موبایل</span>
-                      <span className="flex h-[52px] items-center gap-3 rounded-xl border border-[#E6EBF0] bg-white px-4 transition-all focus-within:border-[#78B6DE] focus-within:ring-4 focus-within:ring-[#398BC5]/10">
-                        <Phone size={17} className="shrink-0 text-[#9AA5B0]" />
+
+                  <form onSubmit={submitPhone} className="space-y-3">
+                    <label className="register-reveal register-d2 block">
+                      <span className="sr-only">شماره موبایل</span>
+                      <span className="flex h-[43px] items-center gap-2 rounded-[9px] border border-[#E6E7E9] bg-white px-3 transition focus-within:border-[#8BBDE0] focus-within:ring-2 focus-within:ring-[#398BC5]/10">
                         <input
-                          dir="ltr"
+                          dir="rtl"
                           inputMode="numeric"
                           autoComplete="tel"
                           value={mobile}
                           onChange={(event) => { setMobile(normalizeMobile(event.target.value)); setError(""); }}
-                          placeholder="0912 345 6789"
-                          className="w-full bg-transparent text-left text-[13px] font-semibold tracking-wider text-[#27313D] outline-none placeholder:font-normal placeholder:tracking-normal placeholder:text-[#B7C0C9]"
+                          placeholder="شماره موبایل"
+                          className="w-full bg-transparent text-right text-[10px] text-[#303741] outline-none placeholder:text-[#B5BAC0]"
                         />
-                        {mobile.length === 11 && <CheckCircle2 size={17} className="text-emerald-500" />}
+                        {mobile.length === 11 && <CheckCircle2 size={14} className="text-emerald-500" />}
                       </span>
                     </label>
+
+                    <div className="register-reveal register-d3 flex h-[43px] items-center gap-2 rounded-[9px] border border-[#E6E7E9] px-3 opacity-60">
+                      <Phone size={14} className="text-[#7D858D]" />
+                      <span className="text-[10px] text-[#A0A5AA]">ورود با کد تأیید پیامکی</span>
+                    </div>
+
                     {error && <p role="alert" className="text-[10px] text-red-500">{error}</p>}
-                    <button disabled={busy} type="submit" className="flex h-[50px] w-full items-center justify-center gap-2 rounded-xl bg-[#398BC5] text-[12px] font-bold text-white shadow-[0_8px_20px_rgba(57,139,197,0.2)] transition-all hover:-translate-y-0.5 hover:bg-[#287DB8] disabled:cursor-wait disabled:opacity-70">
-                      {busy ? <LoaderCircle size={17} className="animate-spin" /> : <>تأیید و دریافت کد <ChevronLeft size={17} /></>}
+
+                    <div className="register-reveal register-d4 flex items-center justify-between border-b border-[#E8E8E8] pb-3 text-[9px] text-[#444B52]">
+                      <span>رمز عبور خود را فراموش کردید؟</span>
+                      <button type="button" onClick={() => setError("ورود با رمز عبور در این طرح غیرفعال است.")} className="font-semibold text-[#398BC5]">راهنمایی</button>
+                    </div>
+
+                    <div className="register-reveal register-d5 flex items-center justify-center gap-2 py-1 text-[9px] text-[#777E85]">
+                      <span className="h-px flex-1 bg-[#E8E8E8]" />
+                      یا ورود با
+                      <span className="h-px flex-1 bg-[#E8E8E8]" />
+                    </div>
+
+                    <button type="button" onClick={() => setError("ورود با گوگل در نسخه نمایشی فعال نیست.")} className="register-reveal register-d5 flex h-[42px] w-full items-center justify-center gap-2 rounded-[9px] border border-[#E6E7E9] text-[10px] font-medium text-[#333A42] transition hover:bg-[#F8FAFC]">
+                      <span className="text-[15px] font-bold text-[#4285F4]">G</span>
+                      ثبت نام یا ورود با گوگل
+                    </button>
+
+                    <p className="register-reveal register-d6 text-center text-[8px] leading-5 text-[#9AA0A6]">
+                      با ورود یا ثبت‌نام، قوانین و شرایط استفاده از لودو را می‌پذیرید.
+                    </p>
+
+                    <button disabled={busy} type="submit" className="register-reveal register-d6 flex h-[42px] w-full items-center justify-center gap-2 rounded-full bg-[#8ABBE0] text-[10px] font-semibold text-white transition hover:bg-[#398BC5] disabled:opacity-70">
+                      {busy ? <LoaderCircle size={15} className="animate-spin" /> : <>تأیید و دریافت کد <ChevronLeft size={14} /></>}
                     </button>
                   </form>
-                  <div className="my-6 flex items-center gap-3">
-                    <span className="h-px flex-1 bg-[#EDF0F3]" />
-                    <span className="text-[9px] text-[#A7B0B9]">ورود آسان و مطمئن</span>
-                    <span className="h-px flex-1 bg-[#EDF0F3]" />
-                  </div>
-                  <div className="flex items-start gap-2 rounded-xl bg-[#F7F9FB] p-3.5 text-[#84909B]">
-                    <LockKeyhole size={15} className="mt-0.5 shrink-0 text-[#398BC5]" />
-                    <p className="text-[9px] leading-5">با وارد کردن شماره موبایل، مرحله بعد برای وارد کردن کد تأیید نمایش داده می‌شود.</p>
-                  </div>
                 </>
               )}
 
               {step === "code" && (
                 <>
-                  <button type="button" onClick={backToPhone} className="mb-7 inline-flex items-center gap-2 text-[10px] font-semibold text-[#77838F] transition-colors hover:text-[#398BC5]">
-                    <ArrowRight size={16} />
-                    بازگشت و ویرایش شماره
+                  <button type="button" onClick={backToPhone} className="register-reveal register-d1 mb-5 inline-flex items-center gap-2 text-[10px] font-semibold text-[#7C858D] hover:text-[#398BC5]">
+                    <ArrowRight size={15} /> بازگشت و ویرایش شماره
                   </button>
-                  <div className="mb-7">
-                    <span className="mb-3 flex h-11 w-11 items-center justify-center rounded-2xl bg-[#EFF7FC] text-[#398BC5]"><MessageCircle size={21} /></span>
-                    <h1 className="text-[23px] font-black tracking-tight text-[#202833] sm:text-[26px]">کد تأیید را وارد کنید</h1>
-                    <p className="mt-2 text-[11px] leading-6 text-[#929BA5]">کد ۶ رقمی ارسال‌شده به شماره زیر را وارد کنید.</p>
-                    <p dir="ltr" className="mt-2 text-left text-[13px] font-bold tracking-wider text-[#398BC5]">{mobile}</p>
+                  <div className="register-reveal register-d2 mb-6">
+                    <h1 className="text-[20px] font-extrabold leading-8 text-[#222831]">کد تأیید را وارد کنید</h1>
+                    <p className="mt-1 text-[10px] leading-5 text-[#92979D]">کد ۶ رقمی برای شماره زیر ارسال شده است.</p>
+                    <p dir="ltr" className="mt-2 text-left text-[12px] font-bold tracking-wider text-[#398BC5]">{mobile}</p>
                   </div>
-                  <form onSubmit={submitCode} className="space-y-4">
-                    <label className="block">
-                      <span className="mb-2 block text-[10px] font-semibold text-[#4C5662]">کد یک‌بارمصرف</span>
-                      <input
-                        ref={codeRef}
-                        dir="ltr"
-                        inputMode="numeric"
-                        autoComplete="one-time-code"
-                        maxLength={6}
-                        value={code}
-                        onChange={(event) => { setCode(event.target.value.replace(/\\D/g, "").slice(0, 6)); setError(""); }}
-                        placeholder="— — — — — —"
-                        className="h-[58px] w-full rounded-xl border border-[#E6EBF0] bg-white text-center text-[22px] font-bold tracking-[0.65em] text-[#27313D] outline-none transition-all placeholder:text-[#C5CDD5] focus:border-[#78B6DE] focus:ring-4 focus:ring-[#398BC5]/10"
+                  <form onSubmit={submitCode} className="space-y-3">
+                    <label className="register-reveal register-d3 block">
+                      <span className="sr-only">کد تأیید</span>
+                      <input ref={codeRef} dir="ltr" inputMode="numeric" autoComplete="one-time-code" maxLength={6} value={code}
+                        onChange={(event) => { setCode(event.target.value.replace(/\D/g, "").slice(0, 6)); setError(""); }}
+                        placeholder="کد تأیید ۶ رقمی"
+                        className="h-[48px] w-full rounded-[9px] border border-[#E6E7E9] text-center text-[17px] font-bold tracking-[0.55em] text-[#303741] outline-none transition focus:border-[#8BBDE0] focus:ring-2 focus:ring-[#398BC5]/10 placeholder:text-[10px] placeholder:font-normal placeholder:tracking-normal placeholder:text-[#B5BAC0]"
                       />
                     </label>
                     {error && <p role="alert" className="text-[10px] text-red-500">{error}</p>}
-                    <button disabled={busy} type="submit" className="flex h-[50px] w-full items-center justify-center gap-2 rounded-xl bg-[#398BC5] text-[12px] font-bold text-white shadow-[0_8px_20px_rgba(57,139,197,0.2)] transition-all hover:-translate-y-0.5 hover:bg-[#287DB8] disabled:cursor-wait disabled:opacity-70">
-                      {busy ? <LoaderCircle size={17} className="animate-spin" /> : <>تأیید کد و ادامه <ChevronLeft size={17} /></>}
+                    <button disabled={busy} type="submit" className="register-reveal register-d4 flex h-[42px] w-full items-center justify-center gap-2 rounded-full bg-[#8ABBE0] text-[10px] font-semibold text-white transition hover:bg-[#398BC5] disabled:opacity-70">
+                      {busy ? <LoaderCircle size={15} className="animate-spin" /> : <>تأیید کد و ادامه <ChevronLeft size={14} /></>}
                     </button>
                   </form>
-                  <div className="mt-5 flex items-center justify-between text-[10px]">
+                  <div className="register-reveal register-d5 mt-5 flex items-center justify-between text-[9px]">
                     <span className="text-[#929BA5]">کد را دریافت نکردید؟</span>
-                    <button type="button" disabled={seconds > 0 || busy} onClick={resendCode} className="font-semibold text-[#398BC5] disabled:cursor-not-allowed disabled:text-[#AEB8C1]">
+                    <button type="button" disabled={seconds > 0 || busy} onClick={resendCode} className="font-semibold text-[#398BC5] disabled:text-[#ADB5BC]">
                       {busy ? "در حال ارسال..." : seconds > 0 ? `ارسال مجدد تا ${seconds} ثانیه` : "ارسال مجدد کد"}
                     </button>
                   </div>
@@ -235,20 +212,16 @@ export default function LoginPage() {
               )}
 
               {step === "success" && (
-                <div className="py-8 text-center">
-                  <span className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-emerald-50 text-emerald-500"><CheckCircle2 size={34} /></span>
-                  <h1 className="mt-6 text-[23px] font-black text-[#202833]">همه‌چیز آماده است!</h1>
-                  <p className="mt-2 text-[11px] leading-6 text-[#929BA5]">مرحله نمایشی ورود با موفقیت تکمیل شد.</p>
-                  <button type="button" onClick={() => { setStep("phone"); setCode(""); }} className="mt-8 flex h-[50px] w-full items-center justify-center gap-2 rounded-xl bg-[#398BC5] text-[12px] font-bold text-white transition hover:bg-[#287DB8]">
-                    بازگشت به صفحه ورود <ArrowLeft size={16} />
+                <div className="register-reveal register-d1 py-8 text-center">
+                  <CheckCircle2 size={42} className="mx-auto text-emerald-500" />
+                  <h1 className="mt-5 text-[20px] font-extrabold text-[#222831]">ورود با موفقیت انجام شد</h1>
+                  <p className="mt-2 text-[10px] leading-5 text-[#92979D]">این مرحله صرفاً نمایشی است و هنوز به سرویس احراز هویت متصل نشده است.</p>
+                  <button type="button" onClick={() => { setStep("phone"); setCode(""); }} className="mt-7 flex h-[42px] w-full items-center justify-center gap-2 rounded-full bg-[#8ABBE0] text-[10px] font-semibold text-white hover:bg-[#398BC5]">
+                    بازگشت به ورود <ArrowLeft size={14} />
                   </button>
                 </div>
               )}
             </div>
-
-            <p className="mt-9 text-center text-[9px] leading-6 text-[#A1AAB3]">
-              با ورود یا ثبت‌نام، <span className="font-semibold text-[#6D7A86]">قوانین و شرایط استفاده</span> از لودو را می‌پذیرید.
-            </p>
           </div>
         </section>
       </div>
