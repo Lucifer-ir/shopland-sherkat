@@ -214,10 +214,3 @@ h6 {
   font-family: var(--font-heading-family);
 }
 
-
-/* Mobile typography: keep all visible text comfortably readable on Home and Login. */
-@media (max-width: 767px) {
-  .mobile-readable-type *:not(svg) {
-    font-size: max(12px, 1em) !important;
-  }
-}

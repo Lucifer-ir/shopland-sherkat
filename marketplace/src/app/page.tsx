@@ -14,7 +14,7 @@ import { SellerPromotionBanner } from "@/components/home/seller-promotion-banner
 
 export default function Home() {
   return (
-    <main className="mobile-readable-type min-h-screen bg-white">
+    <main className="min-h-screen bg-white">
       <SiteHeader />
       <HeroSection />
       <HomeCategories />
