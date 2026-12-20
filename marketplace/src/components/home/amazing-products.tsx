@@ -123,7 +123,6 @@ function ProductCard({
 }) {
   const [cart, setCart] = useState<CartState>({ quantity: 0 });
   const [loading, setLoading] = useState(false);
-  const [addedPulse, setAddedPulse] = useState(false);
   const [showOptions, setShowOptions] = useState(false);
   const [expandedQuantity, setExpandedQuantity] = useState(false);
   const [selectedOption, setSelectedOption] = useState<ProductOption | null>(null);
@@ -155,7 +154,6 @@ function ProductCard({
     window.setTimeout(() => {
       setLoading(false);
       setCart({ quantity: 1, selectedOption: option?.value });
-      setAddedPulse(true);
 
       if (isLimited) {
         feedbackTimer.current = setTimeout(() => setShowTrash(true), 1300);
@@ -172,7 +170,6 @@ function ProductCard({
     window.setTimeout(() => {
       setCart({ quantity: 0 });
       setLoading(false);
-      setAddedPulse(false);
       setShowTrash(false);
       setExpandedQuantity(false);
       setSelectedOption(null);
@@ -379,7 +376,7 @@ function ProductCard({
                 type="button"
                 onClick={() => setExpandedQuantity(true)}
                 aria-label="سبد خرید"
-                className="flex h-8 w-8 items-center justify-center rounded-full bg-gradient-to-br from-[#55A9D7] to-[#287FB5] text-white transition hover:scale-105"
+                className={`flex h-8 w-8 items-center justify-center rounded-full bg-gradient-to-br from-[#55A9D7] to-[#287FB5] text-white transition-all duration-300 hover:scale-105 ${expandedQuantity ? "scale-100 opacity-100" : "pointer-events-none scale-75 opacity-0"}`}
               >
                 <ShoppingCart size={15} />
               </button>
