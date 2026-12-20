@@ -69,7 +69,7 @@ function CategoryFeatureCard({
   return (
     <Link
       href={item.href}
-      className={`group relative isolate block min-w-0 overflow-hidden rounded-[22px] bg-[#E9EEF2] ${item.featured ? "min-h-[300px] sm:min-h-[360px] lg:row-span-2 lg:min-h-[492px]" : "min-h-[190px] sm:min-h-[210px]"}`}
+      className={`group relative isolate block min-w-0 overflow-hidden rounded-[22px] bg-[#E9EEF2] ${item.featured ? "min-h-[300px] sm:min-h-[360px] lg:row-span-2 lg:min-h-[452px]" : "min-h-[190px] sm:min-h-[210px] lg:min-h-[218px]"}`}
     >
       <Image
         src={item.image}
@@ -127,7 +127,7 @@ export function FeaturedCategories() {
           id="featured-categories-title"
           className="text-[17px] font-extrabold leading-8 text-[#202833] sm:text-[20px]"
         >
-          پیشنهادهای محبوب و معتبر
+          فروشگاه‌های محبوب و معتبر
         </h2>
         <p className="mx-auto mt-1 max-w-[520px] text-[10px] leading-6 text-[#9299A1] sm:text-[11px]">
           با فروشگاه‌های مختلف آشنا شو و از بین محصولات متنوع، انتخاب کن.
@@ -136,11 +136,9 @@ export function FeaturedCategories() {
 
       <div className="grid grid-cols-1 gap-3 sm:gap-4 lg:grid-cols-3 lg:grid-rows-2">
         <CategoryFeatureCard item={featured} />
-        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4 lg:col-span-2 lg:row-span-2 lg:grid-cols-2 lg:grid-rows-2">
-          {secondary.map((item) => (
-            <CategoryFeatureCard key={item.id} item={item} />
-          ))}
-        </div>
+        {secondary.map((item) => (
+          <CategoryFeatureCard key={item.id} item={item} />
+        ))}
       </div>
     </section>
   );
