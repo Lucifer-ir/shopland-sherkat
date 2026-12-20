@@ -10,6 +10,7 @@ import { FeaturedCategories } from "@/components/home/featured-categories";
 import { MobileShoppingCta } from "@/components/home/mobile-shopping-cta";
 import { FashionShowcase } from "@/components/home/fashion-showcase";
 import { HomeAppliancesShowcase } from "@/components/home/home-appliances-showcase";
+import { SellerPromotionBanner } from "@/components/home/seller-promotion-banner";
 
 export default function Home() {
   return (
@@ -25,6 +26,7 @@ export default function Home() {
       <MobileShoppingCta />
       <FashionShowcase />
       <HomeAppliancesShowcase />
+      <SellerPromotionBanner />
       <SiteFooter />
     </main>
   );
