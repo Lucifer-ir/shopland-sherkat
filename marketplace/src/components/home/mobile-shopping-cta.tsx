@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
+import { assetPath } from "@/lib/asset-path";
 
 export function MobileShoppingCta() {
   return (
@@ -15,7 +16,7 @@ export function MobileShoppingCta() {
         className="group relative isolate flex h-[344px] w-full items-center gap-[10px] overflow-hidden rounded-[24px] bg-[#07172D] px-4 py-[133px] text-white outline-none transition-[filter,transform] duration-300 hover:brightness-[1.04] focus-visible:ring-2 focus-visible:ring-[#398BC5] focus-visible:ring-offset-4 sm:px-16"
       >
         <Image
-          src="/images/home/cta/cta-2.png"
+          src={assetPath("/images/home/cta/cta-2.png")}
           alt=""
           fill
           sizes="(max-width: 640px) 100vw, 95vw"
