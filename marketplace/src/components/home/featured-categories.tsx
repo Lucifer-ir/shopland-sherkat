@@ -66,19 +66,18 @@ export function FeaturedCategories() {
               className="group relative isolate flex aspect-[308/362] min-h-[330px] flex-col overflow-hidden rounded-[20px] bg-[#F4F6F9] px-5 pt-5 transition duration-500 hover:-translate-y-1 hover:shadow-[0_14px_32px_rgba(27,48,68,0.10)] sm:min-h-0"
             >
               {/* متن بالای کارت */}
-              <div className="relative z-20 flex items-start justify-between gap-2">
-                <span className="shrink-0 rounded-full bg-white px-3 py-1.5 text-[10px] font-medium text-[#7D858E] shadow-[0_2px_8px_rgba(30,45,60,0.04)]">
-                  {item.tag}
-                </span>
-
-                <div className="max-w-[72%] text-right">
-                  <h3 className="text-[17px] font-extrabold leading-7 text-[#20252D] sm:text-[18px]">
+              <div className="relative z-20 text-right">
+                <div className="flex items-center justify-between gap-2">
+                  <h3 className="min-w-0 text-[17px] font-extrabold leading-7 text-[#20252D] sm:text-[18px]">
                     {item.title}
                   </h3>
-                  <p className="mt-2 text-[10px] leading-[1.9] text-[#747D87] sm:text-[11px]">
-                    {item.description}
-                  </p>
+                  <span className="shrink-0 rounded-full bg-white px-3 py-1.5 text-[10px] font-medium text-[#7D858E] shadow-[0_2px_8px_rgba(30,45,60,0.04)]">
+                    {item.tag}
+                  </span>
                 </div>
+                <p className="mt-2 text-[10px] leading-[1.9] text-[#747D87] sm:text-[11px]">
+                  {item.description}
+                </p>
               </div>
 
               {/* آیکون جهت‌دار بزرگ، بدون خط و دنباله */}
