@@ -19,10 +19,10 @@ export function MobileShoppingCta() {
           alt=""
           fill
           sizes="(max-width: 640px) 100vw, 95vw"
-          className="absolute inset-0 -z-10 object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.015]"
+          className="absolute inset-0 -z-10 object-cover object-[right_top] transition-transform duration-700 ease-out group-hover:scale-[1.015]"
         />
-        <span className="absolute inset-0 -z-0 bg-gradient-to-l from-[#061326]/90 via-[#061326]/45 to-transparent" />
-        <div className="relative z-10 ml-auto flex w-[58%] flex-col items-start text-right sm:w-[48%]">
+        <span className="absolute inset-0 -z-0 bg-gradient-to-r from-[#061326]/90 via-[#061326]/45 to-transparent" />
+        <div className="absolute left-5 top-5 z-10 flex w-[48%] flex-col items-start text-right sm:left-9 sm:top-8 sm:w-[42%] md:left-12 md:top-10">
           <h2 className="text-[17px] font-extrabold leading-7 tracking-tight sm:text-[22px] md:text-[28px]">
             هوشمندانه بخر، بیشتر لذت ببر!
           </h2>
