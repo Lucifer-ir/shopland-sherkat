@@ -51,6 +51,62 @@ const bestSellingProducts: Product[] = [
     topBadge: "پرفروش",
     href: "/products/lenovo-ideapad-gaming",
   },
+  {
+    id: "mobile-best-tv-2",
+    title: "تلویزیون هوشمند LED دوو مدل ۵۵ اینچ",
+    image: "/images/home/amazing_product/tv.png",
+    category: "samsung",
+    price: "۲۰۰٬۹۴۹٬۰۰۰",
+    oldPrice: "۲۲۰٬۰۰۰٬۰۰۰",
+    badge: "دیجیتال پلاس",
+    topBadge: "پرفروش",
+    href: "/products/daewoo-smart-tv",
+  },
+  {
+    id: "mobile-best-adapter-2",
+    title: "شارژر دیواری اپل مدل USB-C",
+    image: "/images/home/amazing_product/adaptour.png",
+    category: "iphone",
+    price: "۲٬۹۴۹٬۰۰۰",
+    oldPrice: "۳٬۴۰۰٬۰۰۰",
+    badge: "دیجیتال پلاس",
+    topBadge: "پرفروش",
+    href: "/products/apple-adapter",
+    maxQuantity: 1,
+  },
+  {
+    id: "mobile-best-ps5-2",
+    title: "کنسول بازی سونی مدل PlayStation 5 Pro",
+    image: "/images/home/amazing_product/ps5.png",
+    category: "samsung",
+    price: "۲۰۰٬۹۴۹٬۰۰۰",
+    oldPrice: "۲۲۰٬۰۰۰٬۰۰۰",
+    badge: "دیجیتال پلاس",
+    topBadge: "پرفروش",
+    href: "/products/playstation-5-pro",
+  },
+  {
+    id: "mobile-best-laptop-2",
+    title: "لپ‌تاپ گیمینگ لنوو IdeaPad Gaming",
+    image: "/images/home/amazing_product/laptob.png",
+    category: "xiaomi",
+    price: "۲۰۰٬۹۴۹٬۰۰۰",
+    oldPrice: "۲۲۰٬۰۰۰٬۰۰۰",
+    badge: "دیجیتال پلاس",
+    topBadge: "پرفروش",
+    href: "/products/lenovo-ideapad-gaming",
+  },
+  {
+    id: "mobile-best-tv-3",
+    title: "تلویزیون LED هوشمند دوو مدل ۵۵ اینچ",
+    image: "/images/home/amazing_product/tv.png",
+    category: "samsung",
+    price: "۲۰۰٬۹۴۹٬۰۰۰",
+    oldPrice: "۲۲۰٬۰۰۰٬۰۰۰",
+    badge: "دیجیتال پلاس",
+    topBadge: "پرفروش",
+    href: "/products/daewoo-smart-tv",
+  },
 ];
 
 const filters = [
@@ -95,7 +151,7 @@ export function BestSellingMobile() {
       className="mx-auto w-full max-w-[1580px] px-4 pb-10 pt-2 sm:px-6 sm:pb-12 lg:px-8"
     >
       <div dir="rtl" className="flex flex-col gap-0 lg:flex-row lg:items-stretch lg:gap-0">
-        <aside dir="rtl" className="relative z-0 order-2 mt-5 flex min-h-[150px] w-full shrink-0 flex-col overflow-hidden rounded-[24px] bg-gradient-to-br from-[#55A6D8] via-[#268BCB] to-[#0876B9] px-4 pt-5 text-white sm:min-h-[160px] lg:order-1 lg:mt-0 lg:relative lg:top-0 lg:z-0 lg:h-[460px] lg:min-h-[460px] lg:w-[220px] lg:flex-none lg:rounded-[24px] lg:px-5 lg:pt-7">
+        <aside dir="rtl" className="relative z-0 order-2 mt-5 flex min-h-[150px] w-full shrink-0 flex-col overflow-hidden rounded-[24px] bg-gradient-to-br from-[#55A6D8] via-[#268BCB] to-[#0876B9] px-4 pt-5 text-white sm:min-h-[160px] lg:order-1 lg:mt-0 lg:relative lg:top-0 lg:z-0 lg:h-full lg:min-h-[460px] lg:w-[220px] lg:self-stretch lg:flex-none lg:rounded-[24px] lg:px-5 lg:pt-7">
           <div className="absolute -left-12 -top-14 h-44 w-44 rounded-full bg-white/10 blur-2xl" />
           <div className="absolute -bottom-16 -right-10 h-48 w-48 rounded-full bg-[#075D9A]/20 blur-2xl" />
           <div className="relative z-20 ml-auto flex w-full max-w-[145px] shrink-0 flex-col items-end self-start text-right lg:w-full lg:max-w-none">
@@ -105,7 +161,6 @@ export function BestSellingMobile() {
               مشاهده محصولات <ArrowLeft size={14} />
             </Link>
           </div>
-          <ArrowLeft className="absolute left-5 top-1/2 -translate-y-1/2 text-white/80" size={18} />
         </aside>
 
         <div dir="rtl" className="relative z-10 order-1 flex min-w-0 w-full flex-col gap-3 lg:order-2 lg:relative lg:z-10 lg:-mr-5 lg:flex-1">
