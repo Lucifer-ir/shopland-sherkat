@@ -224,7 +224,8 @@ function ProductCard({
         </Link>
 
         {product.topBadge && (
-          <span className="absolute right-2 top-2 z-10 rounded-full bg-gradient-to-r from-[#398BC5] to-[#176FA9] px-2.5 py-1 text-[8px] font-bold text-white shadow-sm">
+          <span className="absolute right-2 top-2 z-10 inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-[#398BC5] to-[#176FA9] px-2.5 py-1 text-[8px] font-bold text-white shadow-sm">
+            <span className="h-1.5 w-1.5 rounded-full bg-white" />
             {product.topBadge}
           </span>
         )}
@@ -251,38 +252,7 @@ function ProductCard({
           </button>
         </div>
 
-        {showOptions && hasOptions && (
-          <div className="absolute bottom-2 left-2 right-2 z-20 rounded-xl border border-white/80 bg-white/95 p-3 shadow-[0_10px_30px_rgba(24,42,60,0.16)] backdrop-blur-xl animate-in fade-in slide-in-from-bottom-2 duration-200">
-            <div className="mb-2 flex items-center justify-between gap-2">
-              <span className="text-[9px] font-bold text-[#34414D]">{product.optionLabel}</span>
-              <button
-                type="button"
-                onClick={() => setShowOptions(false)}
-                aria-label="بستن انتخاب متغیر"
-                className="flex h-5 w-5 items-center justify-center rounded-full bg-[#F1F4F6] text-[#7D8790]"
-              >
-                <X size={11} />
-              </button>
-            </div>
-            <div className="flex flex-wrap items-center gap-2">
-              {product.options?.map((option) => (
-                <button
-                  key={option.value}
-                  type="button"
-                  title={option.label}
-                  onClick={() => animateAdd(option)}
-                  className="group/option flex items-center gap-1.5 rounded-full border border-[#E8EDF1] bg-white py-1 pl-2 pr-1 transition hover:border-[#398BC5] hover:bg-[#F3F9FD]"
-                >
-                  <span
-                    className="h-5 w-5 rounded-full border border-black/10 shadow-inner"
-                    style={{ backgroundColor: option.color }}
-                  />
-                  <span className="text-[8px] font-medium text-[#58636E]">{option.label}</span>
-                </button>
-              ))}
-            </div>
-          </div>
-        )}
+
       </div>
 
       <div className="mt-2 flex min-h-6 items-center"><span className="rounded-md bg-[#EAF4FB] px-2 py-1 text-[8px] font-medium text-[#398BC5]">{product.badge}</span></div>
@@ -303,13 +273,33 @@ function ProductCard({
           </p>
         </div>
         <div className="relative flex min-h-8 items-center">
+          {showOptions && hasOptions && cart.quantity === 0 && (
+            <div className="absolute bottom-full left-0 z-30 mb-3 w-[min(250px,calc(100vw-64px))] rounded-xl border border-[#E8EDF1] bg-white p-3 shadow-[0_12px_32px_rgba(24,42,60,0.18)] animate-in fade-in slide-in-from-bottom-2 duration-200">
+              <div className="mb-2 text-right text-[9px] font-bold text-[#34414D]">{product.optionLabel}</div>
+              <div className="flex flex-wrap items-center justify-end gap-2">
+                {product.options?.map((option) => (
+                  <button
+                    key={option.value}
+                    type="button"
+                    title={option.label}
+                    onClick={() => animateAdd(option)}
+                    className="flex items-center gap-1.5 rounded-full border border-[#E8EDF1] bg-white py-1 pl-2 pr-1 transition-colors duration-200 hover:border-[#398BC5] hover:bg-[#F3F9FD]"
+                  >
+                    <span className="h-5 w-5 rounded-full border border-black/10 shadow-inner" style={{ backgroundColor: option.color }} />
+                    <span className="text-[8px] font-medium text-[#58636E]">{option.label}</span>
+                  </button>
+                ))}
+              </div>
+              <span className="absolute -bottom-1.5 left-3 h-3 w-3 rotate-45 border-b border-r border-[#E8EDF1] bg-white" />
+            </div>
+          )}
           {cart.quantity === 0 ? (
             <button
               type="button"
               onClick={handleMainAction}
               disabled={loading}
               aria-label={hasOptions ? "انتخاب ویژگی و افزودن به سبد" : "افزودن به سبد خرید"}
-              className="flex h-8 w-8 items-center justify-center rounded-full bg-gradient-to-br from-[#55A9D7] to-[#287FB5] text-white shadow-[0_3px_8px_rgba(57,139,197,0.2)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_5px_13px_rgba(57,139,197,0.3)] disabled:opacity-70"
+              className={`flex h-8 w-8 items-center justify-center rounded-full text-white shadow-[0_3px_8px_rgba(57,139,197,0.2)] transition-all duration-300 disabled:opacity-70 ${showOptions ? "rotate-45 bg-gradient-to-br from-[#F18B91] to-[#D94E5D]" : "rotate-0 bg-gradient-to-br from-[#55A9D7] to-[#287FB5]"}`}
             >
               {loading ? <LoaderCircle size={16} className="animate-spin" /> : <Plus size={17} />}
             </button>
