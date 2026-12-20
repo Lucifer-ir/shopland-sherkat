@@ -59,22 +59,20 @@ export function HomeAppliancesShowcase() {
           aria-label="مشاهده پرفروش‌ترین‌های لوازم خانه"
           className="group relative order-1 block h-[132px] w-full shrink-0 overflow-hidden rounded-[9px] bg-[#182D26] text-white transition-transform duration-300 hover:-translate-y-0.5 sm:h-[150px] lg:order-2 lg:h-[392px] lg:w-[262px] lg:rounded-[12px]"
         >
-          <div className="pointer-events-none absolute bottom-0 left-0 h-[88%] w-[82%] sm:h-[90%] sm:w-[84%] lg:h-[86%] lg:w-[84%]">
-            <picture className="absolute inset-0">
-              <source media="(max-width: 1023px)" srcSet="/images/home/desgin/2-mobile.png" />
-              <Image
-                src="/images/home/desgin/2.png"
-                alt="پرفروش‌ترین‌های لوازم خانه"
-                fill
-                sizes="(max-width: 1023px) 82vw, 220px"
-                className="object-contain object-left-bottom transition-transform duration-700 group-hover:scale-[1.025]"
-              />
-            </picture>
-          </div>
+          <picture className="absolute inset-0">
+            <source media="(max-width: 1023px)" srcSet="/images/home/desgin/2-mobile.png" />
+            <Image
+              src="/images/home/desgin/2.png"
+              alt="پرفروش‌ترین‌های لوازم خانه"
+              fill
+              sizes="(max-width: 1023px) 100vw, 262px"
+              className="object-cover object-center transition-transform duration-700 group-hover:scale-[1.025]"
+            />
+          </picture>
           <span className="absolute inset-0 bg-gradient-to-t from-black/25 via-transparent to-black/10" />
           <ChevronLeft
             aria-hidden="true"
-            className="pointer-events-none absolute -left-7 -top-8 z-[1] h-[230px] w-[230px] rotate-[32deg] text-white/15"
+            className="pointer-events-none absolute -bottom-8 -right-7 z-[1] h-[230px] w-[230px] -rotate-[28deg] text-white/15"
             strokeWidth={1.5}
           />
           <span className="absolute right-4 top-4 z-10 flex max-w-[72%] flex-col text-right sm:right-6 sm:top-6">
