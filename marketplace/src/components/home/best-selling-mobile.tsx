@@ -189,8 +189,8 @@ export function BestSellingMobile() {
     >
       <div className="relative z-20 mb-4 flex flex-col gap-3 sm:mb-5 sm:flex-row sm:items-end sm:justify-between">
         <div className="min-w-0 text-right">
-          <h2 id="best-selling-mobile-title" className="text-[17px] font-extrabold leading-7 text-[#202833] sm:text-[20px]">پرفروش‌ترین‌های موبایل</h2>
-          <p className="mt-1 text-[10px] leading-5 text-[#9299A1] sm:text-[11px]">برترین‌ها را با بهترین قیمت بخرید</p>
+          <h2 id="best-selling-mobile-title" className="text-[17px] font-extrabold leading-7 text-[#202833] lg:text-white sm:text-[20px]">پرفروش‌ترین‌های موبایل</h2>
+          <p className="mt-1 text-[10px] leading-5 text-[#9299A1] lg:text-white/85 sm:text-[11px]">برترین‌ها را با بهترین قیمت بخرید</p>
         </div>
         <div role="tablist" aria-label="دسته‌بندی پرفروش‌ها" className="flex w-fit max-w-full items-center gap-1 overflow-x-auto rounded-full bg-[#F3F5F7] p-1">
           {filters.map((filter) => {
@@ -206,7 +206,7 @@ export function BestSellingMobile() {
       </div>
 
       <div className="relative isolate w-full">
-        <aside aria-hidden="true" className="pointer-events-none absolute -bottom-4 -right-4 -top-[92px] z-0 hidden w-[252px] rounded-[24px] bg-gradient-to-br from-[#55A6D8] via-[#268BCB] to-[#0876B9] lg:block" />
+        <aside aria-hidden="true" className="pointer-events-none absolute -bottom-1 -right-4 -top-[92px] z-0 hidden w-[276px] rounded-[24px] bg-gradient-to-br from-[#55A6D8] via-[#268BCB] to-[#0876B9] lg:block" />
         <div ref={carouselRef} dir="rtl" onPointerDown={handlePointerDown} onPointerMove={handlePointerMove} onPointerUp={handlePointerUp} onPointerCancel={handlePointerUp}
           onDragStart={(event) => event.preventDefault()}
           onClickCapture={(event) => {
