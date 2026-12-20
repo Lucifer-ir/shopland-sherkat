@@ -519,7 +519,9 @@ export function AmazingProducts() {
   const suppressClick = useRef(false);
 
   const handleCarouselPointerDown = (event: React.PointerEvent<HTMLDivElement>) => {
-    if (event.pointerType === "mouse" && event.button !== 0) return;
+    // لمس و قلم را به اسکرول طبیعی مرورگر می‌سپاریم تا ورق‌زدن با انگشت روان باشد.
+    if (event.pointerType === "touch" || event.pointerType === "pen") return;
+    if (event.button !== 0) return;
     if ((event.target as HTMLElement).closest("button, input, textarea, select")) return;
 
     const element = carouselRef.current;
@@ -536,6 +538,7 @@ export function AmazingProducts() {
   };
 
   const handleCarouselPointerMove = (event: React.PointerEvent<HTMLDivElement>) => {
+    if (event.pointerType === "touch" || event.pointerType === "pen") return;
     const element = carouselRef.current;
     if (!element || !dragState.current.active) return;
 
@@ -547,6 +550,7 @@ export function AmazingProducts() {
   };
 
   const handleCarouselPointerUp = (event: React.PointerEvent<HTMLDivElement>) => {
+    if (event.pointerType === "touch" || event.pointerType === "pen") return;
     const element = carouselRef.current;
     if (element?.hasPointerCapture(event.pointerId)) {
       element.releasePointerCapture(event.pointerId);
@@ -747,7 +751,8 @@ export function AmazingProducts() {
       <style jsx>{`
         .amazing-products-track {
           scrollbar-width: none;
-          touch-action: pan-y;
+          touch-action: auto;
+          -webkit-overflow-scrolling: touch;
           -ms-overflow-style: none;
         }
         .amazing-products-track::-webkit-scrollbar { display: none; }
