@@ -13,6 +13,7 @@ const categoryCards = [
     image: "/images/home/top-category/خودکار.png",
     href: "/categories/stationery",
     direction: "rotate-[30deg]",
+    iconPosition: "-top-[900px] -right-[900px]",
   },
   {
     id: "home",
@@ -22,6 +23,7 @@ const categoryCards = [
     image: "/images/home/top-category/یخچال.png",
     href: "/categories/home",
     direction: "rotate-[60deg]",
+    iconPosition: "-bottom-[900px] -right-[900px]",
   },
   {
     id: "fashion",
@@ -31,6 +33,7 @@ const categoryCards = [
     image: "/images/home/top-category/پوشاک.png",
     href: "/categories/fashion",
     direction: "rotate-[40deg]",
+    iconPosition: "-top-[900px] -left-[900px]",
   },
   {
     id: "television",
@@ -40,6 +43,7 @@ const categoryCards = [
     image: "/images/home/top-category/تلویزیون.png",
     href: "/categories/television",
     direction: "rotate-[150deg]",
+    iconPosition: "-bottom-[900px] -left-[900px]",
   },
 ];
 
@@ -53,6 +57,7 @@ export function FeaturedCategories() {
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:gap-4">
         {categoryCards.map((item) => {
           const direction = item.direction;
+          const iconPosition = item.iconPosition;
 
           return (
             <Link
@@ -79,7 +84,7 @@ export function FeaturedCategories() {
               {/* آیکون جهت‌دار بزرگ، بدون خط و دنباله */}
               <ChevronLeft
                 aria-hidden="true"
-                className={`pointer-events-none absolute -bottom-10 -left-10 z-10 h-[210px] w-[210px] text-[#B8B8B8]/10 ${direction}`}
+                className={`pointer-events-none absolute z-10 h-[2100px] w-[2100px] text-[#B8B8B8]/10 ${iconPosition} ${direction}`}
                 strokeWidth={1.7}
               />
 
