@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
+import { assetPath } from "@/lib/asset-path";
 import {
   ArrowLeft,
   ArrowRight,
@@ -344,7 +345,7 @@ export function ProductCard({
       <div className="relative h-[235px] shrink-0 overflow-hidden rounded-[14px] bg-white sm:h-[285px]">
         <Link href={product.href} className="absolute inset-0">
           <Image
-            src={product.image}
+            src={assetPath(product.image)}
             alt={product.title}
             fill
             draggable={false}
@@ -723,7 +724,7 @@ export function AmazingProducts() {
               <X size={16} />
             </button>
             <div className="relative mx-auto h-[190px] w-full">
-              <Image src={quickView.image} alt={quickView.title} fill className="object-contain" />
+              <Image src={assetPath(quickView.image)} alt={quickView.title} fill className="object-contain" />
             </div>
             <h3 className="mt-3 text-[13px] font-bold text-[#263746]">{quickView.title}</h3>
             <p className="mt-2 text-[12px] font-extrabold text-[#202833]">{quickView.price} ریال</p>
