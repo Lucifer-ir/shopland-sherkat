@@ -296,21 +296,55 @@ function ProductCard({
               {loading ? <LoaderCircle size={16} className="animate-spin" /> : <Plus size={17} />}
             </button>
           ) : isLimited ? (
-            <button type="button" onClick={removeFromCart} aria-label="حذف محصول از سبد خرید" className="relative flex h-8 w-8 items-center justify-center rounded-full bg-gradient-to-br from-[#43C99A] to-[#159B70] text-white shadow-[0_3px_9px_rgba(21,155,112,0.24)] transition-all duration-300 active:scale-95">
-              {loading ? <LoaderCircle size={15} className="animate-spin" /> : <ShoppingCart size={15} /> }
+            <button
+              type="button"
+              onClick={removeFromCart}
+              aria-label="حذف محصول از سبد خرید"
+              className="relative flex h-8 w-8 items-center justify-center rounded-full bg-gradient-to-br from-[#43C99A] to-[#159B70] text-white shadow-[0_3px_9px_rgba(21,155,112,0.24)] transition-all duration-300 active:scale-95"
+            >
+              {loading ? <LoaderCircle size={15} className="animate-spin" /> : <ShoppingCart size={15} />}
               <span className="absolute -right-1 -top-1 flex h-4 min-w-4 animate-in zoom-in items-center justify-center rounded-full border border-white bg-[#263746] px-1 text-[8px] font-bold text-white">{cart.quantity}</span>
             </button>
           ) : (
-            <div className="relative" onMouseEnter={() => { if (collapseTimer.current) clearTimeout(collapseTimer.current); setExpandedQuantity(true); }} onMouseLeave={scheduleCollapse}>
-              <div className={expandedQuantity ? "relative flex h-9 w-[116px] items-center overflow-hidden rounded-full bg-gradient-to-br from-[#43C99A] to-[#159B70] px-1.5 text-white shadow-[0_3px_9px_rgba(21,155,112,0.22)] transition-all duration-300 ease-out" : "relative flex h-9 w-9 items-center justify-center overflow-hidden rounded-full bg-gradient-to-br from-[#43C99A] to-[#159B70] text-white shadow-[0_3px_9px_rgba(21,155,112,0.22)] transition-all duration-300 ease-out"}>
-                <button type="button" onClick={() => { if (!expandedQuantity) { if (collapseTimer.current) clearTimeout(collapseTimer.current); setExpandedQuantity(true); scheduleCollapse(); } else { changeQuantity(-1); } }} aria-label={cart.quantity === 1 ? "حذف محصول از سبد" : "کاهش تعداد"} className={expandedQuantity ? "flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-white/15 transition-all duration-200" : "pointer-events-none absolute flex h-6 w-6 scale-75 items-center justify-center rounded-full bg-white/15 opacity-0"}>
+            <div
+              className="group/quantity relative flex items-center gap-1.5"
+              onMouseEnter={() => {
+                if (collapseTimer.current) clearTimeout(collapseTimer.current);
+                setExpandedQuantity(true);
+              }}
+              onMouseLeave={scheduleCollapse}
+            >
+              <button
+                type="button"
+                onClick={() => {
+                  if (collapseTimer.current) clearTimeout(collapseTimer.current);
+                  setExpandedQuantity(true);
+                  scheduleCollapse();
+                }}
+                aria-label="سبد خرید"
+                className="relative z-10 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#43C99A] to-[#159B70] text-white shadow-[0_3px_9px_rgba(21,155,112,0.24)] transition-transform duration-200 active:scale-95"
+              >
+                <ShoppingCart size={15} />
+                <span className="absolute -right-1 -top-1 flex h-4 min-w-4 animate-in zoom-in items-center justify-center rounded-full border border-white bg-[#263746] px-1 text-[8px] font-bold text-white">{cart.quantity}</span>
+              </button>
+
+              <div className="flex h-8 w-[58px] items-center justify-center gap-1 rounded-full border border-[#E6EBEF] bg-white px-1 shadow-[0_2px_7px_rgba(25,42,58,0.05)] transition-[width] duration-300 ease-out group-hover/quantity:w-[104px]">
+                <button
+                  type="button"
+                  onClick={() => changeQuantity(-1)}
+                  aria-label={cart.quantity === 1 ? "حذف محصول از سبد" : "کاهش تعداد"}
+                  className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#F3F5F7] text-[#66717C] opacity-0 transition-all duration-200 group-hover/quantity:opacity-100"
+                >
                   {cart.quantity === 1 ? <Trash2 size={12} /> : <Minus size={13} />}
                 </button>
-                <span className={expandedQuantity ? "min-w-0 flex-1 text-center text-[10px] font-bold tabular-nums opacity-100 transition-all duration-200" : "pointer-events-none absolute scale-75 text-[10px] font-bold opacity-0 transition-all duration-200"}>{cart.quantity}</span>
-                <button type="button" onClick={() => changeQuantity(1)} aria-label="افزایش تعداد" className={expandedQuantity ? "flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-white/15 transition-all duration-200" : "pointer-events-none absolute scale-75 opacity-0"}><Plus size={13} /></button>
-                <button type="button" onClick={() => { if (collapseTimer.current) clearTimeout(collapseTimer.current); setExpandedQuantity(true); scheduleCollapse(); }} aria-label="سبد خرید، تعداد محصول" className={expandedQuantity ? "pointer-events-none absolute inset-0 flex scale-75 items-center justify-center opacity-0 transition-all duration-200" : "absolute inset-0 flex items-center justify-center opacity-100 transition-all duration-200"}>
-                  <ShoppingCart size={15} />
-                  <span className="absolute -right-0.5 -top-0.5 flex h-4 min-w-4 animate-in zoom-in items-center justify-center rounded-full border border-white bg-[#263746] px-1 text-[8px] font-bold text-white">{cart.quantity}</span>
+                <span className="min-w-[18px] shrink-0 text-center text-[10px] font-bold tabular-nums text-[#34414D]">{cart.quantity}</span>
+                <button
+                  type="button"
+                  onClick={() => changeQuantity(1)}
+                  aria-label="افزایش تعداد"
+                  className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#EAF7F1] text-[#159B69] opacity-0 transition-all duration-200 group-hover/quantity:opacity-100"
+                >
+                  <Plus size={13} />
                 </button>
               </div>
             </div>
