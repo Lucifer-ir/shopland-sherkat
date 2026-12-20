@@ -646,24 +646,21 @@ export function AmazingProducts() {
         }}
         className="amazing-products-track mx-2 flex cursor-grab select-none snap-x snap-mandatory gap-3 overflow-x-auto scroll-smooth px-2 pb-2 active:cursor-grabbing sm:mx-3 sm:gap-4 sm:px-3"
       >
-        {products.map((product) => {
-          const isVisible = activeFilter === "all" || product.category === activeFilter;
-          return (
-            <div
-              key={product.id}
-              data-product-slide
-              aria-hidden={!isVisible}
-              className={"amazing-product-enter shrink-0 overflow-hidden transition-[opacity,transform] duration-500 ease-[cubic-bezier(.22,.7,.25,1)] " + (isVisible ? "relative w-[72%] min-w-[72%] translate-y-0 opacity-100 sm:w-[308px] sm:min-w-[308px]" : "pointer-events-none absolute w-[72%] min-w-[72%] translate-y-3 opacity-0 sm:w-[308px] sm:min-w-[308px]")}
-            >
-              <ProductCard
-                product={product}
-                isFavorite={favorites.includes(product.id)}
-                onToggleFavorite={() => setFavorites((current) => current.includes(product.id) ? current.filter((id) => id !== product.id) : [...current, product.id])}
-                onQuickView={() => setQuickView(product)}
-              />
-            </div>
-          );
-        })}
+        {carouselProducts.map((product, index) => (
+          <div
+            key={`${activeFilter}-${product.id}`}
+            data-product-slide
+            className="amazing-product-enter shrink-0 w-[72%] min-w-[72%] overflow-hidden sm:w-[308px] sm:min-w-[308px]"
+            style={{ animationDelay: `${Math.min(index * 70, 560)}ms` }}
+          >
+            <ProductCard
+              product={product}
+              isFavorite={favorites.includes(product.id)}
+              onToggleFavorite={() => setFavorites((current) => current.includes(product.id) ? current.filter((id) => id !== product.id) : [...current, product.id])}
+              onQuickView={() => setQuickView(product)}
+            />
+          </div>
+        ))}
         {showViewAllCard && (
           <div className="w-[72%] min-w-[72%] shrink-0 sm:w-[308px] sm:min-w-[308px]">
             <Link
@@ -754,8 +751,17 @@ export function AmazingProducts() {
           -ms-overflow-style: none;
         }
         .amazing-products-track::-webkit-scrollbar { display: none; }
-        .amazing-product-enter { flex: 0 0 auto; }
-        @media (prefers-reduced-motion: reduce) { .amazing-product-enter { transition: none !important; } }
+        .amazing-product-enter {
+          flex: 0 0 auto;
+          animation: amazingProductReveal 560ms cubic-bezier(.2,.75,.25,1) both;
+        }
+        @keyframes amazingProductReveal {
+          from { opacity: 0; transform: translate3d(0, 22px, 0) scale(.985); }
+          to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+        }
+        @media (prefers-reduced-motion: reduce) {
+          .amazing-product-enter { animation: none !important; }
+        }
       `}</style>
     </section>
   );
