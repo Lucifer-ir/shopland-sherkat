@@ -65,7 +65,7 @@ function ShopCard({ shop, large = false }: { shop: Shop; large?: boolean }) {
   return (
     <Link
       href={`/shops/${shop.id}`}
-      className={`group relative isolate block min-w-0 overflow-hidden rounded-[20px] bg-[#202B38] text-white ${large ? "h-[290px] sm:h-[360px] lg:row-span-2 lg:h-full" : "h-[170px] sm:h-[190px]"}`}
+      className={`group relative isolate block min-w-0 overflow-hidden rounded-[20px] bg-[#202B38] text-white ${large ? "h-[290px] sm:h-[360px] lg:col-start-3 lg:row-span-2 lg:h-full" : "h-[205px] sm:h-[220px]"}`}
     >
       <Image
         src={shop.image}
@@ -77,7 +77,8 @@ function ShopCard({ shop, large = false }: { shop: Shop; large?: boolean }) {
         sizes={large ? "(max-width: 640px) 86vw, (max-width: 1024px) 70vw, 34vw" : "(max-width: 640px) 86vw, 30vw"}
         className="pointer-events-none select-none object-cover transition-transform duration-700 ease-out group-hover:scale-[1.035]"
       />
-      <span className="absolute inset-0 -z-0 bg-gradient-to-t from-[#101722]/85 via-[#101722]/20 to-[#101722]/15" />
+      <span className="pointer-events-none absolute inset-0 z-0 bg-gradient-to-t from-[#101722]/85 via-[#101722]/20 to-[#101722]/15" />
+      <span className="pointer-events-none absolute inset-x-0 bottom-0 z-[1] h-[38%] bg-gradient-to-t from-white/20 via-white/7 to-transparent backdrop-blur-[1.5px]" />
       <div className="absolute inset-x-3 top-3 z-10 flex items-center justify-between gap-2 sm:inset-x-4 sm:top-4">
         <div className="flex items-center gap-1.5">
           <span className="inline-flex items-center gap-1 rounded-full bg-white/95 px-2.5 py-1.5 text-[9px] font-semibold text-[#303944] shadow-sm backdrop-blur-md sm:text-[10px]">
@@ -85,7 +86,7 @@ function ShopCard({ shop, large = false }: { shop: Shop; large?: boolean }) {
             {shop.rating}
           </span>
           <span className="rounded-full bg-white/95 px-2.5 py-1.5 text-[9px] font-semibold text-[#303944] shadow-sm backdrop-blur-md sm:text-[10px]">
-            {shop.products} محصول
+            {new Intl.NumberFormat("fa-IR").format(shop.products)} محصول
           </span>
         </div>
         {shop.verified && (
@@ -128,12 +129,12 @@ export function PopularShops() {
         </p>
       </header>
 
-      <div className="hidden grid-cols-3 grid-rows-2 gap-3 lg:grid lg:gap-4">
-        <ShopCard shop={shops[1]} />
-        <ShopCard shop={shops[2]} />
-        <ShopCard shop={shops[0]} large />
-        <ShopCard shop={shops[3]} />
-        <ShopCard shop={shops[4]} />
+      <div dir="ltr" className="hidden grid-cols-3 grid-rows-2 gap-3 lg:grid lg:gap-4">
+        <div className="col-start-3 row-span-2 min-h-0"><ShopCard shop={shops[0]} large /></div>
+        <div className="col-start-2 row-start-1 min-h-0"><ShopCard shop={shops[1]} /></div>
+        <div className="col-start-1 row-start-1 min-h-0"><ShopCard shop={shops[2]} /></div>
+        <div className="col-start-2 row-start-2 min-h-0"><ShopCard shop={shops[3]} /></div>
+        <div className="col-start-1 row-start-2 min-h-0"><ShopCard shop={shops[4]} /></div>
       </div>
 
       <div
