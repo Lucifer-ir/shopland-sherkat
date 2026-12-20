@@ -44,7 +44,7 @@ export function SiteHeader() {
         />
 
         <div
-          className={`relative z-[160] grid transition-[grid-template-rows,opacity] duration-300 ease-in-out md:grid ${
+          className={`relative z-[160] hidden transition-[grid-template-rows,opacity] duration-300 ease-in-out md:grid ${
             showNavigation
               ? "grid-rows-[1fr] overflow-visible opacity-100"
               : "pointer-events-none grid-rows-[0fr] overflow-hidden opacity-0"
