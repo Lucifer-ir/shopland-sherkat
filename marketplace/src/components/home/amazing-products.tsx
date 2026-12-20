@@ -413,22 +413,22 @@ export function AmazingProducts() {
           >
             پیشنهادهای شگفت‌انگیز
           </h2>
-          <div className="mt-2 flex items-center gap-3 sm:gap-4">
-            <div className="min-w-0">
+          <div className="mt-2 flex items-center gap-2.5 sm:gap-3">
+            <div className="flex shrink-0 items-center pr-1" dir="rtl" aria-label="بیش از ۱۵ فروشنده معتبر">
+              <span className="relative z-50 flex h-8 w-8 items-center justify-center rounded-full border-2 border-white bg-white text-[9px] font-extrabold text-[#303944] shadow-[0_2px_8px_rgba(20,30,40,0.12)] sm:h-9 sm:w-9">+۱۰</span>
+              <span className="relative z-40 -mr-2 flex h-8 w-8 items-center justify-center rounded-full border-2 border-white bg-[#E8AD18] text-[13px] font-black text-white shadow-sm sm:h-9 sm:w-9">✦</span>
+              <span className="relative z-30 -mr-2 flex h-8 w-8 items-center justify-center rounded-full border-2 border-white bg-[#5652D9] text-[13px] font-black text-white shadow-sm sm:h-9 sm:w-9">◆</span>
+              <span className="relative z-20 -mr-2 flex h-8 w-8 items-center justify-center rounded-full border-2 border-white bg-[#D92B8A] text-[13px] font-black text-white shadow-sm sm:h-9 sm:w-9">⌁</span>
+              <span className="relative z-10 -mr-2 flex h-8 w-8 items-center justify-center rounded-full border-2 border-white bg-[#17191D] text-[13px] font-black text-white shadow-sm sm:h-9 sm:w-9">✦</span>
+            </div>
+
+            <div className="min-w-0 text-right">
               <p className="text-[11px] font-extrabold leading-5 text-[#303944] sm:text-[13px]">
                 از ۱۵ فروشنده معتبر
               </p>
               <p className="mt-0.5 whitespace-nowrap text-[9px] leading-4 text-[#9299A1] sm:text-[10px]">
                 دسترسی به محصولات متنوع از فروشگاه‌های مختلف.
               </p>
-            </div>
-
-            <div className="flex shrink-0 flex-row-reverse items-center pr-1" dir="ltr" aria-label="بیش از ۱۵ فروشنده معتبر">
-              <span className="relative z-10 flex h-11 w-11 items-center justify-center rounded-full border-[3px] border-white bg-[#17191D] text-[19px] font-black text-white shadow-sm sm:h-12 sm:w-12">✦</span>
-              <span className="relative z-20 -ml-3 flex h-11 w-11 items-center justify-center rounded-full border-[3px] border-white bg-[#D92B8A] text-[19px] font-black text-white shadow-sm sm:h-12 sm:w-12">⌁</span>
-              <span className="relative z-30 -ml-3 flex h-11 w-11 items-center justify-center rounded-full border-[3px] border-white bg-[#5652D9] text-[18px] font-black text-white shadow-sm sm:h-12 sm:w-12">◆</span>
-              <span className="relative z-40 -ml-3 flex h-11 w-11 items-center justify-center rounded-full border-[3px] border-white bg-[#E8AD18] text-[18px] font-black text-white shadow-sm sm:h-12 sm:w-12">✦</span>
-              <span className="relative z-50 -ml-3 flex h-11 w-11 items-center justify-center rounded-full border-[3px] border-white bg-white text-[12px] font-extrabold text-[#303944] shadow-[0_3px_12px_rgba(20,30,40,0.12)] sm:h-12 sm:w-12">+۱۰</span>
             </div>
           </div>
         </div>
