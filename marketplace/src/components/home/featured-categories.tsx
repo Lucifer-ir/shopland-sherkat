@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft, ChevronLeft } from "lucide-react";
 
 const categoryCards = [
   {
@@ -77,21 +77,21 @@ export function FeaturedCategories() {
               </div>
 
               {/* آیکون جهت‌دار بزرگ، بدون خط و دنباله */}
-              <ArrowLeft
+              <ChevronLeft
                 aria-hidden="true"
                 className={`pointer-events-none absolute bottom-[78px] left-4 z-10 h-[76px] w-[76px] text-[#AEB5BD] ${direction}`}
                 strokeWidth={1.7}
               />
 
               {/* فقط نیمه بالایی تصویر از نیمه کارت به پایین نمایش داده می‌شود */}
-              <div className="absolute inset-x-0 bottom-0 top-[50%] z-10 overflow-hidden">
+              <div className="absolute inset-x-0 bottom-0 top-[42%] z-10 overflow-hidden">
                 <Image
                   src={item.image}
                   alt={item.title}
                   fill
                   priority={false}
                   sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 25vw"
-                  className="object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.035]"
+                  className="object-contain object-bottom transition-transform duration-700 ease-out group-hover:scale-[1.025]"
                 />
               </div>
 
