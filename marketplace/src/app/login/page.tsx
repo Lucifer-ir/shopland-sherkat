@@ -98,7 +98,7 @@ export default function LoginPage() {
         }
       `}</style>
 
-      <div className="mx-auto grid min-h-screen w-full max-w-[1440px] grid-cols-1 overflow-hidden bg-white sm:min-h-[calc(100vh-24px)] sm:rounded-[10px] lg:min-h-[calc(100vh-40px)] lg:grid-cols-[58%_42%]">
+      <div dir="ltr" className="mx-auto grid min-h-screen w-full max-w-[1440px] grid-cols-1 overflow-hidden bg-white sm:min-h-[calc(100vh-24px)] sm:rounded-[10px] lg:min-h-[calc(100vh-40px)] lg:grid-cols-[58%_42%]">
         {/* تصویر تبلیغاتی؛ در موبایل مطابق مرجع نمایش داده نمی‌شود */}
         <section dir="ltr" className="relative hidden min-h-[620px] bg-white p-[10px] lg:block">
           <div className="relative h-full min-h-[600px] overflow-hidden rounded-[9px] bg-[#17191D]">
@@ -113,7 +113,7 @@ export default function LoginPage() {
           </div>
         </section>
 
-        <section className="relative flex min-h-screen min-w-0 items-start justify-center bg-white px-6 pb-8 pt-7 sm:min-h-[calc(100vh-24px)] sm:px-10 lg:min-h-0 lg:items-center lg:px-10 xl:px-16">
+        <section dir="rtl" className="relative flex min-h-screen min-w-0 items-start justify-center bg-white px-6 pb-8 pt-7 sm:min-h-[calc(100vh-24px)] sm:px-10 lg:min-h-0 lg:items-center lg:px-10 xl:px-16">
           <Link href="/" aria-label="صفحه اصلی لودو" className="register-reveal register-d1 absolute right-6 top-6 text-[27px] font-black leading-none tracking-tight text-[#398BC5] lg:right-8 lg:top-7 lg:text-[30px]">
             LODO
           </Link>
