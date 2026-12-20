@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
+import { assetPath } from "@/lib/asset-path";
 
 const categories = [
   {
@@ -110,7 +111,7 @@ export function HomeCategories() {
 
             <div className="relative ml-1 h-[76px] w-[76px] shrink-0 sm:h-[88px] sm:w-[88px] md:h-[72px] md:w-[72px] lg:h-[88px] lg:w-[88px]">
               <Image
-                src={category.image}
+                src={assetPath(category.image)}
                 alt={category.title}
                 fill
                 sizes="(max-width: 767px) 88px, 100px"
