@@ -60,7 +60,7 @@ export function HomeAppliancesShowcase() {
           className="group relative order-1 block h-[132px] w-full shrink-0 overflow-hidden rounded-[9px] bg-[#182D26] text-white transition-transform duration-300 hover:-translate-y-0.5 sm:h-[150px] lg:order-2 lg:h-[392px] lg:w-[262px] lg:rounded-[12px]"
         >
           <picture className="absolute inset-0">
-            <source media="(max-width: 1023px)" srcSet="/images/home/desgin/2-mobile.png" />
+            <source media="(max-width: 1023px)" srcSet={`${process.env.GITHUB_PAGES === "true" ? "/shopland-sherkat" : ""}/images/home/desgin/2-mobile.png`} />
             <Image
               src="/images/home/desgin/2.png"
               alt="پرفروش‌ترین‌های لوازم خانه"
