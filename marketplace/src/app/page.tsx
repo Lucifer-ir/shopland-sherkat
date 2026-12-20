@@ -6,6 +6,7 @@ import { AmazingProducts } from "@/components/home/amazing-products";
 import { HomeCta } from "@/components/home/home-cta";
 import { PopularShops } from "@/components/home/popular-shops";
 import { BestSellingMobile } from "@/components/home/best-selling-mobile";
+import { FeaturedCategories } from "@/components/home/featured-categories";
 
 export default function Home() {
   return (
@@ -17,6 +18,7 @@ export default function Home() {
       <HomeCta />
       <PopularShops />
       <BestSellingMobile />
+      <FeaturedCategories />
       <SiteFooter />
     </main>
   );
