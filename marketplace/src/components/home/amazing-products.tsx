@@ -348,8 +348,10 @@ function ProductCard({
             src={product.image}
             alt={product.title}
             fill
+            draggable={false}
+            onDragStart={(event) => event.preventDefault()}
             sizes="(max-width: 640px) 72vw, (max-width: 1024px) 42vw, 25vw"
-            className="object-contain p-2"
+            className="pointer-events-none select-none object-contain p-2"
           />
         </Link>
 
@@ -634,6 +636,7 @@ export function AmazingProducts() {
         onPointerMove={handleCarouselPointerMove}
         onPointerUp={handleCarouselPointerUp}
         onPointerCancel={handleCarouselPointerUp}
+        onDragStart={(event) => event.preventDefault()}
         onClickCapture={(event) => {
           if (suppressClick.current) {
             event.preventDefault();
@@ -650,7 +653,7 @@ export function AmazingProducts() {
               key={product.id}
               data-product-slide
               aria-hidden={!isVisible}
-              className={"amazing-product-enter shrink-0 overflow-hidden transition-[width,min-width,opacity,transform] duration-500 ease-[cubic-bezier(.22,.7,.25,1)] " + (isVisible ? "w-[72%] min-w-[72%] translate-y-0 opacity-100 sm:w-[308px] sm:min-w-[308px]" : "w-0 min-w-0 translate-y-3 opacity-0")}
+              className={"amazing-product-enter shrink-0 overflow-hidden transition-[opacity,transform] duration-500 ease-[cubic-bezier(.22,.7,.25,1)] " + (isVisible ? "relative w-[72%] min-w-[72%] translate-y-0 opacity-100 sm:w-[308px] sm:min-w-[308px]" : "pointer-events-none absolute w-[72%] min-w-[72%] translate-y-3 opacity-0 sm:w-[308px] sm:min-w-[308px]")}
             >
               <ProductCard
                 product={product}
