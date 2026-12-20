@@ -7,12 +7,12 @@ export function MobileShoppingCta() {
     <section
       dir="rtl"
       aria-label="خرید هوشمندانه موبایل"
-      className="mx-auto w-full max-w-[1580px] px-4 pb-10 pt-2 sm:px-6 lg:px-8"
+      className="mx-auto w-full max-w-[1280px] px-4 pb-10 pt-2 sm:px-6 lg:px-8"
     >
       <Link
         href="/categories/mobile"
         aria-label="مشاهده محصولات موبایل"
-        className="group relative isolate flex min-h-[190px] w-full items-center overflow-hidden rounded-[18px] bg-[#07172D] px-5 py-6 text-white outline-none transition-[filter,transform] duration-300 hover:brightness-[1.04] focus-visible:ring-2 focus-visible:ring-[#398BC5] focus-visible:ring-offset-4 sm:min-h-[240px] sm:rounded-[22px] sm:px-9 md:min-h-[280px] md:px-12"
+        className="group relative isolate flex h-[344px] w-full items-center gap-[10px] overflow-hidden rounded-[24px] bg-[#07172D] px-4 py-[133px] text-white outline-none transition-[filter,transform] duration-300 hover:brightness-[1.04] focus-visible:ring-2 focus-visible:ring-[#398BC5] focus-visible:ring-offset-4 sm:px-16"
       >
         <Image
           src="/images/home/cta/cta-2.png"
@@ -22,7 +22,7 @@ export function MobileShoppingCta() {
           className="absolute inset-0 -z-10 object-cover object-[right_top] transition-transform duration-700 ease-out group-hover:scale-[1.015]"
         />
         <span className="absolute inset-0 -z-0 bg-gradient-to-r from-[#061326]/90 via-[#061326]/45 to-transparent" />
-        <div className="absolute left-5 top-5 z-10 flex w-[48%] flex-col items-start text-right sm:left-9 sm:top-8 sm:w-[42%] md:left-12 md:top-10">
+        <div className="absolute left-4 top-[133px] z-10 flex w-[48%] flex-col items-start text-right sm:left-16 sm:w-[42%]">
           <h2 className="text-[17px] font-extrabold leading-7 tracking-tight sm:text-[22px] md:text-[28px]">
             هوشمندانه بخر، بیشتر لذت ببر!
           </h2>
