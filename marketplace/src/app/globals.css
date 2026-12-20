@@ -218,6 +218,6 @@ h6 {
 /* Mobile typography: keep all visible text comfortably readable on Home and Login. */
 @media (max-width: 767px) {
   .mobile-readable-type *:not(svg) {
-    font-size: max(14px, 1em) !important;
+    font-size: max(12px, 1em) !important;
   }
 }
