@@ -3,7 +3,7 @@
 import { useMemo, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowLeft, ArrowRight } from "lucide-react";
+import { ArrowLeft, ArrowRight, ChevronLeft } from "lucide-react";
 import { ProductCard, products, type Product } from "@/components/home/amazing-products";
 
 export function FashionShowcase() {
@@ -59,6 +59,11 @@ export function FashionShowcase() {
           aria-label="مشاهده پرفروش‌ترین‌های مد و پوشاک"
           className="group relative order-1 block h-[132px] w-full shrink-0 overflow-hidden rounded-[9px] bg-[#F32F3B] text-white transition-transform duration-300 hover:-translate-y-0.5 sm:h-[150px] lg:order-2 lg:h-[392px] lg:w-[262px] lg:rounded-[12px]"
         >
+          <ChevronLeft
+            aria-hidden="true"
+            className="pointer-events-none absolute -left-7 -top-8 z-[1] h-[230px] w-[230px] rotate-[32deg] text-white/15"
+            strokeWidth={1.5}
+          />
           <div className="pointer-events-none absolute bottom-0 left-0 h-[88%] w-[82%] sm:h-[90%] sm:w-[84%] lg:h-[86%] lg:w-[84%]">
             <picture className="absolute inset-0">
               <source media="(max-width: 1023px)" srcSet="/images/home/desgin/1-mobile.png" />
