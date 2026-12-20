@@ -55,7 +55,7 @@ export function FeaturedCategories() {
       aria-label="دسته‌بندی‌های منتخب"
       className="mx-auto w-full max-w-[1580px] px-4 pb-12 pt-5 sm:px-6 sm:pb-14 lg:px-8"
     >
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:gap-4">
+      <div className="featured-categories-track -mx-4 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 pb-2 sm:mx-0 sm:grid sm:grid-cols-2 sm:gap-4 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-4 lg:gap-4">
         {categoryCards.map((item) => {
           const direction = item.direction;
           const iconPosition = item.iconPosition;
@@ -64,19 +64,19 @@ export function FeaturedCategories() {
             <Link
               key={item.id}
               href={item.href}
-              className="group relative isolate flex aspect-[308/362] min-h-[330px] flex-col overflow-hidden rounded-[20px] bg-[#F4F6F9] px-5 pt-5 transition duration-500 hover:-translate-y-1 hover:shadow-[0_14px_32px_rgba(27,48,68,0.10)] sm:min-h-0"
+              className="group relative isolate flex h-[258px] w-[82%] min-w-[82%] shrink-0 snap-start flex-col overflow-hidden rounded-[18px] bg-[#F4F6F9] px-4 pt-4 transition duration-500 hover:-translate-y-1 hover:shadow-[0_14px_32px_rgba(27,48,68,0.10)] sm:h-auto sm:w-auto sm:min-w-0 sm:aspect-[308/362] sm:rounded-[20px] sm:px-5 sm:pt-5"
             >
               {/* متن بالای کارت */}
               <div className="relative z-20 text-right">
                 <div className="flex items-center justify-between gap-2">
-                  <h3 className="min-w-0 text-[17px] font-extrabold leading-7 text-[#20252D] sm:text-[18px]">
+                  <h3 className="min-w-0 text-[14px] font-extrabold leading-6 text-[#20252D] sm:text-[18px] sm:leading-7">
                     {item.title}
                   </h3>
-                  <span className="shrink-0 rounded-full bg-white px-3 py-1.5 text-[10px] font-medium text-[#7D858E] shadow-[0_2px_8px_rgba(30,45,60,0.04)]">
+                  <span className="shrink-0 rounded-full bg-white px-2.5 py-1 text-[9px] font-medium text-[#7D858E] shadow-[0_2px_8px_rgba(30,45,60,0.04)] sm:px-3 sm:py-1.5 sm:text-[10px]">
                     {item.tag}
                   </span>
                 </div>
-                <p className="mt-2 text-[10px] leading-[1.9] text-[#747D87] sm:text-[11px]">
+                <p className="mt-1.5 text-[9px] leading-[1.8] text-[#747D87] sm:mt-2 sm:text-[11px] sm:leading-[1.9]">
                   {item.description}
                 </p>
               </div>
@@ -84,12 +84,12 @@ export function FeaturedCategories() {
               {/* آیکون جهت‌دار بزرگ، بدون خط و دنباله */}
               <ChevronLeft
                 aria-hidden="true"
-                className={`pointer-events-none absolute z-10 h-[420px] w-[420px] text-[#B8B8B8]/20 ${iconPosition} ${direction}`}
+                className={`pointer-events-none absolute z-10 h-[300px] w-[300px] text-[#B8B8B8]/20 sm:h-[420px] sm:w-[420px] ${iconPosition} ${direction}`}
                 strokeWidth={1.7}
               />
 
               {/* فقط نیمه بالایی تصویر از نیمه کارت به پایین نمایش داده می‌شود */}
-              <div className="absolute inset-x-0 bottom-0 top-[42%] z-10 overflow-hidden">
+              <div className="absolute inset-x-0 bottom-0 top-[39%] z-10 overflow-hidden sm:top-[42%]">
                 <Image
                   src={assetPath(item.image)}
                   alt={item.title}
@@ -101,7 +101,7 @@ export function FeaturedCategories() {
               </div>
 
               {/* دکمه روی تصویر */}
-              <span className="absolute bottom-4 left-4 z-30 inline-flex items-center gap-2 rounded-[13px] bg-[#1688C8] px-4 py-3 text-[10px] font-semibold text-white shadow-[0_5px_14px_rgba(22,136,200,0.18)] transition-all duration-300 group-hover:gap-3 group-hover:bg-[#0878B8]">
+              <span className="absolute bottom-3 left-3 z-30 inline-flex items-center gap-2 rounded-[11px] bg-[#1688C8] px-3 py-2.5 text-[9px] font-semibold text-white shadow-[0_5px_14px_rgba(22,136,200,0.18)] transition-all duration-300 group-hover:gap-3 group-hover:bg-[#0878B8] sm:bottom-4 sm:left-4 sm:rounded-[13px] sm:px-4 sm:py-3 sm:text-[10px]">
                 مشاهده فروشنده‌ها
                 <ArrowLeft size={13} />
               </span>
@@ -109,6 +109,13 @@ export function FeaturedCategories() {
           );
         })}
       </div>
+      <style jsx>{`
+        .featured-categories-track { scrollbar-width: none; -ms-overflow-style: none; -webkit-overflow-scrolling: touch; }
+        .featured-categories-track::-webkit-scrollbar { display: none; }
+        @media (min-width: 640px) {
+          .featured-categories-track { overflow-x: visible; }
+        }
+      `}</style>
     </section>
   );
 }
