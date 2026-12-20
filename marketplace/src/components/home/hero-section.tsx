@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ArrowLeft, BadgeCheck, ShieldCheck } from "lucide-react";
 import { assetPath } from "@/lib/asset-path";
 
@@ -16,6 +16,7 @@ const heroSlides = Array.from({ length: 6 }, (_, index) => ({
 
 export function HeroSection() {
   const [activeSlide, setActiveSlide] = useState(0);
+  const touchStartX = useRef<number | null>(null);
 
   useEffect(() => {
     const timer = window.setInterval(() => {
@@ -34,6 +35,7 @@ export function HeroSection() {
       dir="rtl"
     >
       <style jsx>{`
+        [aria-roledescription="carousel"] { touch-action: pan-y; }
         @keyframes heroImageEnter {
           from { opacity: 0; transform: translate3d(-18px, 30px, 0) scale(.97); }
           to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
@@ -83,7 +85,23 @@ export function HeroSection() {
       <div className="grid grid-cols-1 gap-4 md:grid-cols-[minmax(0,2.45fr)_minmax(0,1fr)] md:gap-5 lg:gap-6">
         {/* اسلایدر اصلی */}
         <div
-          className="relative isolate order-1 h-[360px] overflow-hidden rounded-[20px] bg-[#222B3A] text-white md:h-[400px] md:rounded-[22px]"
+          className="relative isolate order-1 h-[450px] overflow-hidden rounded-[20px] bg-[#222B3A] text-white sm:h-[400px] md:rounded-[22px]"
+          onPointerDown={(event) => {
+            if (event.pointerType === "touch" || event.pointerType === "pen") {
+              touchStartX.current = event.clientX;
+            }
+          }}
+          onPointerUp={(event) => {
+            if (touchStartX.current === null) return;
+            const delta = event.clientX - touchStartX.current;
+            if (Math.abs(delta) > 45) {
+              setActiveSlide((current) =>
+                (current + (delta < 0 ? 1 : -1) + heroSlides.length) % heroSlides.length,
+              );
+            }
+            touchStartX.current = null;
+          }}
+          onPointerCancel={() => { touchStartX.current = null; }}
           aria-roledescription="carousel"
           aria-label="اسلایدهای ویژه"
         >
@@ -91,7 +109,7 @@ export function HeroSection() {
 
           {/* تنها یک لایه اسلاید در هر لحظه؛ عناصر با فاصله زمانی وارد می‌شوند */}
           <div key={slide.id} className="absolute inset-0">
-            <div className="hero-image-enter pointer-events-none absolute bottom-0 left-[-2%] z-30 h-[46%] w-[62%] sm:left-0 sm:h-[54%] sm:w-[60%] md:left-0 md:h-[82%] md:w-[54%]">
+            <div className="hero-image-enter pointer-events-none absolute bottom-0 left-[-5%] z-30 h-[53%] w-[105%] sm:left-0 sm:h-[54%] sm:w-[60%] md:left-0 md:h-[82%] md:w-[54%]">
               <Image
                 src={assetPath("/images/home/herro/iphone_18.png")}
                 alt="گوشی هوشمند"
@@ -102,19 +120,19 @@ export function HeroSection() {
               />
             </div>
 
-            <div className="hero-text-enter relative z-10 ml-auto flex w-full flex-col items-start px-4 pt-7 text-right sm:px-6 sm:pt-8 md:w-[54%] md:px-6 md:pt-10 lg:px-9 lg:pt-12">
+            <div className="hero-text-enter relative z-10 ml-auto flex w-full flex-col items-start px-5 pt-12 text-right sm:px-6 sm:pt-8 md:w-[54%] md:px-6 md:pt-10 lg:px-9 lg:pt-12">
               <p className="max-w-[72%] text-[9px] font-medium leading-4 text-white/75 sm:max-w-none sm:text-[11px]">
                 {slide.eyebrow}
               </p>
-              <h1 className="mt-1 max-w-[78%] text-[18px] font-black leading-[1.65] tracking-tight sm:mt-2 sm:text-[22px] md:mt-3 md:max-w-none md:whitespace-nowrap md:text-[23px] lg:text-[29px]">
+              <h1 className="mt-1 max-w-[90%] text-[19px] font-black leading-[1.65] tracking-tight sm:mt-2 sm:max-w-[78%] sm:text-[22px] md:mt-3 md:max-w-none md:whitespace-nowrap md:text-[23px] lg:text-[29px]">
                 {slide.title}
               </h1>
-              <p className="mt-1 max-w-[78%] text-[9px] leading-5 text-white/75 sm:mt-2 sm:max-w-[85%] sm:text-[10px] sm:leading-6 md:mt-2 md:max-w-[490px] md:text-[11px] md:leading-7 lg:text-[12px]">
+              <p className="mt-1 max-w-[92%] text-[10px] leading-5 text-white/75 sm:mt-2 sm:max-w-[85%] sm:text-[10px] sm:leading-6 md:mt-2 md:max-w-[490px] md:text-[11px] md:leading-7 lg:text-[12px]">
                 {slide.description}
               </p>
             </div>
 
-            <div className="hero-guarantee-enter absolute bottom-[82px] left-3 right-3 z-20 flex min-h-[66px] items-center gap-2 rounded-xl bg-white px-3 py-2 text-[#263746] sm:bottom-[88px] sm:left-5 sm:right-5 sm:min-h-[72px] sm:px-4 md:bottom-5 md:left-7 md:right-7 md:min-h-[82px] md:gap-3 md:px-5 md:py-3 lg:left-8 lg:right-8">
+            <div className="hero-guarantee-enter absolute left-3 right-3 top-[27%] z-20 flex min-h-[86px] items-center gap-2 rounded-[16px] bg-white px-3 py-3 text-[#263746] sm:top-auto sm:bottom-[88px] sm:left-5 sm:right-5 sm:min-h-[72px] sm:px-4 md:bottom-5 md:left-7 md:right-7 md:min-h-[82px] md:gap-3 md:px-5 md:py-3 lg:left-8 lg:right-8">
               <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#F0F7FC] text-[#398BC5] md:h-8 md:w-8">
                 <ShieldCheck size={18} strokeWidth={1.8} />
               </span>
@@ -131,7 +149,7 @@ export function HeroSection() {
           </div>
 
           {/* نشانگر شیشه‌ای اسلایدها */}
-          <div className="absolute left-4 top-4 z-40 flex items-center gap-1.5 rounded-full border border-white/20 bg-white/10 px-3 py-2 shadow-lg backdrop-blur-xl sm:left-6 sm:top-5 sm:px-3.5 sm:py-2.5" dir="ltr">
+          <div className="absolute left-4 top-3 z-40 flex items-center gap-1.5 rounded-full border border-white/20 bg-white/10 px-3 py-2 shadow-lg backdrop-blur-xl sm:left-6 sm:top-5 sm:px-3.5 sm:py-2.5" dir="ltr">
             {heroSlides.map((item, index) => (
               <button
                 key={item.id}
