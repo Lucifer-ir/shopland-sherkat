@@ -174,6 +174,67 @@ const products: Product[] = [
       { label: "نقره‌ای", value: "silver", color: "#D8DDE2" },
     ],
   },
+,
+  {
+    id: "tv-repeat-2",
+    title: "تلویزیون LED هوشمند دوو مدل ۵۵ اینچ",
+    image: "/images/home/amazing_product/tv.png",
+    category: "samsung",
+    price: "۲۰۰٬۹۴۹٬۰۰۰",
+    oldPrice: "۲۲۰٬۰۰۰٬۰۰۰",
+    badge: "پیشنهاد ویژه",
+    href: "/products/daewoo-smart-tv",
+  },
+  {
+    id: "ps5-repeat-2",
+    title: "کنسول بازی سونی مدل PlayStation 5 Pro",
+    image: "/images/home/amazing_product/ps5.png",
+    category: "samsung",
+    price: "۲۰۰٬۹۴۹٬۰۰۰",
+    oldPrice: "۲۲۰٬۰۰۰٬۰۰۰",
+    badge: "پیشنهاد ویژه",
+    href: "/products/playstation-5-pro",
+  },
+  {
+    id: "adapter-repeat-2",
+    title: "آداپتور شارژر دیواری اپل مدل USB-C",
+    image: "/images/home/amazing_product/adaptour.png",
+    category: "iphone",
+    price: "۲٬۹۴۹٬۰۰۰",
+    oldPrice: "۲۲۰٬۰۰۰٬۰۰۰",
+    badge: "پیشنهاد ویژه",
+    href: "/products/apple-adapter",
+  },
+  {
+    id: "laptop-repeat-3",
+    title: "لپ‌تاپ گیمینگ لنوو IdeaPad Gaming",
+    image: "/images/home/amazing_product/laptob.png",
+    category: "xiaomi",
+    price: "۲۰۰٬۹۴۹٬۰۰۰",
+    oldPrice: "۲۲۰٬۰۰۰٬۰۰۰",
+    badge: "پیشنهاد ویژه",
+    href: "/products/lenovo-ideapad-gaming",
+  },
+  {
+    id: "tv-repeat-3",
+    title: "تلویزیون LED هوشمند دوو مدل ۵۵ اینچ",
+    image: "/images/home/amazing_product/tv.png",
+    category: "samsung",
+    price: "۲۰۰٬۹۴۹٬۰۰۰",
+    oldPrice: "۲۲۰٬۰۰۰٬۰۰۰",
+    badge: "پیشنهاد ویژه",
+    href: "/products/daewoo-smart-tv",
+  },
+  {
+    id: "ps5-repeat-3",
+    title: "کنسول بازی سونی مدل PlayStation 5 Pro",
+    image: "/images/home/amazing_product/ps5.png",
+    category: "samsung",
+    price: "۲۰۰٬۹۴۹٬۰۰۰",
+    oldPrice: "۲۲۰٬۰۰۰٬۰۰۰",
+    badge: "پیشنهاد ویژه",
+    href: "/products/playstation-5-pro",
+  },
 ];
 
 const filters = [
@@ -502,12 +563,13 @@ export function AmazingProducts() {
       ? products
       : products.filter((product) => product.category === activeFilter);
   const showViewAllCard = visibleProducts.length > 14;
-  const carouselProducts = visibleProducts.slice(0, showViewAllCard ? 13 : 14);
+  const carouselProducts = visibleProducts.slice(0, showViewAllCard ? 14 : 15);
 
   const scrollCarousel = (direction: "previous" | "next") => {
     const element = carouselRef.current;
     if (!element) return;
-    const distance = Math.max(280, Math.round(element.clientWidth * 0.75));
+    const firstCard = element.querySelector<HTMLElement>("[data-product-slide]");
+    const distance = firstCard ? firstCard.getBoundingClientRect().width + 16 : 324;
     element.scrollBy({ left: direction === "next" ? -distance : distance, behavior: "smooth" });
   };
 
@@ -581,25 +643,24 @@ export function AmazingProducts() {
         }}
         className="amazing-products-track mx-2 flex cursor-grab select-none snap-x snap-mandatory gap-3 overflow-x-auto scroll-smooth px-2 pb-2 active:cursor-grabbing sm:mx-3 sm:gap-4 sm:px-3"
       >
-        {carouselProducts.map((product) => (
-          <div
-            key={product.id}
-            className="amazing-product-enter w-[72%] min-w-[72%] shrink-0 overflow-hidden transition-transform duration-500 ease-[cubic-bezier(.22,.7,.25,1)] sm:w-[308px] sm:min-w-[308px]"
-          >
-            <ProductCard
-              product={product}
-              isFavorite={favorites.includes(product.id)}
-              onToggleFavorite={() =>
-                setFavorites((current) =>
-                  current.includes(product.id)
-                    ? current.filter((id) => id !== product.id)
-                    : [...current, product.id],
-                )
-              }
-              onQuickView={() => setQuickView(product)}
-            />
-          </div>
-        ))}
+        {products.map((product) => {
+          const isVisible = activeFilter === "all" || product.category === activeFilter;
+          return (
+            <div
+              key={product.id}
+              data-product-slide
+              aria-hidden={!isVisible}
+              className={"amazing-product-enter shrink-0 overflow-hidden transition-[width,min-width,opacity,transform] duration-500 ease-[cubic-bezier(.22,.7,.25,1)] " + (isVisible ? "w-[72%] min-w-[72%] translate-y-0 opacity-100 sm:w-[308px] sm:min-w-[308px]" : "w-0 min-w-0 translate-y-3 opacity-0")}
+            >
+              <ProductCard
+                product={product}
+                isFavorite={favorites.includes(product.id)}
+                onToggleFavorite={() => setFavorites((current) => current.includes(product.id) ? current.filter((id) => id !== product.id) : [...current, product.id])}
+                onQuickView={() => setQuickView(product)}
+              />
+            </div>
+          );
+        })}
         {showViewAllCard && (
           <div className="w-[72%] min-w-[72%] shrink-0 sm:w-[308px] sm:min-w-[308px]">
             <Link
