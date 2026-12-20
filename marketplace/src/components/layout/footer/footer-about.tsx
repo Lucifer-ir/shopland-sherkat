@@ -9,7 +9,7 @@ export function FooterAbout({ title, shortText, moreText }: Props) {
   const [expanded, setExpanded] = useState(false);
 
   return (
-    <section className="border-b border-[#E9EEF2] py-7 sm:py-9" dir="rtl">
+    <section className="py-7 sm:py-9" dir="rtl">
       <div className="mb-4 flex items-center gap-3">
         <span className="h-5 w-1 rounded-full bg-[#398BC5]" />
         <h2 className="text-[13px] font-extrabold text-[#263746] sm:text-[14px]">{title}</h2>
