@@ -4,8 +4,6 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import {
-  ArrowLeft,
-  ArrowRight,
   Check,
   Heart,
   LoaderCircle,
@@ -188,7 +186,6 @@ function ProductCard({
       quantity: Math.max(1, current.quantity + delta),
     }));
     setExpandedQuantity(true);
-    setAddedPulse(true);
     scheduleCollapse();
   };
 
@@ -211,23 +208,17 @@ function ProductCard({
   };
 
   return (
-    <article className="group relative flex w-[72%] min-w-[72%] snap-start flex-col rounded-[17px] border border-[#EEF1F4] bg-white p-2.5 shadow-[0_3px_16px_rgba(25,42,58,0.035)] transition-all duration-500 hover:-translate-y-1 hover:shadow-[0_12px_30px_rgba(25,42,58,0.08)] sm:w-[42%] sm:min-w-[42%] sm:p-3 md:w-[calc(25%-12px)] md:min-w-[calc(25%-12px)]">
-      <div className="relative h-[170px] overflow-hidden rounded-[13px] bg-[#F8F9FA] sm:h-[190px] md:h-[150px] lg:h-[180px]">
+    <article className="relative flex h-[420px] w-[72%] min-w-[72%] snap-start flex-col rounded-[18px] bg-[#F3F5F7] p-3 sm:h-[453px] sm:w-[308px] sm:min-w-[308px]">
+      <div className="relative h-[235px] shrink-0 overflow-hidden rounded-[14px] bg-white sm:h-[285px]">
         <Link href={product.href} className="absolute inset-0">
           <Image
             src={product.image}
             alt={product.title}
             fill
             sizes="(max-width: 640px) 72vw, (max-width: 1024px) 42vw, 25vw"
-            className="object-contain p-2 transition-transform duration-700 group-hover:scale-[1.045]"
+            className="object-contain p-2"
           />
         </Link>
-
-        {product.badge && (
-          <span className="absolute bottom-2 right-2 rounded-md bg-[#EAF4FB] px-2 py-1 text-[8px] font-medium text-[#398BC5]">
-            {product.badge}
-          </span>
-        )}
 
         <div className="absolute left-2 top-2 flex items-center gap-1.5">
           <button
@@ -285,7 +276,8 @@ function ProductCard({
         )}
       </div>
 
-      <Link href={product.href} className="mt-2 min-h-[48px]">
+      <div className="mt-2 flex min-h-6 items-center"><span className="rounded-md bg-[#EAF4FB] px-2 py-1 text-[8px] font-medium text-[#398BC5]">{product.badge}</span></div>
+      <Link href={product.href} className="mt-1 min-h-[48px]">
         <h3 className="line-clamp-2 text-[10px] font-semibold leading-5 text-[#303B46] transition-colors group-hover:text-[#398BC5] sm:text-[11px]">
           {product.title}
         </h3>
@@ -295,6 +287,12 @@ function ProductCard({
       </Link>
 
       <div className="mt-auto flex items-end justify-between gap-2 border-t border-[#F0F2F4] pt-2">
+        <div className="min-w-0 text-left">
+          {product.oldPrice && <p className="text-[8px] text-[#A6ADB4] line-through">{product.oldPrice} ریال</p>}
+          <p className="whitespace-nowrap text-[10px] font-extrabold tabular-nums text-[#202833] sm:text-[11px]">
+            {product.price} <span className="text-[8px] font-normal text-[#8B949D]">ریال</span>
+          </p>
+        </div>
         <div className="relative flex min-h-8 items-center">
           {cart.quantity === 0 ? (
             <button
@@ -384,14 +382,6 @@ function ProductCard({
           )}
         </div>
 
-        <div className="min-w-0 text-left">
-          {product.oldPrice && (
-            <p className="text-[8px] text-[#A6ADB4] line-through">{product.oldPrice} ریال</p>
-          )}
-          <p className="whitespace-nowrap text-[10px] font-extrabold tabular-nums text-[#202833] sm:text-[11px]">
-            {product.price} <span className="text-[8px] font-normal text-[#8B949D]">ریال</span>
-          </p>
-        </div>
       </div>
     </article>
   );
@@ -407,13 +397,6 @@ export function AmazingProducts() {
     activeFilter === "all"
       ? products
       : products.filter((product) => product.category === activeFilter);
-
-  const scrollCarousel = (direction: "next" | "prev") => {
-    const element = carouselRef.current;
-    if (!element) return;
-    const distance = Math.max(element.clientWidth * 0.78, 220);
-    element.scrollBy({ left: direction === "next" ? -distance : distance, behavior: "smooth" });
-  };
 
   return (
     <section
@@ -455,24 +438,6 @@ export function AmazingProducts() {
               </button>
             ))}
           </div>
-          <div className="hidden items-center gap-1.5 sm:flex" dir="ltr">
-            <button
-              type="button"
-              onClick={() => scrollCarousel("prev")}
-              aria-label="محصولات قبلی"
-              className="flex h-8 w-8 items-center justify-center rounded-full border border-[#E8ECF0] text-[#68737E] transition hover:border-[#398BC5] hover:text-[#398BC5]"
-            >
-              <ArrowLeft size={15} />
-            </button>
-            <button
-              type="button"
-              onClick={() => scrollCarousel("next")}
-              aria-label="محصولات بعدی"
-              className="flex h-8 w-8 items-center justify-center rounded-full border border-[#E8ECF0] text-[#68737E] transition hover:border-[#398BC5] hover:text-[#398BC5]"
-            >
-              <ArrowRight size={15} />
-            </button>
-          </div>
         </div>
       </div>
 
@@ -481,6 +446,7 @@ export function AmazingProducts() {
         className="amazing-products-track flex snap-x snap-mandatory gap-3 overflow-x-auto scroll-smooth pb-2 sm:gap-4"
       >
         {visibleProducts.map((product) => (
+          <div key={product.id} className="amazing-product-enter">
           <ProductCard
             key={product.id}
             product={product}
@@ -494,6 +460,7 @@ export function AmazingProducts() {
             }
             onQuickView={() => setQuickView(product)}
           />
+          </div>
         ))}
       </div>
 
@@ -557,9 +524,13 @@ export function AmazingProducts() {
           scrollbar-width: none;
           -ms-overflow-style: none;
         }
-        .amazing-products-track::-webkit-scrollbar {
-          display: none;
+        .amazing-products-track::-webkit-scrollbar { display: none; }
+        .amazing-product-enter { flex: 0 0 auto; animation: amazingProductEnter 420ms cubic-bezier(.2,.75,.25,1) both; }
+        @keyframes amazingProductEnter {
+          from { opacity: 0; transform: translateY(9px); }
+          to { opacity: 1; transform: translateY(0); }
         }
+        @media (prefers-reduced-motion: reduce) { .amazing-product-enter { animation: none; } }
       `}</style>
     </section>
   );
