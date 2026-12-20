@@ -451,6 +451,50 @@ export function AmazingProducts() {
   const [favorites, setFavorites] = useState<string[]>([]);
   const [quickView, setQuickView] = useState<Product | null>(null);
   const carouselRef = useRef<HTMLDivElement>(null);
+  const dragState = useRef({ active: false, startX: 0, startScrollLeft: 0, moved: false });
+  const suppressClick = useRef(false);
+
+  const handleCarouselPointerDown = (event: React.PointerEvent<HTMLDivElement>) => {
+    if (event.pointerType === "mouse" && event.button !== 0) return;
+    if ((event.target as HTMLElement).closest("button, input, textarea, select")) return;
+
+    const element = carouselRef.current;
+    if (!element) return;
+
+    dragState.current = {
+      active: true,
+      startX: event.clientX,
+      startScrollLeft: element.scrollLeft,
+      moved: false,
+    };
+    suppressClick.current = false;
+    element.setPointerCapture(event.pointerId);
+  };
+
+  const handleCarouselPointerMove = (event: React.PointerEvent<HTMLDivElement>) => {
+    const element = carouselRef.current;
+    if (!element || !dragState.current.active) return;
+
+    const distance = event.clientX - dragState.current.startX;
+    if (Math.abs(distance) > 5) dragState.current.moved = true;
+    if (dragState.current.moved) {
+      element.scrollLeft = dragState.current.startScrollLeft + distance;
+    }
+  };
+
+  const handleCarouselPointerUp = (event: React.PointerEvent<HTMLDivElement>) => {
+    const element = carouselRef.current;
+    if (element?.hasPointerCapture(event.pointerId)) {
+      element.releasePointerCapture(event.pointerId);
+    }
+    suppressClick.current = dragState.current.moved;
+    dragState.current.active = false;
+    if (suppressClick.current) {
+      window.setTimeout(() => {
+        suppressClick.current = false;
+      }, 0);
+    }
+  };
 
   const visibleProducts =
     activeFilter === "all"
@@ -514,7 +558,18 @@ export function AmazingProducts() {
 
       <div
         ref={carouselRef}
-        className="amazing-products-track flex snap-x snap-mandatory gap-3 overflow-x-auto scroll-smooth pb-2 sm:gap-4"
+        onPointerDown={handleCarouselPointerDown}
+        onPointerMove={handleCarouselPointerMove}
+        onPointerUp={handleCarouselPointerUp}
+        onPointerCancel={handleCarouselPointerUp}
+        onClickCapture={(event) => {
+          if (suppressClick.current) {
+            event.preventDefault();
+            event.stopPropagation();
+            suppressClick.current = false;
+          }
+        }}
+        className="amazing-products-track flex cursor-grab select-none snap-x snap-mandatory gap-3 overflow-x-auto scroll-smooth pb-2 active:cursor-grabbing sm:gap-4"
       >
         {products.map((product) => {
           const isVisible = activeFilter === "all" || product.category === activeFilter;
@@ -613,6 +668,7 @@ export function AmazingProducts() {
       <style jsx>{`
         .amazing-products-track {
           scrollbar-width: none;
+          touch-action: pan-y;
           -ms-overflow-style: none;
         }
         .amazing-products-track::-webkit-scrollbar { display: none; }
