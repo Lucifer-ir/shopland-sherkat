@@ -1,6 +1,9 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  env: {
+    NEXT_PUBLIC_BASE_PATH: process.env.GITHUB_PAGES === "true" ? "/shopland-sherkat" : "",
+  },
   output: "export",
   basePath: process.env.GITHUB_PAGES === "true" ? "/shopland-sherkat" : undefined,
   trailingSlash: true,
