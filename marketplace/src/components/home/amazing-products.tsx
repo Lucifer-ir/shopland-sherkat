@@ -288,8 +288,8 @@ function ProductCard({
       </Link>
 
       <div className="mt-auto flex items-end justify-between gap-2 border-t border-[#E6E9ED] pt-3">
-        <div className="min-w-0 text-left">
-          {product.oldPrice && <p className="text-[8px] text-[#A6ADB4] line-through">{product.oldPrice} ریال</p>}
+        <div className="min-w-0 text-right">
+          {product.oldPrice && <p className="text-[8px] text-[#A6ADB4] line-through">{product.oldPrice}</p>}
           <p className="whitespace-nowrap text-[10px] font-extrabold tabular-nums text-[#202833] sm:text-[11px]">
             {product.price} <span className="text-[8px] font-normal text-[#8B949D]">ریال</span>
           </p>
@@ -423,7 +423,7 @@ export function AmazingProducts() {
               </p>
             </div>
 
-            <div className="flex shrink-0 items-center pl-1" dir="ltr" aria-label="بیش از ۱۵ فروشنده معتبر">
+            <div className="flex shrink-0 flex-row-reverse items-center pr-1" dir="ltr" aria-label="بیش از ۱۵ فروشنده معتبر">
               <span className="relative z-10 flex h-11 w-11 items-center justify-center rounded-full border-[3px] border-white bg-[#17191D] text-[19px] font-black text-white shadow-sm sm:h-12 sm:w-12">✦</span>
               <span className="relative z-20 -ml-3 flex h-11 w-11 items-center justify-center rounded-full border-[3px] border-white bg-[#D92B8A] text-[19px] font-black text-white shadow-sm sm:h-12 sm:w-12">⌁</span>
               <span className="relative z-30 -ml-3 flex h-11 w-11 items-center justify-center rounded-full border-[3px] border-white bg-[#5652D9] text-[18px] font-black text-white shadow-sm sm:h-12 sm:w-12">◆</span>
