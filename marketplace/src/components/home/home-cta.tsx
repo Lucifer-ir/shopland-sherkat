@@ -6,7 +6,7 @@ export function HomeCta() {
     <section
       aria-label="خرید راحت، زندگی هوشمندتر"
       dir="rtl"
-      className="mx-auto w-full max-w-[1580px] px-4 pb-8 pt-1 sm:px-6 sm:pb-10 lg:px-8"
+      className="mx-auto w-full max-w-[1580px] px-4 pb-9 pt-8 sm:px-6 sm:pb-11 sm:pt-10 lg:px-8"
     >
       <Link
         href="/shops"
@@ -24,7 +24,7 @@ export function HomeCta() {
           </p>
         </div>
 
-        <div className="pointer-events-none absolute bottom-[-24%] left-[-2%] z-10 h-[165%] w-[58%] sm:bottom-[-28%] sm:left-[0%] sm:h-[180%] sm:w-[57%] md:bottom-[-34%] md:h-[195%]">
+        <div className="pointer-events-none absolute left-[-2%] top-[-24%] z-10 h-[124%] w-[58%] sm:left-0 sm:top-[-27%] sm:h-[127%] sm:w-[57%] md:top-[-30%] md:h-[130%]">
           <Image
             src="/images/home/cta/cta.png"
             alt=""
