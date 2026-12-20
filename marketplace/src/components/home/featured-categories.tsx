@@ -60,16 +60,6 @@ export function FeaturedCategories() {
               href={item.href}
               className="group relative isolate flex aspect-[308/362] min-h-[330px] flex-col overflow-hidden rounded-[20px] bg-[#F4F6F9] px-5 pt-5 transition duration-500 hover:-translate-y-1 hover:shadow-[0_14px_32px_rgba(27,48,68,0.10)] sm:min-h-0"
             >
-              {/* لایه روشن و هندسی پس‌زمینه */}
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-0 bg-[linear-gradient(155deg,#F7F8FA_0%,#F1F3F7_56%,#F8F9FB_100%)]"
-              />
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute -left-10 top-[28%] h-36 w-[125%] rotate-[-12deg] bg-white/35"
-              />
-
               {/* متن بالای کارت */}
               <div className="relative z-20 flex items-start justify-between gap-2">
                 <span className="shrink-0 rounded-full bg-white px-3 py-1.5 text-[10px] font-medium text-[#7D858E] shadow-[0_2px_8px_rgba(30,45,60,0.04)]">
@@ -93,17 +83,16 @@ export function FeaturedCategories() {
                 strokeWidth={1.7}
               />
 
-              {/* تصویر از نیمه کارت شروع می‌شود و تا لبه‌ها ادامه دارد */}
-              <div className="absolute inset-x-0 bottom-0 z-10 h-[58%]">
+              {/* فقط نیمه بالایی تصویر از نیمه کارت به پایین نمایش داده می‌شود */}
+              <div className="absolute inset-x-0 bottom-0 top-[50%] z-10 overflow-hidden">
                 <Image
                   src={item.image}
                   alt={item.title}
                   fill
                   priority={false}
                   sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 25vw"
-                  className="object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.035]"
+                  className="object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.035]"
                 />
-                <div className="pointer-events-none absolute inset-x-0 top-0 h-12 bg-gradient-to-b from-[#F4F6F9] to-transparent" />
               </div>
 
               {/* دکمه روی تصویر */}
