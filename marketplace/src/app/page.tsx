@@ -2,6 +2,7 @@ import { SiteHeader } from "@/components/layout/header/site-header";
 import { SiteFooter } from "@/components/layout/footer/site-footer";
 import { HeroSection } from "@/components/home/hero-section";
 import { HomeCategories } from "@/components/home/home-categories";
+import { AmazingProducts } from "@/components/home/amazing-products";
 
 export default function Home() {
   return (
@@ -9,6 +10,7 @@ export default function Home() {
       <SiteHeader />
       <HeroSection />
       <HomeCategories />
+      <AmazingProducts />
       <SiteFooter />
     </main>
   );
