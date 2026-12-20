@@ -120,7 +120,7 @@ export function BestSellingMobile() {
         </aside>
 
         <div className="order-2 flex min-w-0 flex-1 flex-col gap-3 lg:order-1">
-          <div className="flex items-center justify-start">
+          <div dir="rtl" className="flex w-full items-center justify-start text-right">
             <div
               role="tablist"
               aria-label="دسته‌بندی پرفروش‌ها"
@@ -148,7 +148,7 @@ export function BestSellingMobile() {
             </div>
           </div>
 
-          <div className="hidden min-w-0 flex-1 grid-cols-4 gap-3 lg:grid">
+          <div key={`desktop-${activeFilter}`} className="best-selling-products-enter hidden min-w-0 flex-1 grid-cols-4 gap-3 lg:grid">
             {visibleProducts.map((product) => (
               <div key={product.id} className="min-w-0">
                 {renderProduct(product)}
@@ -161,7 +161,7 @@ export function BestSellingMobile() {
             )}
           </div>
 
-          <div className="best-selling-mobile-track -mx-4 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 pb-2 sm:-mx-6 sm:px-6 lg:hidden">
+          <div key={`mobile-${activeFilter}`} className="best-selling-products-enter best-selling-mobile-track -mx-4 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 pb-2 sm:-mx-6 sm:px-6 lg:hidden">
             {visibleProducts.map((product) => (
               <div key={product.id} className="w-[78%] min-w-[78%] snap-start sm:w-[308px] sm:min-w-[308px]">
                 {renderProduct(product)}
@@ -212,6 +212,17 @@ export function BestSellingMobile() {
       <style jsx>{`
         .best-selling-mobile-track { scrollbar-width: none; -ms-overflow-style: none; }
         .best-selling-mobile-track::-webkit-scrollbar { display: none; }
+        .best-selling-products-enter > div { animation: best-selling-card-enter 560ms cubic-bezier(.22,.7,.25,1) both; }
+        .best-selling-products-enter > div:nth-child(2) { animation-delay: 45ms; }
+        .best-selling-products-enter > div:nth-child(3) { animation-delay: 90ms; }
+        .best-selling-products-enter > div:nth-child(4) { animation-delay: 135ms; }
+        @keyframes best-selling-card-enter {
+          from { opacity: 0; transform: translate3d(0, 16px, 0) scale(.985); filter: blur(3px); }
+          to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); filter: blur(0); }
+        }
+        @media (prefers-reduced-motion: reduce) {
+          .best-selling-products-enter > div { animation: none !important; }
+        }
       `}</style>
     </section>
   );
