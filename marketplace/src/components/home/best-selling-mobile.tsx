@@ -98,7 +98,7 @@ export function BestSellingMobile() {
         <aside dir="rtl" className="relative z-0 order-1 flex h-[480px] w-[82%] shrink-0 self-end flex-col justify-start overflow-hidden rounded-[24px] bg-gradient-to-br from-[#55A6D8] via-[#268BCB] to-[#0876B9] px-6 pt-7 text-white sm:h-[500px] lg:order-2 lg:h-[453px] lg:w-[220px] lg:self-auto lg:justify-center lg:rounded-[22px] lg:px-5 lg:pt-0">
           <div className="absolute -left-12 -top-14 h-44 w-44 rounded-full bg-white/10 blur-2xl" />
           <div className="absolute -bottom-16 -right-10 h-48 w-48 rounded-full bg-[#075D9A]/20 blur-2xl" />
-          <div className="relative z-10">
+          <div className="relative z-10 self-start text-right">
             <h2
               id="best-selling-mobile-title"
               className="text-right text-[19px] font-extrabold leading-8 sm:text-[22px]"
