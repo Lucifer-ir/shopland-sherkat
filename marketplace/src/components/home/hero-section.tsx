@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { ArrowLeft, BadgeCheck, ShieldCheck } from "lucide-react";
+import { assetPath } from "@/lib/asset-path";
 
 const heroSlides = Array.from({ length: 6 }, (_, index) => ({
   id: index + 1,
@@ -92,7 +93,7 @@ export function HeroSection() {
           <div key={slide.id} className="absolute inset-0">
             <div className="hero-image-enter pointer-events-none absolute bottom-0 left-[-2%] z-30 h-[46%] w-[62%] sm:left-0 sm:h-[54%] sm:w-[60%] md:left-0 md:h-[82%] md:w-[54%]">
               <Image
-                src="/images/home/herro/iphone_18.png"
+                src={assetPath("/images/home/herro/iphone_18.png")}
                 alt="گوشی هوشمند"
                 fill
                 priority
@@ -154,7 +155,7 @@ export function HeroSection() {
           className="group relative order-2 h-[132px] overflow-hidden rounded-[18px] bg-[#F4F6F8] md:h-[400px] md:rounded-[22px]"
         >
           <Image
-            src="/images/home/herro/whatch.png"
+            src={assetPath("/images/home/herro/whatch.png")}
             alt="ساعت‌های هوشمند اپل"
             fill
             priority
