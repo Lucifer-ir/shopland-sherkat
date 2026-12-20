@@ -65,13 +65,26 @@ export function FashionShowcase() {
         <div
           ref={carouselRef}
           dir="rtl"
-          onPointerDown={handlePointerDown}\n          onPointerMove={handlePointerMove}\n          onPointerUp={handlePointerUp}\n          onPointerCancel={handlePointerUp}\n          onDragStart={(event) => event.preventDefault()}\n          onClickCapture={(event) => {\n            if (suppressClick.current) {\n              event.preventDefault();\n              event.stopPropagation();\n              suppressClick.current = false;\n            }\n          }}\n          className="fashion-showcase-track order-2 flex min-w-0 flex-1 snap-x snap-mandatory gap-3 overflow-x-auto pb-2 cursor-grab select-none active:cursor-grabbing lg:order-1"
+          onPointerDown={handlePointerDown}
+          onPointerMove={handlePointerMove}
+          onPointerUp={handlePointerUp}
+          onPointerCancel={handlePointerUp}
+          onDragStart={(event) => event.preventDefault()}
+          onClickCapture={(event) => {
+            if (suppressClick.current) {
+              event.preventDefault();
+              event.stopPropagation();
+              suppressClick.current = false;
+            }
+          }}
+          className="fashion-showcase-track order-2 flex min-w-0 flex-1 snap-x snap-mandatory gap-3 overflow-x-auto pb-2 cursor-grab select-none active:cursor-grabbing lg:order-1"
         >
           {showcaseProducts.map((product, index) => (
             <div
               key={product.id}
               data-fashion-slide
-              style={{ animationDelay: `${Math.min(index * 70, 560)}ms` }}\n              className="fashion-showcase-card fashion-showcase-card-enter w-[262px] min-w-[262px] shrink-0 snap-start"
+              style={{ animationDelay: `${Math.min(index * 70, 560)}ms` }}
+              className="fashion-showcase-card fashion-showcase-card-enter w-[262px] min-w-[262px] shrink-0 snap-start"
             >
               <ProductCard
                 product={product}
