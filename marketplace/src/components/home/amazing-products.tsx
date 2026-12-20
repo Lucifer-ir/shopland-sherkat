@@ -23,7 +23,7 @@ type ProductOption = {
   color: string;
 };
 
-type Product = {
+export type Product = {
   id: string;
   title: string;
   image: string;
@@ -249,7 +249,7 @@ type CartState = {
   selectedOption?: string;
 };
 
-function ProductCard({
+export function ProductCard({
   product,
   isFavorite,
   onToggleFavorite,
