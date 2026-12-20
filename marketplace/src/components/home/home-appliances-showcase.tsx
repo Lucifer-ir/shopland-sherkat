@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight, ChevronLeft } from "lucide-react";
 import { ProductCard, products, type Product } from "@/components/home/amazing-products";
+import { assetPath } from "@/lib/asset-path";
 
 export function HomeAppliancesShowcase() {
   const carouselRef = useRef<HTMLDivElement>(null);
@@ -60,9 +61,9 @@ export function HomeAppliancesShowcase() {
           className="group relative order-1 block h-[132px] w-full shrink-0 overflow-hidden rounded-[9px] bg-[#182D26] text-white transition-transform duration-300 hover:-translate-y-0.5 sm:h-[150px] lg:order-2 lg:h-[392px] lg:w-[262px] lg:rounded-[12px]"
         >
           <picture className="absolute inset-0">
-            <source media="(max-width: 1023px)" srcSet={`${process.env.GITHUB_PAGES === "true" ? "/shopland-sherkat" : ""}/images/home/desgin/2-mobile.png`} />
+            <source media="(max-width: 1023px)" srcSet={assetPath("/images/home/desgin/2-mobile.png")} />
             <Image
-              src="/images/home/desgin/2.png"
+              src={assetPath("/images/home/desgin/2.png")}
               alt="پرفروش‌ترین‌های لوازم خانه"
               fill
               sizes="(max-width: 1023px) 100vw, 262px"
@@ -98,7 +99,7 @@ export function HomeAppliancesShowcase() {
         <div className="fixed inset-0 z-[300] flex items-center justify-center bg-[#111827]/45 p-4 backdrop-blur-sm" role="dialog" aria-modal="true" aria-label="مشاهده سریع محصول" onClick={() => setQuickView(null)}>
           <div className="w-full max-w-[420px] rounded-2xl bg-white p-5 shadow-2xl" onClick={(event) => event.stopPropagation()}>
             <div className="relative mx-auto h-[190px] w-full">
-              <Image src={quickView.image} alt={quickView.title} fill className="object-contain" />
+              <Image src={assetPath(quickView.image)} alt={quickView.title} fill className="object-contain" />
             </div>
             <h3 className="mt-3 text-right text-[13px] font-bold text-[#263746]">{quickView.title}</h3>
             <p className="mt-2 text-right text-[12px] font-extrabold text-[#202833]">{quickView.price} ریال</p>
