@@ -9,8 +9,6 @@ export function SiteHeader() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   useEffect(() => {
-    // جهت ورودی واقعی اسکرول را می‌خوانیم، نه تغییر scrollY؛
-    // جمع شدن هدر دیگر باعث تغییر جهت کاذب و چشمک‌زدن نمی‌شود.
     const handleWheel = (event: WheelEvent) => {
       if (window.innerWidth < 768) return;
 
@@ -46,13 +44,13 @@ export function SiteHeader() {
         />
 
         <div
-          className={`hidden overflow-hidden transition-[grid-template-rows,opacity] duration-300 ease-in-out md:grid ${
+          className={`relative z-[160] grid transition-[grid-template-rows,opacity] duration-300 ease-in-out md:grid ${
             showNavigation
-              ? "grid-rows-[1fr] opacity-100"
-              : "pointer-events-none grid-rows-[0fr] opacity-0"
+              ? "grid-rows-[1fr] overflow-visible opacity-100"
+              : "pointer-events-none grid-rows-[0fr] overflow-hidden opacity-0"
           }`}
         >
-          <div className="min-h-0">
+          <div className="min-h-0 overflow-visible">
             <HeaderNavigation />
           </div>
         </div>
