@@ -119,8 +119,8 @@ export function BestSellingMobile() {
           <ArrowLeft className="absolute left-5 top-1/2 -translate-y-1/2 text-white/80" size={18} />
         </aside>
 
-        <div dir="rtl" className="relative z-10 order-2 -mt-[360px] flex min-w-0 flex-1 flex-col gap-3 lg:order-1 lg:mt-0">
-          <div dir="rtl" className="flex w-full items-center justify-start text-right">
+        <div dir="rtl" className="relative z-10 order-2 -mt-[360px] flex min-w-0 flex-1 flex-col gap-3 lg:order-1 lg:-mr-16 lg:mt-0">
+          <div dir="rtl" className="flex w-full items-center justify-end text-left lg:pr-16">
             <div
               role="tablist"
               aria-label="دسته‌بندی پرفروش‌ها"
