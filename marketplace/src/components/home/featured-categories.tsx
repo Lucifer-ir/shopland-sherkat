@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowLeft, ChevronLeft } from "lucide-react";
+import { assetPath } from "@/lib/asset-path";
 
 const categoryCards = [
   {
@@ -90,7 +91,7 @@ export function FeaturedCategories() {
               {/* فقط نیمه بالایی تصویر از نیمه کارت به پایین نمایش داده می‌شود */}
               <div className="absolute inset-x-0 bottom-0 top-[42%] z-10 overflow-hidden">
                 <Image
-                  src={item.image}
+                  src={assetPath(item.image)}
                   alt={item.title}
                   fill
                   priority={false}
