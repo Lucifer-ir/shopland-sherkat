@@ -296,18 +296,37 @@ function ProductCard({
               {loading ? <LoaderCircle size={16} className="animate-spin" /> : <Plus size={17} />}
             </button>
           ) : isLimited ? (
+            <>
+            <Link
+              href="/cart"
+              aria-label="رفتن به سبد خرید"
+              className="relative flex h-8 w-8 items-center justify-center rounded-full bg-gradient-to-br from-[#43C99A] to-[#159B70] text-white md:hidden"
+            >
+              <ShoppingCart size={15} />
+              <span className="absolute -right-1 -top-1 flex h-4 min-w-4 items-center justify-center rounded-full border border-white bg-[#263746] px-1 text-[8px] font-bold text-white">{cart.quantity}</span>
+            </Link>
             <button
               type="button"
               onClick={removeFromCart}
               aria-label="حذف محصول از سبد خرید"
-              className="relative flex h-8 w-8 items-center justify-center rounded-full bg-gradient-to-br from-[#43C99A] to-[#159B70] text-white shadow-[0_3px_9px_rgba(21,155,112,0.24)] transition-all duration-300 active:scale-95"
+              className="relative hidden h-8 w-8 items-center justify-center rounded-full bg-gradient-to-br from-[#43C99A] to-[#159B70] text-white shadow-[0_3px_9px_rgba(21,155,112,0.24)] transition-all duration-300 active:scale-95 md:flex"
             >
               {loading ? <LoaderCircle size={15} className="animate-spin" /> : <ShoppingCart size={15} />}
               <span className="absolute -right-1 -top-1 flex h-4 min-w-4 animate-in zoom-in items-center justify-center rounded-full border border-white bg-[#263746] px-1 text-[8px] font-bold text-white">{cart.quantity}</span>
             </button>
+            </>
           ) : (
+            <>
+            <Link
+              href="/cart"
+              aria-label="رفتن به سبد خرید"
+              className="relative flex h-8 w-8 items-center justify-center rounded-full bg-gradient-to-br from-[#43C99A] to-[#159B70] text-white md:hidden"
+            >
+              <ShoppingCart size={15} />
+              <span className="absolute -right-1 -top-1 flex h-4 min-w-4 items-center justify-center rounded-full border border-white bg-[#263746] px-1 text-[8px] font-bold text-white">{cart.quantity}</span>
+            </Link>
             <div
-              className="group/quantity relative flex flex-row-reverse items-center gap-1.5"
+              className="group/quantity relative hidden flex-row-reverse items-center gap-1.5 md:flex"
               onMouseEnter={() => {
                 if (collapseTimer.current) clearTimeout(collapseTimer.current);
                 setExpandedQuantity(true);
@@ -348,6 +367,7 @@ function ProductCard({
                 </button>
               </div>
             </div>
+            </>
           )}
         </div>
 
