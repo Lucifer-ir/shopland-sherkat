@@ -109,7 +109,7 @@ export function HeroSection() {
 
           {/* تنها یک لایه اسلاید در هر لحظه؛ عناصر با فاصله زمانی وارد می‌شوند */}
           <div key={slide.id} className="absolute inset-0">
-            <div className="hero-image-enter pointer-events-none absolute bottom-0 left-[-5%] z-30 h-[60%] w-[105%] sm:left-0 sm:h-[54%] sm:w-[60%] md:left-0 md:h-[82%] md:w-[54%]">
+            <div className="hero-image-enter pointer-events-none absolute bottom-[-8%] left-[-10%] z-30 h-[60%] w-[105%] sm:bottom-0 sm:left-0 sm:h-[54%] sm:w-[60%] md:left-0 md:h-[82%] md:w-[54%]">
               <Image
                 src={assetPath("/images/home/herro/iphone_18.png")}
                 alt="گوشی هوشمند"
@@ -132,7 +132,7 @@ export function HeroSection() {
               </p>
             </div>
 
-            <div className="hero-guarantee-enter absolute left-3 right-3 top-[30%] z-20 flex min-h-[86px] items-center gap-2 rounded-[16px] bg-white px-3 py-3 text-[#263746] sm:top-auto sm:bottom-[88px] sm:left-5 sm:right-5 sm:min-h-[72px] sm:px-4 md:bottom-5 md:left-7 md:right-7 md:min-h-[82px] md:gap-3 md:px-5 md:py-3 lg:left-8 lg:right-8">
+            <div className="hero-guarantee-enter absolute left-3 right-3 top-[36%] z-20 flex min-h-[86px] items-center gap-2 rounded-[16px] bg-white px-3 py-3 text-[#263746] sm:top-auto sm:bottom-[88px] sm:left-5 sm:right-5 sm:min-h-[72px] sm:px-4 md:bottom-5 md:left-7 md:right-7 md:min-h-[82px] md:gap-3 md:px-5 md:py-3 lg:left-8 lg:right-8">
               <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#F0F7FC] text-[#398BC5] md:h-8 md:w-8">
                 <ShieldCheck size={18} strokeWidth={1.8} />
               </span>
