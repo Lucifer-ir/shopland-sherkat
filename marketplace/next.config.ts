@@ -1,6 +1,10 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  output: "export",
+  basePath: process.env.GITHUB_PAGES === "true" ? "/shopland-sherkat" : undefined,
+  trailingSlash: true,
+  images: { unoptimized: true },
   /* config options here */
   cacheComponents: true,
   partialPrefetching: true,
