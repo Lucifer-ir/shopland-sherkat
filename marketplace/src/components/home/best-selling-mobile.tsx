@@ -206,7 +206,7 @@ export function BestSellingMobile() {
       </div>
 
       <div className="relative isolate w-full">
-        <aside aria-hidden="true" className="pointer-events-none absolute -bottom-1 -right-4 -top-[92px] z-0 hidden w-[276px] rounded-[24px] bg-gradient-to-br from-[#55A6D8] via-[#268BCB] to-[#0876B9] lg:block" />
+        <aside aria-hidden="true" className="pointer-events-none absolute -bottom-1 -right-4 -top-[92px] z-0 hidden w-[276px] rounded-[24px] bg-gradient-to-br from-[#55A6D8] via-[#268BCB] to-[#0876B9] before:absolute before:-left-px before:top-[52px] before:h-9 before:w-4 before:rounded-r-full before:bg-white before:content-[''] lg:block" />
         <div ref={carouselRef} dir="rtl" onPointerDown={handlePointerDown} onPointerMove={handlePointerMove} onPointerUp={handlePointerUp} onPointerCancel={handlePointerUp}
           onDragStart={(event) => event.preventDefault()}
           onClickCapture={(event) => {
