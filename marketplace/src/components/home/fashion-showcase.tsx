@@ -66,7 +66,7 @@ export function FashionShowcase() {
           />
           <div className="pointer-events-none absolute bottom-0 left-0 h-[88%] w-[82%] sm:h-[90%] sm:w-[84%] lg:h-[86%] lg:w-[84%]">
             <picture className="absolute inset-0">
-              <source media="(max-width: 1023px)" srcSet="/images/home/desgin/1-mobile.png" />
+              <source media="(max-width: 1023px)" srcSet={`${process.env.GITHUB_PAGES === "true" ? "/shopland-sherkat" : ""}/images/home/desgin/1-mobile.png`} />
               <Image
                 src="/images/home/desgin/1.png"
                 alt="پرفروش‌ترین‌های مد و پوشاک"
