@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { ShieldCheck } from "lucide-react";
+import { assetPath } from "@/lib/asset-path";
 import type { FooterTrustItem } from "@/types/footer";
 
 type Props = { items: FooterTrustItem[] };
@@ -19,7 +20,7 @@ export function FooterTrust({ items }: Props) {
           </div>
         ) : (
           <div className="flex min-h-[100px] items-center justify-center">
-            <img src={item.image} alt={item.alt || item.title} loading="lazy" className="max-h-[94px] max-w-full object-contain" onError={() => setFailedImages((current) => current.includes(item.id) ? current : [...current, item.id])} />
+            <img src={assetPath(item.image)} alt={item.alt || item.title} loading="lazy" className="max-h-[94px] max-w-full object-contain" onError={() => setFailedImages((current) => current.includes(item.id) ? current : [...current, item.id])} />
           </div>
         );
 
