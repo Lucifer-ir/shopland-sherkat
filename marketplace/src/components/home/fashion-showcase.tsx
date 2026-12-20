@@ -26,21 +26,7 @@ export function FashionShowcase() {
       aria-labelledby="fashion-showcase-title"
       className="mx-auto w-full max-w-[1580px] px-4 pb-10 pt-2 sm:px-6 lg:px-8"
     >
-      <div className="mb-4 flex items-center justify-between gap-3">
-        <div className="text-right">
-          <h2 id="fashion-showcase-title" className="text-[17px] font-extrabold leading-7 text-[#202833] sm:text-[20px]">
-            پرفروش‌ترین‌های مد و پوشاک
-          </h2>
-          <p className="mt-1 text-[10px] leading-5 text-[#9299A1] sm:text-[11px]">
-            انتخاب‌های محبوب را با بهترین قیمت ببینید
-          </p>
-        </div>
-        <Link href="/categories/fashion" className="shrink-0 text-[10px] font-semibold text-[#398BC5] transition-colors hover:text-[#176FA9] sm:text-[11px]">
-          مشاهده همه
-        </Link>
-      </div>
-
-      <div className="flex flex-col gap-3 lg:flex-row lg:items-stretch lg:gap-4">
+      <div className="flex flex-col gap-3 lg:flex-row lg:items-stretch lg:gap-4" dir="ltr">
         <div
           ref={carouselRef}
           dir="rtl"
@@ -50,7 +36,7 @@ export function FashionShowcase() {
             <div
               key={product.id}
               data-fashion-slide
-              className="fashion-showcase-card w-[72%] min-w-[72%] shrink-0 snap-start sm:w-[230px] sm:min-w-[230px] lg:w-[205px] lg:min-w-[205px]"
+              className="fashion-showcase-card w-[262px] min-w-[262px] shrink-0 snap-start"
             >
               <ProductCard
                 product={product}
@@ -71,7 +57,7 @@ export function FashionShowcase() {
         <Link
           href="/categories/fashion"
           aria-label="مشاهده پرفروش‌ترین‌های مد و پوشاک"
-          className="group relative order-1 block h-[132px] w-full shrink-0 overflow-hidden rounded-[18px] bg-[#F32F3B] transition-transform duration-300 hover:-translate-y-0.5 sm:h-[150px] lg:order-2 lg:h-auto lg:min-h-[260px] lg:w-[230px] lg:rounded-[20px]"
+          className="group relative order-1 block h-[132px] w-full shrink-0 overflow-hidden rounded-[18px] bg-[#F32F3B] text-white transition-transform duration-300 hover:-translate-y-0.5 sm:h-[150px] lg:order-2 lg:h-[392px] lg:w-[262px] lg:rounded-[24px]"
         >
           <picture className="absolute inset-0">
             <source media="(max-width: 1023px)" srcSet="/images/home/desgin/1-mobile.png" />
@@ -83,6 +69,11 @@ export function FashionShowcase() {
               className="object-cover object-center transition-transform duration-700 group-hover:scale-[1.025]"
             />
           </picture>
+          <span className="absolute inset-0 bg-gradient-to-t from-black/25 via-transparent to-black/10" />
+          <span className="absolute right-4 top-4 z-10 flex max-w-[72%] flex-col text-right sm:right-6 sm:top-6">
+            <span className="text-[13px] font-extrabold leading-6 sm:text-[17px] sm:leading-7">پرفروش‌ترین‌های مد و پوشاک</span>
+            <span className="mt-1 text-[9px] leading-5 text-white/90 sm:text-[11px]">انتخاب‌های محبوب را با بهترین قیمت ببینید</span>
+          </span>
         </Link>
       </div>
 
@@ -118,14 +109,14 @@ export function FashionShowcase() {
         .fashion-showcase-track { scrollbar-width: none; -ms-overflow-style: none; touch-action: pan-y; }
         .fashion-showcase-track::-webkit-scrollbar { display: none; }
         .fashion-showcase-card { flex: 0 0 auto; }
-        .fashion-showcase-card :global(article) { height: 260px !important; min-height: 260px !important; padding: 8px !important; border-radius: 14px !important; }
-        .fashion-showcase-card :global(article > div:first-child) { height: 132px !important; border-radius: 10px !important; }
-        .fashion-showcase-card :global(article > div:nth-child(2)) { margin-top: 5px !important; min-height: 18px !important; }
+        .fashion-showcase-card :global(article) { height: 392px !important; min-height: 392px !important; padding: 8px !important; border-radius: 24px !important; }
+        .fashion-showcase-card :global(article > div:first-child) { height: 235px !important; border-radius: 16px !important; }
+        .fashion-showcase-card :global(article > div:nth-child(2)) { margin-top: 7px !important; min-height: 20px !important; }
         .fashion-showcase-card :global(article h3) { font-size: 10px !important; line-height: 1.6 !important; }
         .fashion-showcase-card :global(article button) { }
         @media (max-width: 639px) {
-          .fashion-showcase-card :global(article) { height: 248px !important; min-height: 248px !important; }
-          .fashion-showcase-card :global(article > div:first-child) { height: 122px !important; }
+          .fashion-showcase-card :global(article) { height: 392px !important; min-height: 392px !important; }
+          .fashion-showcase-card :global(article > div:first-child) { height: 235px !important; }
         }
       `}</style>
     </section>
