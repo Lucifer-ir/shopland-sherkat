@@ -95,7 +95,7 @@ export function BestSellingMobile() {
       className="mx-auto w-full max-w-[1580px] px-4 pb-10 pt-2 sm:px-6 sm:pb-12 lg:px-8"
     >
       <div dir="ltr" className="flex flex-col gap-0 lg:flex-row lg:items-stretch lg:gap-4">
-        <aside dir="rtl" className="relative z-0 order-1 flex h-[414px] w-[65%] shrink-0 self-end flex-col justify-start overflow-hidden rounded-[24px] bg-gradient-to-br from-[#55A6D8] via-[#268BCB] to-[#0876B9] px-4 pt-5 text-white sm:h-[440px] lg:order-2 lg:h-[453px] lg:w-[220px] lg:self-auto lg:justify-start lg:rounded-[22px] lg:px-5 lg:pt-7">
+        <aside dir="rtl" className="relative z-0 order-1 flex h-[414px] w-[65%] shrink-0 self-end flex-col justify-start overflow-hidden rounded-[24px] bg-gradient-to-br from-[#55A6D8] via-[#268BCB] to-[#0876B9] px-4 pt-5 text-white sm:h-[440px] lg:order-2 lg:h-[490px] lg:min-h-[490px] lg:w-[220px] lg:self-start lg:justify-start lg:rounded-[22px] lg:px-5 lg:pt-7">
           <div className="absolute -left-12 -top-14 h-44 w-44 rounded-full bg-white/10 blur-2xl" />
           <div className="absolute -bottom-16 -right-10 h-48 w-48 rounded-full bg-[#075D9A]/20 blur-2xl" />
           <div className="relative z-10 ml-auto w-full max-w-[145px] self-start text-right lg:max-w-[145px]">
