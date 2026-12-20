@@ -11,7 +11,41 @@ export function FashionShowcase() {
   const carouselRef = useRef<HTMLDivElement>(null);
   const [favorites, setFavorites] = useState<string[]>([]);
   const [quickView, setQuickView] = useState<Product | null>(null);
+  const dragState = useRef({ active: false, startX: 0, startScrollLeft: 0, moved: false });
+  const suppressClick = useRef(false);
   const showcaseProducts = useMemo(() => products.slice(0, 8), []);
+
+  const handlePointerDown = (event: React.PointerEvent<HTMLDivElement>) => {
+    // لمس موبایل را به اسکرول طبیعی مرورگر می‌سپاریم تا با انگشت روان ورق بخورد.
+    if (event.pointerType === "touch" || event.pointerType === "pen") return;
+    if (event.button !== 0 || (event.target as HTMLElement).closest("button, a, input")) return;
+    const element = carouselRef.current;
+    if (!element) return;
+    dragState.current = { active: true, startX: event.clientX, startScrollLeft: element.scrollLeft, moved: false };
+    suppressClick.current = false;
+    element.setPointerCapture(event.pointerId);
+  };
+
+  const handlePointerMove = (event: React.PointerEvent<HTMLDivElement>) => {
+    if (event.pointerType === "touch" || event.pointerType === "pen") return;
+    const element = carouselRef.current;
+    if (!element || !dragState.current.active) return;
+    const distance = event.clientX - dragState.current.startX;
+    if (Math.abs(distance) > 5) dragState.current.moved = true;
+    if (dragState.current.moved) {
+      event.preventDefault();
+      element.scrollLeft = dragState.current.startScrollLeft + distance;
+    }
+  };
+
+  const handlePointerUp = (event: React.PointerEvent<HTMLDivElement>) => {
+    if (event.pointerType === "touch" || event.pointerType === "pen") return;
+    const element = carouselRef.current;
+    if (element?.hasPointerCapture(event.pointerId)) element.releasePointerCapture(event.pointerId);
+    suppressClick.current = dragState.current.moved;
+    dragState.current.active = false;
+    if (suppressClick.current) window.setTimeout(() => { suppressClick.current = false; }, 0);
+  };
 
   const moveSlide = (direction: "next" | "previous") => {
     const element = carouselRef.current;
@@ -31,13 +65,13 @@ export function FashionShowcase() {
         <div
           ref={carouselRef}
           dir="rtl"
-          className="fashion-showcase-track order-2 flex min-w-0 flex-1 snap-x snap-mandatory gap-3 overflow-x-auto pb-2 lg:order-1"
+          onPointerDown={handlePointerDown}\n          onPointerMove={handlePointerMove}\n          onPointerUp={handlePointerUp}\n          onPointerCancel={handlePointerUp}\n          onDragStart={(event) => event.preventDefault()}\n          onClickCapture={(event) => {\n            if (suppressClick.current) {\n              event.preventDefault();\n              event.stopPropagation();\n              suppressClick.current = false;\n            }\n          }}\n          className="fashion-showcase-track order-2 flex min-w-0 flex-1 snap-x snap-mandatory gap-3 overflow-x-auto pb-2 cursor-grab select-none active:cursor-grabbing lg:order-1"
         >
-          {showcaseProducts.map((product) => (
+          {showcaseProducts.map((product, index) => (
             <div
               key={product.id}
               data-fashion-slide
-              className="fashion-showcase-card w-[262px] min-w-[262px] shrink-0 snap-start"
+              style={{ animationDelay: `${Math.min(index * 70, 560)}ms` }}\n              className="fashion-showcase-card fashion-showcase-card-enter w-[262px] min-w-[262px] shrink-0 snap-start"
             >
               <ProductCard
                 product={product}
@@ -114,9 +148,17 @@ export function FashionShowcase() {
       )}
 
       <style jsx>{`
-        .fashion-showcase-track { scrollbar-width: none; -ms-overflow-style: none; touch-action: pan-y; }
+        .fashion-showcase-track { scrollbar-width: none; -ms-overflow-style: none; touch-action: auto; -webkit-overflow-scrolling: touch; }
         .fashion-showcase-track::-webkit-scrollbar { display: none; }
         .fashion-showcase-card { flex: 0 0 auto; }
+        .fashion-showcase-card-enter { animation: fashion-card-enter 560ms cubic-bezier(.2,.75,.25,1) both; will-change: transform, opacity; }
+        @keyframes fashion-card-enter {
+          from { opacity: 0; transform: translate3d(0, 16px, 0) scale(.985); filter: blur(3px); }
+          to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); filter: blur(0); }
+        }
+        @media (prefers-reduced-motion: reduce) {
+          .fashion-showcase-card-enter { animation: none !important; }
+        }
         .fashion-showcase-card :global(article) { height: 392px !important; min-height: 392px !important; padding: 12px !important; border-radius: 18px !important; }
         .fashion-showcase-card :global(article > div:first-child) { height: 235px !important; border-radius: 14px !important; }
         .fashion-showcase-card :global(article > div:nth-child(2)) { margin-top: 7px !important; min-height: 20px !important; }
