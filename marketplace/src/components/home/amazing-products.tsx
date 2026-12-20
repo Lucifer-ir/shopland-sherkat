@@ -30,6 +30,7 @@ type Product = {
   price: string;
   oldPrice?: string;
   badge?: string;
+  topBadge?: string;
   href: string;
   maxQuantity?: number;
   optionLabel?: string;
@@ -87,6 +88,7 @@ const products: Product[] = [
     price: "۲۰۰٬۹۴۹٬۰۰۰",
     oldPrice: "۲۲۰٬۰۰۰٬۰۰۰",
     badge: "پیشنهاد ویژه",
+    topBadge: "جدید",
     href: "/products/lenovo-ideapad-gaming",
     optionLabel: "انتخاب رنگ",
     options: [
@@ -209,7 +211,7 @@ function ProductCard({
   };
 
   return (
-    <article className="relative flex h-[420px] w-[72%] min-w-[72%] snap-start flex-col rounded-[18px] bg-[#F3F5F7] p-3 sm:h-[453px] sm:w-[308px] sm:min-w-[308px]">
+    <article className="relative flex h-[420px] w-full min-w-full snap-start flex-col rounded-[18px] bg-[#F3F5F7] p-3 sm:h-[453px] sm:w-full sm:min-w-full">
       <div className="relative h-[235px] shrink-0 overflow-hidden rounded-[14px] bg-white sm:h-[285px]">
         <Link href={product.href} className="absolute inset-0">
           <Image
@@ -220,6 +222,12 @@ function ProductCard({
             className="object-contain p-2"
           />
         </Link>
+
+        {product.topBadge && (
+          <span className="absolute right-2 top-2 z-10 rounded-full bg-gradient-to-r from-[#398BC5] to-[#176FA9] px-2.5 py-1 text-[8px] font-bold text-white shadow-sm">
+            {product.topBadge}
+          </span>
+        )}
 
         <div className="absolute left-2 top-2 flex items-center gap-1.5">
           <button
@@ -458,23 +466,30 @@ export function AmazingProducts() {
         ref={carouselRef}
         className="amazing-products-track flex snap-x snap-mandatory gap-3 overflow-x-auto scroll-smooth pb-2 sm:gap-4"
       >
-        {visibleProducts.map((product) => (
-          <div key={product.id} className="amazing-product-enter">
-          <ProductCard
-            key={product.id}
-            product={product}
-            isFavorite={favorites.includes(product.id)}
-            onToggleFavorite={() =>
-              setFavorites((current) =>
-                current.includes(product.id)
-                  ? current.filter((id) => id !== product.id)
-                  : [...current, product.id],
-              )
-            }
-            onQuickView={() => setQuickView(product)}
-          />
-          </div>
-        ))}
+        {products.map((product) => {
+          const isVisible = activeFilter === "all" || product.category === activeFilter;
+
+          return (
+            <div
+              key={product.id}
+              aria-hidden={!isVisible}
+              className={`amazing-product-enter shrink-0 overflow-hidden transition-[width,min-width,opacity,transform] duration-500 ease-[cubic-bezier(.22,.7,.25,1)] ${isVisible ? "w-[72%] min-w-[72%] translate-y-0 opacity-100 sm:w-[308px] sm:min-w-[308px]" : "w-0 min-w-0 translate-y-2 opacity-0"}`}
+            >
+              <ProductCard
+                product={product}
+                isFavorite={favorites.includes(product.id)}
+                onToggleFavorite={() =>
+                  setFavorites((current) =>
+                    current.includes(product.id)
+                      ? current.filter((id) => id !== product.id)
+                      : [...current, product.id],
+                  )
+                }
+                onQuickView={() => setQuickView(product)}
+              />
+            </div>
+          );
+        })}
       </div>
 
       <div className="mt-3 flex items-center justify-between">
@@ -538,12 +553,8 @@ export function AmazingProducts() {
           -ms-overflow-style: none;
         }
         .amazing-products-track::-webkit-scrollbar { display: none; }
-        .amazing-product-enter { flex: 0 0 auto; animation: amazingProductEnter 420ms cubic-bezier(.2,.75,.25,1) both; }
-        @keyframes amazingProductEnter {
-          from { opacity: 0; transform: translateY(9px); }
-          to { opacity: 1; transform: translateY(0); }
-        }
-        @media (prefers-reduced-motion: reduce) { .amazing-product-enter { animation: none; } }
+        .amazing-product-enter { flex: 0 0 auto; }
+        @media (prefers-reduced-motion: reduce) { .amazing-product-enter { transition: none !important; } }
       `}</style>
     </section>
   );
