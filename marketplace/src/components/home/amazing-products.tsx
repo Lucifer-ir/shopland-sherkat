@@ -174,7 +174,6 @@ export const products: Product[] = [
       { label: "نقره‌ای", value: "silver", color: "#D8DDE2" },
     ],
   },
-,
   {
     id: "tv-repeat-2",
     title: "تلویزیون LED هوشمند دوو مدل ۵۵ اینچ",
