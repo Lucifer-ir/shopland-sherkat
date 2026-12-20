@@ -21,6 +21,21 @@ type SearchProduct = {
 
 type SearchMenuProps = { closeSignal: number };
 
+const searchableProducts: SearchProduct[] = [
+  { id: 1, title: "گوشی موبایل سامسونگ Galaxy A55", price: 18500000, image: null, shop: "فروشگاه دیجیتال" },
+  { id: 2, title: "گوشی سامسونگ Galaxy S24 Ultra", price: 68900000, image: null, shop: "موبایل سنتر" },
+  { id: 3, title: "هدفون بلوتوثی سامسونگ Buds FE", price: 3200000, image: null, shop: "صوتی تصویری پلاس" },
+  { id: 4, title: "لپ‌تاپ ایسوس Vivobook", price: 42500000, image: null, shop: "فروشگاه لپ‌تاپ" },
+  { id: 5, title: "ساعت هوشمند سامسونگ Galaxy Watch", price: 8900000, image: null, shop: "تک شاپ" },
+  { id: 6, title: "اسپیکر بلوتوثی قابل حمل", price: 2100000, image: null, shop: "صوتی پلاس" },
+  { id: 7, title: "آیفون 16 پرو", price: 98500000, image: null, shop: "اپل استور" },
+  { id: 8, title: "کنسول بازی پلی استیشن 5", price: 36500000, image: null, shop: "گیم سنتر" },
+];
+
+function normalizeSearchText(value: string) {
+  return value.toLowerCase().replace(/ي/g, "ی").replace(/ك/g, "ک").replace(/\\s+/g, " ").trim();
+}
+
 const recentSearches = [
   "گوشی سامسونگ",
   "هدفون بلوتوثی",
@@ -108,8 +123,7 @@ export function SearchMenu({ closeSignal }: SearchMenuProps) {
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [isOpen]);
 
-  // AJAX SEARCH
-
+  // Static client-side search (compatible with GitHub Pages)
   useEffect(() => {
     if (!hasValidQuery || mode !== "text") {
       setResults([]);
@@ -118,44 +132,18 @@ export function SearchMenu({ closeSignal }: SearchMenuProps) {
       return;
     }
 
-    const controller = new AbortController();
-
-    const timeout = window.setTimeout(async () => {
-      setIsLoading(true);
-      setSearchError("");
-
-      try {
-        const response = await fetch(
-          `/api/search?q=${encodeURIComponent(normalizedQuery)}`,
-          {
-            headers: { Accept: "application/json" },
-            signal: controller.signal,
-          }
-        );
-
-        if (!response.ok) throw new Error("Search request failed");
-
-        const data = await response.json();
-
-        if (!controller.signal.aborted) {
-          setResults(data.results ?? []);
-        }
-      } catch (error) {
-        if (error instanceof Error && error.name === "AbortError") return;
-
-        if (!controller.signal.aborted) {
-          setResults([]);
-          setSearchError("دریافت نتایج با مشکل مواجه شد.");
-        }
-      } finally {
-        if (!controller.signal.aborted) setIsLoading(false);
-      }
+    setIsLoading(true);
+    setSearchError("");
+    const timeout = window.setTimeout(() => {
+      const normalized = normalizeSearchText(normalizedQuery);
+      const matches = searchableProducts.filter((product) =>
+        normalizeSearchText(product.title).includes(normalized)
+      );
+      setResults(matches);
+      setIsLoading(false);
     }, 350);
 
-    return () => {
-      window.clearTimeout(timeout);
-      controller.abort();
-    };
+    return () => window.clearTimeout(timeout);
   }, [normalizedQuery, hasValidQuery, mode]);
 
   // IMAGE SEARCH
