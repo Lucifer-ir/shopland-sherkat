@@ -7,7 +7,7 @@ export function MobileShoppingCta() {
     <section
       dir="rtl"
       aria-label="خرید هوشمندانه موبایل"
-      className="mx-auto w-full max-w-[1280px] px-4 pb-10 pt-2 sm:px-6 lg:px-8"
+      className="mx-auto w-full max-w-[1580px] px-4 pb-10 pt-2 sm:px-6 lg:px-8"
     >
       <Link
         href="/categories/mobile"
