@@ -12,16 +12,16 @@ const categoryCards = [
     tag: "لوازم تحریر",
     image: "/images/home/top-category/خودکار.png",
     href: "/categories/stationery",
-    direction: "-rotate-45",
+    direction: "rotate-[30deg]",
   },
   {
     id: "home",
     title: "خانه‌ای زیباتر",
     description: "لوازم خانه و آشپزخانه برای داشتن فضایی دلنشین‌تر.",
     tag: "خانه و آشپزخانه",
-    image: "/images/home/top-category/دیجیتال.png",
+    image: "/images/home/top-category/یخچال.png",
     href: "/categories/home",
-    direction: "rotate-135",
+    direction: "rotate-[60deg]",
   },
   {
     id: "fashion",
@@ -30,7 +30,7 @@ const categoryCards = [
     tag: "مد و پوشاک",
     image: "/images/home/top-category/پوشاک.png",
     href: "/categories/fashion",
-    direction: "rotate-45",
+    direction: "rotate-[40deg]",
   },
   {
     id: "television",
@@ -39,7 +39,7 @@ const categoryCards = [
     tag: "تکنولوژی",
     image: "/images/home/top-category/تلویزیون.png",
     href: "/categories/television",
-    direction: "rotate-[225deg]",
+    direction: "rotate-[150deg]",
   },
 ];
 
