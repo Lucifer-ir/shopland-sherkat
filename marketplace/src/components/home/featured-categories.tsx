@@ -13,7 +13,7 @@ const categoryCards = [
     image: "/images/home/top-category/خودکار.png",
     href: "/categories/stationery",
     direction: "rotate-[30deg]",
-    iconPosition: "-top-[900px] -right-[900px]",
+    iconPosition: "-top-[120px] -right-[120px]",
   },
   {
     id: "home",
@@ -23,7 +23,7 @@ const categoryCards = [
     image: "/images/home/top-category/یخچال.png",
     href: "/categories/home",
     direction: "rotate-[60deg]",
-    iconPosition: "-bottom-[900px] -right-[900px]",
+    iconPosition: "-bottom-[120px] -right-[120px]",
   },
   {
     id: "fashion",
@@ -33,7 +33,7 @@ const categoryCards = [
     image: "/images/home/top-category/پوشاک.png",
     href: "/categories/fashion",
     direction: "rotate-[40deg]",
-    iconPosition: "-top-[900px] -left-[900px]",
+    iconPosition: "-top-[120px] -left-[120px]",
   },
   {
     id: "television",
@@ -43,7 +43,7 @@ const categoryCards = [
     image: "/images/home/top-category/تلویزیون.png",
     href: "/categories/television",
     direction: "rotate-[150deg]",
-    iconPosition: "-bottom-[900px] -left-[900px]",
+    iconPosition: "-bottom-[120px] -left-[120px]",
   },
 ];
 
@@ -83,7 +83,7 @@ export function FeaturedCategories() {
               {/* آیکون جهت‌دار بزرگ، بدون خط و دنباله */}
               <ChevronLeft
                 aria-hidden="true"
-                className={`pointer-events-none absolute z-10 h-[420px] w-[420px] text-[#B8B8B8]/10 ${iconPosition} ${direction}`}
+                className={`pointer-events-none absolute z-10 h-[420px] w-[420px] text-[#B8B8B8]/20 ${iconPosition} ${direction}`}
                 strokeWidth={1.7}
               />
 
