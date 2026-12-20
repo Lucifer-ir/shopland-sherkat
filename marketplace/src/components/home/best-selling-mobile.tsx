@@ -187,7 +187,7 @@ export function BestSellingMobile() {
       aria-labelledby="best-selling-mobile-title"
       className="mx-auto w-full max-w-[1580px] px-4 pb-10 pt-2 sm:px-6 sm:pb-12 lg:px-8"
     >
-      <div className="mb-4 flex flex-col gap-3 sm:mb-5 sm:flex-row sm:items-end sm:justify-between">
+      <div className="relative z-20 mb-4 flex flex-col gap-3 sm:mb-5 sm:flex-row sm:items-end sm:justify-between">
         <div className="min-w-0 text-right">
           <h2 id="best-selling-mobile-title" className="text-[17px] font-extrabold leading-7 text-[#202833] sm:text-[20px]">پرفروش‌ترین‌های موبایل</h2>
           <p className="mt-1 text-[10px] leading-5 text-[#9299A1] sm:text-[11px]">برترین‌ها را با بهترین قیمت بخرید</p>
@@ -206,7 +206,7 @@ export function BestSellingMobile() {
       </div>
 
       <div className="relative isolate w-full">
-        <aside aria-hidden="true" className="pointer-events-none absolute -bottom-2 -right-1 -top-[92px] z-0 hidden w-[220px] rounded-[24px] bg-gradient-to-br from-[#55A6D8] via-[#268BCB] to-[#0876B9] lg:block" />
+        <aside aria-hidden="true" className="pointer-events-none absolute -bottom-4 -right-4 -top-[92px] z-0 hidden w-[252px] rounded-[24px] bg-gradient-to-br from-[#55A6D8] via-[#268BCB] to-[#0876B9] lg:block" />
         <div ref={carouselRef} dir="rtl" onPointerDown={handlePointerDown} onPointerMove={handlePointerMove} onPointerUp={handlePointerUp} onPointerCancel={handlePointerUp}
           onDragStart={(event) => event.preventDefault()}
           onClickCapture={(event) => {
@@ -218,7 +218,7 @@ export function BestSellingMobile() {
           }}
           className="best-selling-track relative z-10 flex w-full snap-x snap-mandatory gap-3 overflow-x-auto px-1 pb-2 pt-5 cursor-grab select-none active:cursor-grabbing sm:gap-4">
           {visibleProducts.map((product) => (
-            <div key={product.id} data-best-selling-slide className="best-selling-card-enter w-[72%] min-w-[72%] shrink-0 snap-start sm:w-[308px] sm:min-w-[308px] lg:w-[calc((100%-48px)/4)] lg:min-w-[calc((100%-48px)/4)]">
+            <div key={product.id} data-best-selling-slide className="best-selling-card-enter w-[72%] min-w-[72%] shrink-0 snap-start sm:w-[308px] sm:min-w-[308px] lg:h-[453px] lg:w-[302px] lg:min-w-[302px]">
               {renderProduct(product)}
             </div>
           ))}
