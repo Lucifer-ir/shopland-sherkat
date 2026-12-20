@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import { ProductCard, type Product } from "@/components/home/amazing-products";
@@ -53,9 +53,40 @@ const bestSellingProducts: Product[] = [
   },
 ];
 
+const filters = [
+  { id: "all", label: "همه" },
+  { id: "iphone", label: "آیفون" },
+  { id: "samsung", label: "سامسونگ" },
+  { id: "xiaomi", label: "شیائومی" },
+] as const;
+
 export function BestSellingMobile() {
+  const [activeFilter, setActiveFilter] = useState<(typeof filters)[number]["id"]>("all");
   const [quickView, setQuickView] = useState<Product | null>(null);
   const [favorites, setFavorites] = useState<string[]>([]);
+
+  const visibleProducts = useMemo(
+    () =>
+      activeFilter === "all"
+        ? bestSellingProducts
+        : bestSellingProducts.filter((product) => product.category === activeFilter),
+    [activeFilter],
+  );
+
+  const renderProduct = (product: Product) => (
+    <ProductCard
+      product={product}
+      isFavorite={favorites.includes(product.id)}
+      onToggleFavorite={() =>
+        setFavorites((current) =>
+          current.includes(product.id)
+            ? current.filter((id) => id !== product.id)
+            : [...current, product.id],
+        )
+      }
+      onQuickView={() => setQuickView(product)}
+    />
+  );
 
   return (
     <section
@@ -63,8 +94,8 @@ export function BestSellingMobile() {
       aria-labelledby="best-selling-mobile-title"
       className="mx-auto w-full max-w-[1580px] px-4 pb-10 pt-2 sm:px-6 sm:pb-12 lg:px-8"
     >
-      <div className="flex flex-col gap-3 lg:flex-row lg:items-stretch">
-        <aside className="relative flex h-[190px] w-full shrink-0 flex-col justify-center overflow-hidden rounded-[22px] bg-gradient-to-br from-[#55A6D8] via-[#268BCB] to-[#0876B9] px-6 text-white sm:h-[210px] lg:h-[453px] lg:w-[220px] lg:px-5">
+      <div className="flex flex-col gap-3 lg:flex-row lg:items-stretch lg:gap-4">
+        <aside className="relative order-1 flex h-[174px] w-full shrink-0 flex-col justify-center overflow-hidden rounded-[22px] bg-gradient-to-br from-[#55A6D8] via-[#268BCB] to-[#0876B9] px-6 text-white sm:h-[190px] lg:order-2 lg:h-[453px] lg:w-[220px] lg:px-5">
           <div className="absolute -left-12 -top-14 h-44 w-44 rounded-full bg-white/10 blur-2xl" />
           <div className="absolute -bottom-16 -right-10 h-48 w-48 rounded-full bg-[#075D9A]/20 blur-2xl" />
           <div className="relative z-10">
@@ -85,47 +116,64 @@ export function BestSellingMobile() {
               <ArrowLeft size={14} />
             </Link>
           </div>
-          <ArrowLeft className="absolute left-5 top-1/2 hidden -translate-y-1/2 text-white/80 lg:block" size={18} />
-          <ArrowLeft className="absolute left-5 top-1/2 -translate-y-1/2 text-white/80 lg:hidden" size={18} />
+          <ArrowLeft className="absolute left-5 top-1/2 -translate-y-1/2 text-white/80" size={18} />
         </aside>
 
-        <div className="hidden min-w-0 flex-1 grid-cols-4 gap-3 lg:grid">
-          {bestSellingProducts.map((product) => (
-            <div key={product.id} className="min-w-0">
-              <ProductCard
-                product={product}
-                isFavorite={favorites.includes(product.id)}
-                onToggleFavorite={() =>
-                  setFavorites((current) =>
-                    current.includes(product.id)
-                      ? current.filter((id) => id !== product.id)
-                      : [...current, product.id],
-                  )
-                }
-                onQuickView={() => setQuickView(product)}
-              />
+        <div className="order-2 flex min-w-0 flex-1 flex-col gap-3 lg:order-1">
+          <div className="flex items-center justify-start">
+            <div
+              role="tablist"
+              aria-label="دسته‌بندی پرفروش‌ها"
+              className="inline-flex max-w-full items-center gap-1 overflow-x-auto rounded-full bg-[#F3F5F7] p-1"
+            >
+              {filters.map((filter) => {
+                const active = activeFilter === filter.id;
+                return (
+                  <button
+                    key={filter.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={active}
+                    onClick={() => setActiveFilter(filter.id)}
+                    className={`shrink-0 rounded-full px-4 py-2.5 text-[10px] font-medium transition-all duration-300 sm:px-5 sm:text-[11px] ${
+                      active
+                        ? "bg-white text-[#398BC5] shadow-[0_1px_4px_rgba(30,55,75,0.10)]"
+                        : "text-[#737D87] hover:text-[#263746]"
+                    }`}
+                  >
+                    {filter.label}
+                  </button>
+                );
+              })}
             </div>
-          ))}
-        </div>
-      </div>
-
-      <div className="best-selling-mobile-track -mx-4 mt-3 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 pb-2 sm:-mx-6 sm:px-6 lg:hidden">
-        {bestSellingProducts.map((product) => (
-          <div key={product.id} className="w-[78%] min-w-[78%] snap-start sm:w-[308px] sm:min-w-[308px]">
-            <ProductCard
-              product={product}
-              isFavorite={favorites.includes(product.id)}
-              onToggleFavorite={() =>
-                setFavorites((current) =>
-                  current.includes(product.id)
-                    ? current.filter((id) => id !== product.id)
-                    : [...current, product.id],
-                )
-              }
-              onQuickView={() => setQuickView(product)}
-            />
           </div>
-        ))}
+
+          <div className="hidden min-w-0 flex-1 grid-cols-4 gap-3 lg:grid">
+            {visibleProducts.map((product) => (
+              <div key={product.id} className="min-w-0">
+                {renderProduct(product)}
+              </div>
+            ))}
+            {visibleProducts.length === 0 && (
+              <div className="col-span-4 flex min-h-[220px] items-center justify-center rounded-[18px] bg-[#F5F7F9] text-[12px] text-[#8996A1]">
+                محصولی در این دسته‌بندی موجود نیست.
+              </div>
+            )}
+          </div>
+
+          <div className="best-selling-mobile-track -mx-4 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 pb-2 sm:-mx-6 sm:px-6 lg:hidden">
+            {visibleProducts.map((product) => (
+              <div key={product.id} className="w-[78%] min-w-[78%] snap-start sm:w-[308px] sm:min-w-[308px]">
+                {renderProduct(product)}
+              </div>
+            ))}
+            {visibleProducts.length === 0 && (
+              <div className="flex min-h-[220px] w-full items-center justify-center rounded-[18px] bg-[#F5F7F9] text-[12px] text-[#8996A1]">
+                محصولی در این دسته‌بندی موجود نیست.
+              </div>
+            )}
+          </div>
+        </div>
       </div>
 
       {quickView && (
@@ -143,10 +191,17 @@ export function BestSellingMobile() {
             <div className="text-right text-[13px] font-bold text-[#263746]">{quickView.title}</div>
             <div className="mt-2 text-right text-[12px] font-extrabold text-[#202833]">{quickView.price} ریال</div>
             <div className="mt-4 flex gap-2">
-              <Link href={quickView.href} className="flex flex-1 items-center justify-center rounded-xl bg-gradient-to-br from-[#55A9D7] to-[#287FB5] px-4 py-3 text-[11px] font-semibold text-white">
+              <Link
+                href={quickView.href}
+                className="flex flex-1 items-center justify-center rounded-xl bg-gradient-to-br from-[#55A9D7] to-[#287FB5] px-4 py-3 text-[11px] font-semibold text-white"
+              >
                 مشاهده محصول
               </Link>
-              <button type="button" onClick={() => setQuickView(null)} className="rounded-xl bg-[#F1F5F8] px-4 text-[10px] font-semibold text-[#66717C]">
+              <button
+                type="button"
+                onClick={() => setQuickView(null)}
+                className="rounded-xl bg-[#F1F5F8] px-4 text-[10px] font-semibold text-[#66717C]"
+              >
                 بستن
               </button>
             </div>
