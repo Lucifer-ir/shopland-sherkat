@@ -413,11 +413,23 @@ export function AmazingProducts() {
           >
             پیشنهادهای شگفت‌انگیز
           </h2>
-          <div className="mt-1 flex items-center gap-2">
-            <span className="text-[10px] font-bold text-[#333D48] sm:text-[11px]">
-              از ما فروشنده معتبر
-            </span>
-            <span className="text-[9px] text-[#9AA1A9]">دنیایی از محصولات متنوع با پیشنهادهای ویژه</span>
+          <div className="mt-2 flex items-center gap-3 sm:gap-4">
+            <div className="min-w-0">
+              <p className="text-[11px] font-extrabold leading-5 text-[#303944] sm:text-[13px]">
+                از ۱۵ فروشنده معتبر
+              </p>
+              <p className="mt-0.5 whitespace-nowrap text-[9px] leading-4 text-[#9299A1] sm:text-[10px]">
+                دسترسی به محصولات متنوع از فروشگاه‌های مختلف.
+              </p>
+            </div>
+
+            <div className="flex shrink-0 items-center pl-1" dir="ltr" aria-label="بیش از ۱۵ فروشنده معتبر">
+              <span className="relative z-10 flex h-11 w-11 items-center justify-center rounded-full border-[3px] border-white bg-[#17191D] text-[19px] font-black text-white shadow-sm sm:h-12 sm:w-12">✦</span>
+              <span className="relative z-20 -ml-3 flex h-11 w-11 items-center justify-center rounded-full border-[3px] border-white bg-[#D92B8A] text-[19px] font-black text-white shadow-sm sm:h-12 sm:w-12">⌁</span>
+              <span className="relative z-30 -ml-3 flex h-11 w-11 items-center justify-center rounded-full border-[3px] border-white bg-[#5652D9] text-[18px] font-black text-white shadow-sm sm:h-12 sm:w-12">◆</span>
+              <span className="relative z-40 -ml-3 flex h-11 w-11 items-center justify-center rounded-full border-[3px] border-white bg-[#E8AD18] text-[18px] font-black text-white shadow-sm sm:h-12 sm:w-12">✦</span>
+              <span className="relative z-50 -ml-3 flex h-11 w-11 items-center justify-center rounded-full border-[3px] border-white bg-white text-[12px] font-extrabold text-[#303944] shadow-[0_3px_12px_rgba(20,30,40,0.12)] sm:h-12 sm:w-12">+۱۰</span>
+            </div>
           </div>
         </div>
 
