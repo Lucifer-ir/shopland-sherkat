@@ -126,7 +126,9 @@ export function BestSellingMobile() {
   const suppressClick = useRef(false);
 
   const handlePointerDown = (event: React.PointerEvent<HTMLDivElement>) => {
-    if (event.pointerType === "mouse" && event.button !== 0) return;
+    // لمس موبایل را به اسکرول طبیعی مرورگر می‌سپاریم تا با انگشت روان ورق بخورد.
+    if (event.pointerType === "touch" || event.pointerType === "pen") return;
+    if (event.button !== 0) return;
     if ((event.target as HTMLElement).closest("button, a, input")) return;
     const element = carouselRef.current;
     if (!element) return;
@@ -136,6 +138,7 @@ export function BestSellingMobile() {
   };
 
   const handlePointerMove = (event: React.PointerEvent<HTMLDivElement>) => {
+    if (event.pointerType === "touch" || event.pointerType === "pen") return;
     const element = carouselRef.current;
     if (!element || !dragState.current.active) return;
     const distance = event.clientX - dragState.current.startX;
@@ -144,6 +147,7 @@ export function BestSellingMobile() {
   };
 
   const handlePointerUp = (event: React.PointerEvent<HTMLDivElement>) => {
+    if (event.pointerType === "touch" || event.pointerType === "pen") return;
     const element = carouselRef.current;
     if (element?.hasPointerCapture(event.pointerId)) element.releasePointerCapture(event.pointerId);
     suppressClick.current = dragState.current.moved;
@@ -218,8 +222,13 @@ export function BestSellingMobile() {
             }
           }}
           className="best-selling-track relative z-10 flex w-full snap-x snap-mandatory gap-3 overflow-x-auto px-1 pb-2 pt-5 cursor-grab select-none active:cursor-grabbing sm:gap-4">
-          {visibleProducts.map((product) => (
-            <div key={product.id} data-best-selling-slide className="best-selling-card-enter w-[72%] min-w-[72%] shrink-0 snap-start sm:w-[308px] sm:min-w-[308px] lg:h-[453px] lg:w-[302px] lg:min-w-[302px]">
+          {visibleProducts.map((product, index) => (
+            <div
+              key={`${activeFilter}-${product.id}`}
+              data-best-selling-slide
+              style={{ animationDelay: `${Math.min(index * 70, 560)}ms` }}
+              className="best-selling-card-enter w-[72%] min-w-[72%] shrink-0 snap-start sm:w-[308px] sm:min-w-[308px] lg:h-[453px] lg:w-[302px] lg:min-w-[302px]"
+            >
               {renderProduct(product)}
             </div>
           ))}
@@ -271,12 +280,9 @@ export function BestSellingMobile() {
       )}
 
       <style jsx>{`
-        .best-selling-track { scrollbar-width: none; -ms-overflow-style: none; touch-action: pan-y; }
+        .best-selling-track { scrollbar-width: none; -ms-overflow-style: none; touch-action: auto; -webkit-overflow-scrolling: touch; }
         .best-selling-track::-webkit-scrollbar { display: none; }
-        .best-selling-card-enter { animation: best-selling-card-enter 560ms cubic-bezier(.22,.7,.25,1) both; }
-        .best-selling-card-enter:nth-child(2) { animation-delay: 45ms; }
-        .best-selling-card-enter:nth-child(3) { animation-delay: 90ms; }
-        .best-selling-card-enter:nth-child(4) { animation-delay: 135ms; }
+        .best-selling-card-enter { animation: best-selling-card-enter 560ms cubic-bezier(.2,.75,.25,1) both; will-change: transform, opacity; }
         @keyframes best-selling-card-enter {
           from { opacity: 0; transform: translate3d(0, 16px, 0) scale(.985); filter: blur(3px); }
           to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); filter: blur(0); }
