@@ -11,9 +11,10 @@ export function HomeCta() {
       <Link
         href="/shops"
         aria-label="مشاهده فروشگاه‌ها و خرید"
-        className="group relative isolate flex min-h-[104px] w-full items-center overflow-hidden rounded-[14px] bg-gradient-to-l from-[#0875BD] via-[#1685C8] to-[#4B9DD1] px-4 py-4 text-white outline-none transition-[filter,transform] duration-300 hover:brightness-[1.04] focus-visible:ring-2 focus-visible:ring-[#398BC5] focus-visible:ring-offset-4 sm:min-h-[116px] sm:rounded-[18px] sm:px-7 md:min-h-[126px] md:px-10"
+        className="group relative isolate flex min-h-[104px] w-full items-center rounded-[14px] px-4 py-4 text-white outline-none transition-[filter,transform] duration-300 hover:brightness-[1.04] focus-visible:ring-2 focus-visible:ring-[#398BC5] focus-visible:ring-offset-4 sm:min-h-[116px] sm:rounded-[18px] sm:px-7 md:min-h-[126px] md:px-10"
       >
-        <div className="relative z-10 ml-0 flex w-[49%] flex-col items-start text-right sm:w-[48%]">
+        <span className="absolute inset-0 -z-10 rounded-[14px] bg-gradient-to-l from-[#0875BD] via-[#1685C8] to-[#4B9DD1] sm:rounded-[18px]" />
+        <div className="relative z-20 ml-0 flex w-[49%] flex-col items-start text-right sm:w-[48%]">
           <h2 className="text-[13px] font-extrabold leading-6 tracking-tight sm:text-[17px] md:text-[20px]">
             خرید راحت، زندگی هوشمندتر!
           </h2>
@@ -23,7 +24,7 @@ export function HomeCta() {
           </p>
         </div>
 
-        <div className="pointer-events-none absolute bottom-[-8%] left-[-1%] z-0 h-[125%] w-[56%] sm:bottom-[-13%] sm:left-[1%] sm:h-[145%] sm:w-[55%]">
+        <div className="pointer-events-none absolute bottom-[-24%] left-[-2%] z-10 h-[165%] w-[58%] sm:bottom-[-28%] sm:left-[0%] sm:h-[180%] sm:w-[57%] md:bottom-[-34%] md:h-[195%]">
           <Image
             src="/images/home/cta/cta.png"
             alt=""
