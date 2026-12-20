@@ -1,0 +1,168 @@
+"use client";
+
+import Image from "next/image";
+import Link from "next/link";
+import { ArrowLeft, ShieldCheck, Star } from "lucide-react";
+import { useRef } from "react";
+
+type Shop = {
+  id: number;
+  name: string;
+  subtitle: string;
+  image: string;
+  products: number;
+  rating: string;
+  featured?: boolean;
+  verified?: boolean;
+};
+
+const shops: Shop[] = [
+  {
+    id: 1,
+    name: "دیجیتال پلاس",
+    subtitle: "همراه تو در دنیای تکنولوژی",
+    image: "/images/home/shops/1.jpg",
+    products: 80,
+    rating: "۴.۵",
+    featured: true,
+    verified: true,
+  },
+  {
+    id: 2,
+    name: "خانه مدرن",
+    subtitle: "زیبایی و آرامش در خانه",
+    image: "/images/home/shops/2.jpg",
+    products: 52,
+    rating: "۴.۲",
+  },
+  {
+    id: 3,
+    name: "مد استایل",
+    subtitle: "انتخابی برای سلیقه خاص شما",
+    image: "/images/home/shops/3.jpg",
+    products: 64,
+    rating: "۴.۷",
+  },
+  {
+    id: 4,
+    name: "رنگین کمان",
+    subtitle: "دنیایی از رنگ و تنوع",
+    image: "/images/home/shops/4.jpg",
+    products: 38,
+    rating: "۴.۳",
+  },
+  {
+    id: 5,
+    name: "لوازم و زندگی",
+    subtitle: "هر آنچه برای زندگی بهتر نیاز دارید",
+    image: "/images/home/shops/5.jpg",
+    products: 45,
+    rating: "۴.۶",
+  },
+];
+
+function ShopCard({ shop, large = false }: { shop: Shop; large?: boolean }) {
+  return (
+    <Link
+      href={`/shops/${shop.id}`}
+      className={`group relative isolate block min-w-0 overflow-hidden rounded-[20px] bg-[#202B38] text-white ${large ? "h-[290px] sm:h-[360px] lg:row-span-2 lg:h-full" : "h-[170px] sm:h-[190px]"}`}
+    >
+      <Image
+        src={shop.image}
+        alt={shop.name}
+        fill
+        priority={shop.featured}
+        draggable={false}
+        onDragStart={(event) => event.preventDefault()}
+        sizes={large ? "(max-width: 640px) 86vw, (max-width: 1024px) 70vw, 34vw" : "(max-width: 640px) 86vw, 30vw"}
+        className="pointer-events-none select-none object-cover transition-transform duration-700 ease-out group-hover:scale-[1.035]"
+      />
+      <span className="absolute inset-0 -z-0 bg-gradient-to-t from-[#101722]/85 via-[#101722]/20 to-[#101722]/15" />
+      <div className="absolute inset-x-3 top-3 z-10 flex items-center justify-between gap-2 sm:inset-x-4 sm:top-4">
+        <div className="flex items-center gap-1.5">
+          <span className="inline-flex items-center gap-1 rounded-full bg-white/95 px-2.5 py-1.5 text-[9px] font-semibold text-[#303944] shadow-sm backdrop-blur-md sm:text-[10px]">
+            <Star size={11} className="fill-[#EABF36] text-[#EABF36]" />
+            {shop.rating}
+          </span>
+          <span className="rounded-full bg-white/95 px-2.5 py-1.5 text-[9px] font-semibold text-[#303944] shadow-sm backdrop-blur-md sm:text-[10px]">
+            {shop.products} محصول
+          </span>
+        </div>
+        {shop.verified && (
+          <span className="inline-flex items-center gap-1.5 rounded-lg bg-[#087FA5]/90 px-2.5 py-1.5 text-[9px] font-semibold text-white backdrop-blur-md sm:text-[10px]">
+            <ShieldCheck size={13} />
+            ضمانت از طرف فروشگاه
+          </span>
+        )}
+      </div>
+      <div className={`absolute inset-x-4 bottom-4 z-10 text-right sm:inset-x-5 sm:bottom-5 ${large ? "sm:bottom-7" : ""}`}>
+        <h3 className={`font-extrabold leading-7 text-white drop-shadow-sm ${large ? "text-[19px] sm:text-[23px]" : "text-[13px] sm:text-[15px]"}`}>
+          {shop.name}
+        </h3>
+        <p className={`mt-1 text-white/90 drop-shadow-sm ${large ? "text-[11px] sm:text-[14px]" : "text-[9px] sm:text-[10px]"}`}>
+          {shop.subtitle}
+        </p>
+      </div>
+    </Link>
+  );
+}
+
+export function PopularShops() {
+  const mobileTrack = useRef<HTMLDivElement>(null);
+
+  return (
+    <section
+      aria-labelledby="popular-shops-title"
+      dir="rtl"
+      className="mx-auto w-full max-w-[1580px] overflow-hidden px-4 pb-10 pt-5 sm:px-6 sm:pb-12 sm:pt-7 lg:px-8"
+    >
+      <header className="mb-5 text-center sm:mb-6">
+        <h2
+          id="popular-shops-title"
+          className="text-[17px] font-extrabold leading-7 text-[#202833] sm:text-[21px]"
+        >
+          فروشگاه‌های محبوب و معتبر
+        </h2>
+        <p className="mx-auto mt-1 max-w-[560px] text-[10px] leading-5 text-[#8A929A] sm:text-[12px]">
+          با فروشگاه‌های مختلف آشنا شو و از بین محصولات متنوعشون انتخاب کن.
+        </p>
+      </header>
+
+      <div className="hidden grid-cols-3 grid-rows-2 gap-3 lg:grid lg:gap-4">
+        <ShopCard shop={shops[1]} />
+        <ShopCard shop={shops[2]} />
+        <ShopCard shop={shops[0]} large />
+        <ShopCard shop={shops[3]} />
+        <ShopCard shop={shops[4]} />
+      </div>
+
+      <div
+        ref={mobileTrack}
+        className="popular-shops-track -mx-4 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 pb-1 sm:-mx-6 sm:px-6 lg:hidden"
+      >
+        {shops.map((shop) => (
+          <div key={shop.id} className="w-[86%] min-w-[86%] snap-start sm:w-[62%] sm:min-w-[62%]">
+            <ShopCard shop={shop} large />
+          </div>
+        ))}
+      </div>
+
+      <div className="mt-5 flex items-center justify-between">
+        <div className="flex items-center gap-2 text-[10px] font-medium text-[#398BC5]">
+          <Link href="/shops" className="transition-colors hover:text-[#176FA9]">
+            مشاهده همه فروشگاه‌ها
+          </Link>
+          <ArrowLeft size={14} />
+        </div>
+        <div className="hidden items-center gap-1.5 lg:flex" aria-label="فروشگاه‌های بیشتر">
+          <span className="text-[9px] text-[#A0A7AE]">از میان فروشگاه‌های منتخب</span>
+        </div>
+      </div>
+
+      <style jsx>{`
+        .popular-shops-track { scrollbar-width: none; -ms-overflow-style: none; }
+        .popular-shops-track::-webkit-scrollbar { display: none; }
+      `}</style>
+    </section>
+  );
+}

@@ -4,6 +4,7 @@ import { HeroSection } from "@/components/home/hero-section";
 import { HomeCategories } from "@/components/home/home-categories";
 import { AmazingProducts } from "@/components/home/amazing-products";
 import { HomeCta } from "@/components/home/home-cta";
+import { PopularShops } from "@/components/home/popular-shops";
 
 export default function Home() {
   return (
@@ -13,6 +14,7 @@ export default function Home() {
       <HomeCategories />
       <AmazingProducts />
       <HomeCta />
+      <PopularShops />
       <SiteFooter />
     </main>
   );
