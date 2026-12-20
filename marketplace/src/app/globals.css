@@ -6,7 +6,7 @@
 
 @font-face {
   font-family: "Dana";
-  src: url("/fonts/dana/dana-thin.woff2") format("woff2");
+  src: url("../../public/fonts/dana/dana-thin.woff2") format("woff2");
   font-weight: 100;
   font-style: normal;
   font-display: swap;
@@ -14,7 +14,7 @@
 
 @font-face {
   font-family: "Dana";
-  src: url("/fonts/dana/dana-extralight.woff2") format("woff2");
+  src: url("../../public/fonts/dana/dana-extralight.woff2") format("woff2");
   font-weight: 200;
   font-style: normal;
   font-display: swap;
@@ -22,7 +22,7 @@
 
 @font-face {
   font-family: "Dana";
-  src: url("/fonts/dana/dana-light.woff2") format("woff2");
+  src: url("../../public/fonts/dana/dana-light.woff2") format("woff2");
   font-weight: 300;
   font-style: normal;
   font-display: swap;
@@ -30,7 +30,7 @@
 
 @font-face {
   font-family: "Dana";
-  src: url("/fonts/dana/dana-regular.woff2") format("woff2");
+  src: url("../../public/fonts/dana/dana-regular.woff2") format("woff2");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
@@ -38,7 +38,7 @@
 
 @font-face {
   font-family: "Dana";
-  src: url("/fonts/dana/dana-medium.woff2") format("woff2");
+  src: url("../../public/fonts/dana/dana-medium.woff2") format("woff2");
   font-weight: 500;
   font-style: normal;
   font-display: swap;
@@ -46,7 +46,7 @@
 
 @font-face {
   font-family: "Dana";
-  src: url("/fonts/dana/dana-demibold.woff2") format("woff2");
+  src: url("../../public/fonts/dana/dana-demibold.woff2") format("woff2");
   font-weight: 600;
   font-style: normal;
   font-display: swap;
@@ -54,7 +54,7 @@
 
 @font-face {
   font-family: "Dana";
-  src: url("/fonts/dana/dana-bold.woff2") format("woff2");
+  src: url("../../public/fonts/dana/dana-bold.woff2") format("woff2");
   font-weight: 700;
   font-style: normal;
   font-display: swap;
@@ -62,7 +62,7 @@
 
 @font-face {
   font-family: "Dana";
-  src: url("/fonts/dana/dana-extrabold.woff2") format("woff2");
+  src: url("../../public/fonts/dana/dana-extrabold.woff2") format("woff2");
   font-weight: 800;
   font-style: normal;
   font-display: swap;
@@ -70,7 +70,7 @@
 
 @font-face {
   font-family: "Dana";
-  src: url("/fonts/dana/dana-black.woff2") format("woff2");
+  src: url("../../public/fonts/dana/dana-black.woff2") format("woff2");
   font-weight: 900;
   font-style: normal;
   font-display: swap;
@@ -78,7 +78,7 @@
 
 @font-face {
   font-family: "Dana";
-  src: url("/fonts/dana/dana-ultrabold.woff2") format("woff2");
+  src: url("../../public/fonts/dana/dana-ultrabold.woff2") format("woff2");
   font-weight: 950;
   font-style: normal;
   font-display: swap;
@@ -90,7 +90,7 @@
 
 @font-face {
   font-family: "Dana";
-  src: url("/fonts/dana/dana-thinitalic.woff2") format("woff2");
+  src: url("../../public/fonts/dana/dana-thinitalic.woff2") format("woff2");
   font-weight: 100;
   font-style: italic;
   font-display: swap;
@@ -98,7 +98,7 @@
 
 @font-face {
   font-family: "Dana";
-  src: url("/fonts/dana/dana-extralightitalic.woff2") format("woff2");
+  src: url("../../public/fonts/dana/dana-extralightitalic.woff2") format("woff2");
   font-weight: 200;
   font-style: italic;
   font-display: swap;
@@ -106,7 +106,7 @@
 
 @font-face {
   font-family: "Dana";
-  src: url("/fonts/dana/dana-lightitalic.woff2") format("woff2");
+  src: url("../../public/fonts/dana/dana-lightitalic.woff2") format("woff2");
   font-weight: 300;
   font-style: italic;
   font-display: swap;
@@ -114,7 +114,7 @@
 
 @font-face {
   font-family: "Dana";
-  src: url("/fonts/dana/dana-regularitalic.woff2") format("woff2");
+  src: url("../../public/fonts/dana/dana-regularitalic.woff2") format("woff2");
   font-weight: 400;
   font-style: italic;
   font-display: swap;
@@ -122,7 +122,7 @@
 
 @font-face {
   font-family: "Dana";
-  src: url("/fonts/dana/dana-mediumitalic.woff2") format("woff2");
+  src: url("../../public/fonts/dana/dana-mediumitalic.woff2") format("woff2");
   font-weight: 500;
   font-style: italic;
   font-display: swap;
@@ -130,7 +130,7 @@
 
 @font-face {
   font-family: "Dana";
-  src: url("/fonts/dana/dana-demibolditalic.woff2") format("woff2");
+  src: url("../../public/fonts/dana/dana-demibolditalic.woff2") format("woff2");
   font-weight: 600;
   font-style: italic;
   font-display: swap;
@@ -138,7 +138,7 @@
 
 @font-face {
   font-family: "Dana";
-  src: url("/fonts/dana/dana-bolditalic.woff2") format("woff2");
+  src: url("../../public/fonts/dana/dana-bolditalic.woff2") format("woff2");
   font-weight: 700;
   font-style: italic;
   font-display: swap;
@@ -146,7 +146,7 @@
 
 @font-face {
   font-family: "Dana";
-  src: url("/fonts/dana/dana-extrabolditalic.woff2") format("woff2");
+  src: url("../../public/fonts/dana/dana-extrabolditalic.woff2") format("woff2");
   font-weight: 800;
   font-style: italic;
   font-display: swap;
@@ -154,7 +154,7 @@
 
 @font-face {
   font-family: "Dana";
-  src: url("/fonts/dana/dana-blackitalic.woff2") format("woff2");
+  src: url("../../public/fonts/dana/dana-blackitalic.woff2") format("woff2");
   font-weight: 900;
   font-style: italic;
   font-display: swap;
@@ -162,7 +162,7 @@
 
 @font-face {
   font-family: "Dana";
-  src: url("/fonts/dana/dana-ultrabolditalic.woff2") format("woff2");
+  src: url("../../public/fonts/dana/dana-ultrabolditalic.woff2") format("woff2");
   font-weight: 950;
   font-style: italic;
   font-display: swap;
