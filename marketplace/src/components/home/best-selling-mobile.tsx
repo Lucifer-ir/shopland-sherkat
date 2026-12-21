@@ -227,7 +227,7 @@ export function BestSellingMobile() {
               key={`${activeFilter}-${product.id}`}
               data-best-selling-slide
               style={{ animationDelay: `${Math.min(index * 70, 560)}ms` }}
-              className="best-selling-card-enter w-[72%] min-w-[72%] shrink-0 snap-start sm:w-[308px] sm:min-w-[308px] lg:h-[453px] lg:w-[302px] lg:min-w-[302px]"
+              className="best-selling-card-enter w-[308px] min-w-[308px] shrink-0 snap-start sm:w-[302px] sm:min-w-[302px]"
             >
               {renderProduct(product)}
             </div>
@@ -280,7 +280,7 @@ export function BestSellingMobile() {
       )}
 
       <style jsx>{`
-        .best-selling-track { scrollbar-width: none; -ms-overflow-style: none; touch-action: auto; -webkit-overflow-scrolling: touch; }
+        .best-selling-track { scrollbar-width: none; -ms-overflow-style: none; touch-action: pan-x pan-y; -webkit-overflow-scrolling: touch; }
         .best-selling-track::-webkit-scrollbar { display: none; }
         .best-selling-card-enter { animation: best-selling-card-enter 560ms cubic-bezier(.2,.75,.25,1) both; will-change: transform, opacity; }
         @keyframes best-selling-card-enter {
