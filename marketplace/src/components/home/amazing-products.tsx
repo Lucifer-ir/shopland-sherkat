@@ -341,7 +341,7 @@ export function ProductCard({
   };
 
   return (
-    <article className="relative flex h-[453px] w-[308px] min-w-[308px] snap-start flex-col rounded-[24px] bg-[#F3F5F7] p-2" style={{ fontFamily: '"Dana", sans-serif' }}>
+    <article className="relative box-border flex h-[453px] w-[308px] min-w-[308px] shrink-0 snap-start flex-col rounded-[24px] bg-[#F3F5F7] p-2" style={{ fontFamily: '"Dana", sans-serif' }}>
       <div className="relative h-[255px] shrink-0 overflow-hidden rounded-[20px] border-[1.22px] border-[#EAEAEA] bg-white p-2">
         <Link href={product.href} className="absolute inset-0">
           <Image
@@ -356,8 +356,8 @@ export function ProductCard({
         </Link>
 
         {product.topBadge && (
-          <span className="absolute right-2 top-2 z-10 inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-[#398BC5] to-[#176FA9] px-2.5 py-1 text-[8px] font-bold text-white shadow-sm">
-            <span className="h-1.5 w-1.5 rounded-full bg-white" />
+          <span className="absolute right-2 top-2 z-10 inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-[#398BC5] to-[#176FA9] px-2.5 py-1 text-[13px] font-semibold leading-none text-white shadow-sm">
+            <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-white" />
             {product.topBadge}
           </span>
         )}
@@ -387,8 +387,8 @@ export function ProductCard({
 
       </div>
 
-      <div className="mt-2 flex min-h-6 items-center"><span className="rounded-md bg-[#EAF4FB] px-2 py-1 text-[12px] font-semibold leading-none text-[#398BC5]" style={{ fontFamily: '"Dana", sans-serif' }}>{product.badge}</span></div>
-      <Link href={product.href} className="mt-1 min-h-[48px]">
+      <div className="mt-2 flex min-h-6 items-center"><span className="rounded-md bg-[#EAF4FB] px-2 py-1 text-[13px] font-semibold leading-none text-[#398BC5]" style={{ fontFamily: '"Dana", sans-serif' }}>{product.badge}</span></div>
+      <Link href={product.href} className="mt-1 block min-h-[48px] shrink-0 overflow-hidden">
         <h3 className="line-clamp-2 text-right text-[14px] font-semibold leading-[1] text-[#303B46] transition-colors group-hover:text-[#398BC5]" style={{ fontFamily: '"Dana", sans-serif' }}>
           {product.title}
         </h3>
@@ -654,7 +654,7 @@ export function AmazingProducts() {
           <div
             key={`${activeFilter}-${product.id}`}
             data-product-slide
-            className="amazing-product-enter w-[308px] min-w-[308px] shrink-0 overflow-hidden"
+            className="amazing-product-enter relative isolate box-border w-[308px] min-w-[308px] shrink-0 overflow-hidden"
             style={{ animationDelay: `${Math.min(index * 70, 560)}ms` }}
           >
             <ProductCard
@@ -761,8 +761,8 @@ export function AmazingProducts() {
           animation: amazingProductReveal 560ms cubic-bezier(.2,.75,.25,1) both;
         }
         @keyframes amazingProductReveal {
-          from { opacity: 0; transform: translate3d(0, 22px, 0) scale(.985); }
-          to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+          from { opacity: 0; }
+          to { opacity: 1; }
         }
         @media (prefers-reduced-motion: reduce) {
           .amazing-product-enter { animation: none !important; }
