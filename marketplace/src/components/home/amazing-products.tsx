@@ -621,13 +621,13 @@ export function AmazingProducts() {
                 type="button"
                 onClick={() => setActiveFilter(filter.id)}
                 aria-pressed={activeFilter === filter.id}
-                className={`rounded-full px-3 py-2 text-[9px] font-medium transition-all duration-300 sm:px-4 sm:text-[10px] ${
+                className={`rounded-full px-3 py-2 text-[14px] font-semibold leading-5 transition-all duration-300 sm:px-4 ${
                   activeFilter === filter.id
                     ? "bg-white text-[#398BC5] shadow-sm"
                     : "text-[#737D87] hover:text-[#263746]"
                 }`}
               >
-                {filter.label}
+                <span style={{ fontFamily: '"Dana", sans-serif' }}>{filter.label}</span>
               </button>
             ))}
           </div>
