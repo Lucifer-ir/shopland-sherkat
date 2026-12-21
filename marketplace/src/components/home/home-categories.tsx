@@ -101,13 +101,22 @@ export function HomeCategories() {
             className={`group relative flex h-[112px] min-w-0 items-center justify-between overflow-hidden rounded-[16px] bg-[#F6F7F9] px-3 py-3 transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#F1F4F7] hover:shadow-[0_8px_24px_rgba(27,48,68,0.06)] sm:h-[126px] sm:px-4 md:h-[112px] lg:h-[126px] ${category.order}`}
           >
             <div className="relative z-10 flex min-w-0 flex-1 flex-col items-start">
-              <h3 className="text-[10px] font-bold leading-5 text-[#27313B] sm:text-[11px] md:text-[10px] lg:text-[11px]">
+              <h3
+                className="text-right text-[14px] font-semibold leading-[2] text-[#27313B]"
+                style={{ fontFamily: '"Dana", sans-serif' }}
+              >
                 {category.title}
               </h3>
-              <p className="mt-0.5 line-clamp-1 text-[8px] leading-4 text-[#89919A] sm:text-[9px] md:text-[8px] lg:text-[9px]">
+              <p
+                className="mt-0.5 line-clamp-1 text-right text-[12px] font-medium leading-none text-[#89919A]"
+                style={{ fontFamily: '"Dana", sans-serif' }}
+              >
                 {category.description}
               </p>
-              <span className="mt-2 inline-flex items-center gap-1 text-[8px] font-medium text-[#68737E] transition-all duration-300 group-hover:gap-2 group-hover:text-[#398BC5] sm:text-[9px]">
+              <span
+                className="mt-2 inline-flex items-center gap-1 text-center text-[12px] font-normal leading-none text-[#68737E] transition-all duration-300 group-hover:gap-2 group-hover:text-[#398BC5]"
+                style={{ fontFamily: '"Dana", sans-serif' }}
+              >
                 مشاهده
                 <ArrowLeft size={11} />
               </span>
