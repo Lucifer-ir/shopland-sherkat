@@ -98,7 +98,7 @@ export function HomeCategories() {
           <Link
             key={category.id}
             href={category.href}
-            className={`group relative flex h-[260px] min-w-0 flex-col items-stretch justify-start overflow-hidden rounded-[24px] bg-[#F6F7F9] px-5 pb-4 pt-5 transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#F1F4F7] hover:shadow-[0_8px_24px_rgba(27,48,68,0.06)] md:h-[112px] md:flex-row md:items-center md:justify-between md:rounded-[16px] md:px-3 md:py-3 sm:px-5 md:sm:px-4 md:pt-3 md:pb-3 lg:h-[126px] ${category.order}`}
+            className={`group relative flex h-[260px] min-w-0 flex-col items-stretch justify-start overflow-hidden rounded-[24px] bg-[#F6F7F9] px-4 pb-4 pt-6 transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#F1F4F7] hover:shadow-[0_8px_24px_rgba(27,48,68,0.06)] sm:px-5 md:h-[112px] md:flex-row md:items-center md:justify-between md:rounded-[16px] md:px-3 md:py-3 sm:px-5 md:sm:px-4 md:pt-3 md:pb-3 lg:h-[126px] ${category.order}`}
           >
             <div className="relative z-10 flex min-w-0 w-full flex-col items-end text-right md:w-auto md:flex-1 md:items-start">
               <h3
@@ -117,8 +117,8 @@ export function HomeCategories() {
                 className="mt-8 inline-flex items-center gap-1 text-center text-[12px] font-normal leading-none text-[#68737E] transition-all duration-300 group-hover:gap-2 group-hover:text-[#398BC5] md:mt-2"
                 style={{ fontFamily: '"Dana", sans-serif' }}
               >
+                <ArrowLeft size={12} />
                 مشاهده
-                <ArrowLeft size={11} />
               </span>
             </div>
 
