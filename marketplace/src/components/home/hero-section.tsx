@@ -175,12 +175,20 @@ export function HeroSection() {
         >
           <div className="watch-image-enter absolute -bottom-[30%] -left-[8%] top-[12%] w-[108%] md:inset-0 md:h-full md:w-full">
             <Image
+              src={assetPath("/images/home/herro/whatch_mobile.png")}
+              alt="ساعت‌های هوشمند اپل"
+              fill
+              priority
+              sizes="100vw"
+              className="object-contain object-left-bottom p-0 md:hidden"
+            />
+            <Image
               src={assetPath("/images/home/herro/whatch.png")}
               alt="ساعت‌های هوشمند اپل"
               fill
               priority
-              sizes="(max-width: 767px) 100vw, 30vw"
-              className="object-contain object-left-bottom p-0 transition-transform duration-700 group-hover:scale-[1.015] md:object-cover md:object-center"
+              sizes="30vw"
+              className="hidden object-cover object-center p-0 transition-transform duration-700 group-hover:scale-[1.015] md:block"
             />
           </div>
 
