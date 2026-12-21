@@ -132,15 +132,13 @@ export function HeroSection() {
               </p>
             </div>
 
-            <div className="hero-guarantee-enter absolute left-3 right-3 top-[36%] z-20 flex min-h-[86px] items-center gap-2 rounded-[16px] bg-white px-3 py-3 text-[#263746] sm:top-auto sm:bottom-[88px] sm:left-5 sm:right-5 sm:min-h-[72px] sm:px-4 md:bottom-5 md:left-7 md:right-7 md:min-h-[82px] md:gap-3 md:px-5 md:py-3 lg:left-8 lg:right-8">
-              <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#F0F7FC] text-[#398BC5] md:h-8 md:w-8">
-                <ShieldCheck size={18} strokeWidth={1.8} />
-              </span>
-              <div className="min-w-0 flex-1 text-right">
-                <h2 className="text-[14px] font-bold leading-[2] sm:text-[10px] md:text-[12px] md:leading-6" style={{ fontFamily: '"KalamehFaNum", sans-serif' }}>
+            <div className="hero-guarantee-enter absolute left-3 right-3 top-[36%] z-20 flex min-h-[86px] flex-col items-stretch justify-center rounded-[16px] bg-white px-3 py-3 text-[#263746] sm:top-auto sm:bottom-[88px] sm:left-5 sm:right-5 sm:min-h-[72px] sm:px-4 md:bottom-5 md:left-7 md:right-7 md:min-h-[82px] md:px-5 md:py-3 lg:left-8 lg:right-8">
+              <div className="min-w-0 text-right">
+                <h2 className="mb-[10px] flex items-center gap-2 text-[14px] font-bold leading-[2] sm:text-[10px] sm:mb-1 md:text-[12px] md:leading-6" style={{ fontFamily: '"KalamehFaNum", sans-serif' }}>
+                  <ShieldCheck size={18} strokeWidth={1.8} className="shrink-0 text-black" />
                   ضمانت اصالت و اورجینال بودن
                 </h2>
-                <p className="mt-0.5 text-[14px] font-medium leading-[1] text-[#7B858F] sm:text-[9px] md:text-[11px] md:leading-5" style={{ fontFamily: '"Dana", sans-serif' }}>
+                <p className="text-[14px] font-medium leading-[1] text-[#7B858F] sm:text-[9px] md:text-[11px] md:leading-5" style={{ fontFamily: '"Dana", sans-serif' }}>
                   تضمین اصالت و کیفیت کالا، با خیالی آسوده از فروشنده معتبر خرید کنید.
                 </p>
               </div>
