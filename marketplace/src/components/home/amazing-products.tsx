@@ -341,7 +341,7 @@ export function ProductCard({
   };
 
   return (
-    <article className="relative flex h-[453px] w-[308px] min-w-[308px] snap-start flex-col rounded-[24px] bg-[#F3F5F7] p-2">
+    <article className="relative flex h-[453px] w-[308px] min-w-[308px] snap-start flex-col rounded-[24px] bg-[#F3F5F7] p-2" style={{ fontFamily: '"Dana", sans-serif' }}>
       <div className="relative h-[255px] shrink-0 overflow-hidden rounded-[20px] border-[1.22px] border-[#EAEAEA] bg-white p-2">
         <Link href={product.href} className="absolute inset-0">
           <Image
@@ -387,9 +387,9 @@ export function ProductCard({
 
       </div>
 
-      <div className="mt-2 flex min-h-6 items-center"><span className="rounded-md bg-[#EAF4FB] px-2 py-1 text-[12px] font-semibold leading-none text-[#398BC5]" style={{ fontFamily: '"DanaFaNum", sans-serif' }}>{product.badge}</span></div>
+      <div className="mt-2 flex min-h-6 items-center"><span className="rounded-md bg-[#EAF4FB] px-2 py-1 text-[12px] font-semibold leading-none text-[#398BC5]" style={{ fontFamily: '"Dana", sans-serif' }}>{product.badge}</span></div>
       <Link href={product.href} className="mt-1 min-h-[48px]">
-        <h3 className="line-clamp-2 text-right text-[14px] font-semibold leading-[1] text-[#303B46] transition-colors group-hover:text-[#398BC5]" style={{ fontFamily: '"DanaFaNum", sans-serif' }}>
+        <h3 className="line-clamp-2 text-right text-[14px] font-semibold leading-[1] text-[#303B46] transition-colors group-hover:text-[#398BC5]" style={{ fontFamily: '"Dana", sans-serif' }}>
           {product.title}
         </h3>
         {selectedOption && cart.quantity > 0 && (
@@ -399,9 +399,9 @@ export function ProductCard({
 
       <div className="mt-auto flex items-end justify-between gap-2 border-t border-[#E6E9ED] pt-3">
         <div className="min-w-0 text-right">
-          {product.oldPrice && <p className="text-right text-xs font-semibold leading-none text-[#A6ADB4] line-through" style={{ fontFamily: '"DanaFaNum", sans-serif' }}>{product.oldPrice}</p>}
-          <p className="whitespace-nowrap text-right text-lg font-semibold leading-7 tabular-nums text-[#202833]" style={{ fontFamily: '"DanaFaNum", sans-serif' }}>
-            {product.price} <span className="text-[10px] font-normal text-[#8B949D]" style={{ fontFamily: '"DanaFaNum", sans-serif' }}>تومان</span>
+          {product.oldPrice && <p className="text-right text-xs font-semibold leading-none text-[#A6ADB4] line-through" style={{ fontFamily: '"Dana", sans-serif' }}>{product.oldPrice}</p>}
+          <p className="whitespace-nowrap text-right text-lg font-semibold leading-7 tabular-nums text-[#202833]" style={{ fontFamily: '"Dana", sans-serif' }}>
+            {product.price} <span className="text-[10px] font-normal text-[#8B949D]" style={{ fontFamily: '"Dana", sans-serif' }}>تومان</span>
           </p>
         </div>
         <div className="relative flex min-h-8 items-center">
@@ -728,7 +728,7 @@ export function AmazingProducts() {
               <Image src={assetPath(quickView.image)} alt={quickView.title} fill className="object-contain" />
             </div>
             <h3 className="mt-3 text-[13px] font-bold text-[#263746]">{quickView.title}</h3>
-            <p className="mt-2 text-[18px] font-semibold text-[#202833]" style={{ fontFamily: '"DanaFaNum", sans-serif' }}>{quickView.price} تومان</p>
+            <p className="mt-2 text-[18px] font-semibold text-[#202833]" style={{ fontFamily: '"Dana", sans-serif' }}>{quickView.price} تومان</p>
             <div className="mt-4 flex gap-2">
               <Link
                 href={quickView.href}
