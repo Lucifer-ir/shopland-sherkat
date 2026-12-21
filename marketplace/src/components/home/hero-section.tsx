@@ -173,7 +173,7 @@ export function HeroSection() {
           href="/shops"
           className="group relative order-2 h-[208px] overflow-hidden rounded-[18px] bg-[#F4F6F8] md:h-[400px] md:rounded-[22px]"
         >
-          <div className="watch-image-enter absolute inset-x-0 bottom-[-30%] h-[130%] w-full md:inset-0 md:bottom-0 md:h-full">
+          <div className="watch-image-enter absolute -bottom-[30%] -left-[8%] top-[12%] w-[108%] md:inset-0 md:h-full md:w-full">
             <Image
               src={assetPath("/images/home/herro/whatch.png")}
               alt="ساعت‌های هوشمند اپل"
