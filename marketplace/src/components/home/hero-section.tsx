@@ -109,6 +109,10 @@ export function HeroSection() {
 
           {/* تنها یک لایه اسلاید در هر لحظه؛ عناصر با فاصله زمانی وارد می‌شوند */}
           <div key={slide.id} className="absolute inset-0">
+            <p className="hero-text-enter absolute right-5 top-[17px] z-40 max-w-[58%] text-right text-[12px] font-bold leading-[1.25] text-white/80 sm:hidden">
+              {slide.eyebrow}
+            </p>
+
             <div className="hero-image-enter pointer-events-none absolute bottom-[-8%] left-0 z-30 h-[60%] w-full sm:bottom-0 sm:left-0 sm:h-[54%] sm:w-[60%] md:left-0 md:h-[82%] md:w-[54%]">
               <Image
                 src={assetPath("/images/home/herro/iphone_18.png")}
@@ -144,10 +148,6 @@ export function HeroSection() {
               </div>
             </div>
           </div>
-
-          <p className="absolute right-5 top-[17px] z-40 max-w-[58%] text-right text-[12px] font-bold leading-[1.25] text-white/80 sm:hidden">
-            {slide.eyebrow}
-          </p>
 
           {/* نشانگر شیشه‌ای اسلایدها */}
           <div className="absolute left-4 top-3 z-40 flex items-center gap-1.5 rounded-full border border-white/20 bg-white/10 px-3 py-2 shadow-lg backdrop-blur-xl sm:left-6 sm:top-5 sm:px-3.5 sm:py-2.5" dir="ltr">
