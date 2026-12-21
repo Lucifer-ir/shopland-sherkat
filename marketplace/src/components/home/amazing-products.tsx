@@ -341,7 +341,7 @@ export function ProductCard({
   };
 
   return (
-    <article className="relative box-border flex h-[453px] w-full min-w-0 shrink-0 snap-start flex-col rounded-[24px] bg-[#F3F5F7] p-2 sm:w-[308px] sm:min-w-[308px]" style={{ fontFamily: '"Dana", sans-serif' }}>
+    <article className="relative box-border flex h-[453px] w-[308px] min-w-[308px] shrink-0 snap-start flex-col rounded-[24px] bg-[#F3F5F7] p-2 sm:w-[302px] sm:min-w-[302px]" style={{ fontFamily: '"Dana", sans-serif' }}>
       <div className="relative h-[255px] shrink-0 overflow-hidden rounded-[20px] border-[1.22px] border-[#EAEAEA] bg-white p-2">
         <Link href={product.href} className="absolute inset-0">
           <Image
@@ -575,7 +575,7 @@ export function AmazingProducts() {
     const element = carouselRef.current;
     if (!element) return;
     const firstCard = element.querySelector<HTMLElement>("[data-product-slide]");
-    const distance = firstCard ? firstCard.getBoundingClientRect().width + 16 : 324;
+    const distance = firstCard ? firstCard.getBoundingClientRect().width + (window.matchMedia("(min-width: 640px)").matches ? 16 : 12) : 320;
     element.scrollBy({ left: direction === "next" ? -distance : distance, behavior: "smooth" });
   };
 
@@ -654,7 +654,7 @@ export function AmazingProducts() {
           <div
             key={`${activeFilter}-${product.id}`}
             data-product-slide
-            className="amazing-product-enter relative isolate box-border w-full min-w-full shrink-0 overflow-hidden sm:w-[308px] sm:min-w-[308px]"
+            className="amazing-product-enter relative isolate box-border w-[308px] min-w-[308px] shrink-0 overflow-hidden sm:w-[302px] sm:min-w-[302px]"
             style={{ animationDelay: `${Math.min(index * 70, 560)}ms` }}
           >
             <ProductCard
