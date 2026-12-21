@@ -613,8 +613,8 @@ export function AmazingProducts() {
           </div>
         </div>
 
-        <div className="flex items-center justify-between gap-3 sm:justify-end">
-          <div className="flex items-center gap-1 rounded-full bg-[#F4F6F8] p-1">
+        <div className="mt-[10px] flex w-full items-center justify-between gap-3 sm:justify-end">
+          <div className="flex w-full items-center gap-1 rounded-full bg-[#F4F6F8] p-1">
             {filters.map((filter) => (
               <button
                 key={filter.id}
