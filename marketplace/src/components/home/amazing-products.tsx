@@ -341,7 +341,7 @@ export function ProductCard({
   };
 
   return (
-    <article className="relative box-border flex h-[453px] w-[308px] min-w-[308px] shrink-0 snap-start flex-col rounded-[24px] bg-[#F3F5F7] p-2" style={{ fontFamily: '"Dana", sans-serif' }}>
+    <article className="relative box-border flex h-[453px] w-full min-w-0 shrink-0 snap-start flex-col rounded-[24px] bg-[#F3F5F7] p-2 sm:w-[308px] sm:min-w-[308px]" style={{ fontFamily: '"Dana", sans-serif' }}>
       <div className="relative h-[255px] shrink-0 overflow-hidden rounded-[20px] border-[1.22px] border-[#EAEAEA] bg-white p-2">
         <Link href={product.href} className="absolute inset-0">
           <Image
@@ -648,13 +648,13 @@ export function AmazingProducts() {
             suppressClick.current = false;
           }
         }}
-        className="amazing-products-track mx-2 flex cursor-grab select-none snap-x snap-mandatory gap-3 overflow-x-auto scroll-smooth px-2 pb-2 active:cursor-grabbing sm:mx-3 sm:gap-4 sm:px-3"
+        className="amazing-products-track mx-0 flex w-full cursor-grab select-none snap-x snap-mandatory gap-3 overflow-x-auto scroll-smooth px-0 pb-2 active:cursor-grabbing sm:mx-3 sm:w-auto sm:gap-4 sm:px-3"
       >
         {carouselProducts.map((product, index) => (
           <div
             key={`${activeFilter}-${product.id}`}
             data-product-slide
-            className="amazing-product-enter relative isolate box-border w-[308px] min-w-[308px] shrink-0 overflow-hidden"
+            className="amazing-product-enter relative isolate box-border w-full min-w-full shrink-0 overflow-hidden sm:w-[308px] sm:min-w-[308px]"
             style={{ animationDelay: `${Math.min(index * 70, 560)}ms` }}
           >
             <ProductCard
