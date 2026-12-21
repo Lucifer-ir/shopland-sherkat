@@ -211,7 +211,7 @@ export function HeroSection() {
               fill
               priority
               sizes="322px"
-              className="hidden h-full w-full object-contain object-bottom p-0 md:block"
+              className="hidden !bottom-0 !top-auto !h-auto !w-full object-contain object-bottom p-0 md:block"
             />
           </div>
 
