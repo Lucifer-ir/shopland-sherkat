@@ -121,7 +121,7 @@ export function HeroSection() {
             </div>
 
             <div className="hero-text-enter relative z-10 ml-auto flex w-full flex-col items-start px-5 pt-12 text-right sm:px-6 sm:pt-8 md:w-[54%] md:px-6 md:pt-10 lg:px-9 lg:pt-12">
-              <p className="max-w-[72%] text-[12px] font-bold leading-[1] text-right text-white/75 sm:max-w-none sm:text-[11px]">
+              <p className="hidden max-w-[72%] text-[12px] font-bold leading-[1] text-right text-white/75 sm:block sm:max-w-none sm:text-[11px]">
                 {slide.eyebrow}
               </p>
               <h1 className="mt-1 max-w-[90%] text-[24px] font-bold leading-[1] tracking-tight sm:mt-2 sm:max-w-[78%] sm:text-[22px] md:mt-3 md:max-w-none md:whitespace-nowrap md:text-[23px] lg:text-[29px]" style={{ fontFamily: '"KalamehFaNum", sans-serif' }}>
@@ -146,6 +146,10 @@ export function HeroSection() {
               </div>
             </div>
           </div>
+
+          <p className="absolute right-5 top-[17px] z-40 max-w-[58%] text-right text-[12px] font-bold leading-[1.25] text-white/80 sm:hidden">
+            {slide.eyebrow}
+          </p>
 
           {/* نشانگر شیشه‌ای اسلایدها */}
           <div className="absolute left-4 top-3 z-40 flex items-center gap-1.5 rounded-full border border-white/20 bg-white/10 px-3 py-2 shadow-lg backdrop-blur-xl sm:left-6 sm:top-5 sm:px-3.5 sm:py-2.5" dir="ltr">
