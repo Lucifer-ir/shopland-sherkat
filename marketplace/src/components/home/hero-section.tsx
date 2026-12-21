@@ -60,6 +60,19 @@ export function HeroSection() {
           animation: watchImageEnter 900ms cubic-bezier(.16, 1, .3, 1) 180ms both;
         }
 
+        @keyframes watchTextEnter {
+          from { opacity: 0; transform: translate3d(0, 18px, 0); filter: blur(3px); }
+          to { opacity: 1; transform: translate3d(0, 0, 0); filter: blur(0); }
+        }
+
+        .watch-card-text {
+          animation: watchTextEnter 650ms cubic-bezier(.16, 1, .3, 1) both;
+        }
+
+        .watch-card-text-title { animation-delay: 180ms; }
+        .watch-card-text-description { animation-delay: 320ms; }
+        .watch-card-text-link { animation-delay: 460ms; }
+
         .hero-image-enter {
           animation: heroImageEnter 850ms cubic-bezier(.16, 1, .3, 1) 80ms both;
         }
@@ -76,7 +89,8 @@ export function HeroSection() {
           .hero-image-enter,
           .hero-text-enter,
           .hero-guarantee-enter,
-          .watch-image-enter {
+          .watch-image-enter,
+          .watch-card-text {
             animation: none;
           }
         }
@@ -180,7 +194,7 @@ export function HeroSection() {
               fill
               priority
               sizes="100vw"
-              className="origin-bottom-left scale-[0.8] object-contain object-left-bottom p-0 md:hidden"
+              className="origin-bottom-left scale-[0.64] object-contain object-left-bottom p-0 md:hidden"
             />
             <Image
               src={assetPath("/images/home/herro/whatch.png")}
@@ -193,13 +207,13 @@ export function HeroSection() {
           </div>
 
           <div className="relative z-10 flex h-full w-[68%] flex-col items-start px-4 pt-5 sm:p-4 md:w-full md:p-7 lg:p-8">
-            <p className="text-right text-xl font-bold leading-[1] text-[#202833] sm:text-[14px] md:text-[17px] md:leading-7 lg:text-[19px]" style={{ fontFamily: '"KalamehFaNum", sans-serif' }}>
+            <p className="watch-card-text watch-card-text-title text-right text-xl font-bold leading-[1] text-[#202833] sm:text-[14px] md:text-[17px] md:leading-7 lg:text-[19px]" style={{ fontFamily: '"KalamehFaNum", sans-serif' }}>
               ساعت‌های <span className="text-[#398BC5]">هوشمند اپل</span>
             </p>
-            <p className="mt-2 text-right text-[12px] font-medium leading-[1] text-[#7D8792] sm:text-[9px] md:mt-1 md:text-[12px] md:leading-6" style={{ fontFamily: '"DanaFaNum", sans-serif' }}>
+            <p className="watch-card-text watch-card-text-description mt-2 text-right text-[12px] font-medium leading-[1] text-[#7D8792] sm:text-[9px] md:mt-1 md:text-[12px] md:leading-6" style={{ fontFamily: '"DanaFaNum", sans-serif' }}>
               خرید ساعت‌های اپل و دیگر برندها
             </p>
-            <span className="mt-5 inline-flex items-center justify-center gap-2 text-[14px] font-normal leading-[1] text-[#398BC5] transition-all duration-300 group-hover:gap-3 sm:text-[9px] md:mt-3 md:gap-2 md:text-[12px]" style={{ fontFamily: '"DanaFaNum", sans-serif' }}>
+            <span className="watch-card-text watch-card-text-link mt-5 inline-flex items-center justify-center gap-2 text-[14px] font-normal leading-[1] text-[#398BC5] transition-all duration-300 group-hover:gap-3 sm:text-[9px] md:mt-3 md:gap-2 md:text-[12px]" style={{ fontFamily: '"DanaFaNum", sans-serif' }}>
               مشاهده فروشندگان
               <ArrowLeft size={12} className="md:!h-[15px] md:!w-[15px]" />
             </span>
