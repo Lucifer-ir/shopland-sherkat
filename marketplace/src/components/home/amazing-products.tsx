@@ -589,7 +589,7 @@ export function AmazingProducts() {
         <div className="min-w-0">
           <h2
             id="amazing-products-title"
-            className="text-[16px] font-extrabold leading-7 text-[#202833] sm:text-[19px]"
+            className="text-right text-[18px] font-bold leading-[1] text-[#202833] sm:text-[20px]" style={{ fontFamily: '"KalamehFaNum", sans-serif' }}
           >
             پیشنهادهای شگفت‌انگیز
           </h2>
@@ -603,10 +603,10 @@ export function AmazingProducts() {
             </div>
 
             <div className="min-w-0 text-right">
-              <p className="text-[11px] font-extrabold leading-5 text-[#303944] sm:text-[13px]">
+              <p className="text-right text-[12px] font-bold leading-[1] text-[#303944]" style={{ fontFamily: '"Dana", sans-serif' }}>
                 از ۱۵ فروشنده معتبر
               </p>
-              <p className="mt-0.5 whitespace-nowrap text-[9px] leading-4 text-[#9299A1] sm:text-[10px]">
+              <p className="mt-1 whitespace-nowrap text-right text-[10px] font-normal leading-4 text-[#9299A1]" style={{ fontFamily: '"Dana", sans-serif' }}>
                 دسترسی به محصولات متنوع از فروشگاه‌های مختلف.
               </p>
             </div>
