@@ -85,7 +85,7 @@ export function HeroSection() {
       <div className="grid grid-cols-1 gap-4 md:grid-cols-[minmax(0,2.45fr)_minmax(0,1fr)] md:gap-5 lg:gap-6">
         {/* اسلایدر اصلی */}
         <div
-          className="relative isolate order-1 h-[450px] overflow-hidden rounded-[20px] bg-[#222B3A] text-white sm:h-[400px] md:rounded-[22px]"
+          className="relative isolate order-1 h-[490px] overflow-hidden rounded-[20px] bg-[#222B3A] text-white sm:h-[400px] md:rounded-[22px]"
           onPointerDown={(event) => {
             if (event.pointerType === "touch" || event.pointerType === "pen") {
               touchStartX.current = event.clientX;
