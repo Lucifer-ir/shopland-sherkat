@@ -121,13 +121,13 @@ export function HeroSection() {
             </div>
 
             <div className="hero-text-enter relative z-10 ml-auto flex w-full flex-col items-start px-5 pt-12 text-right sm:px-6 sm:pt-8 md:w-[54%] md:px-6 md:pt-10 lg:px-9 lg:pt-12">
-              <p className="max-w-[72%] text-[9px] font-medium leading-4 text-white/75 sm:max-w-none sm:text-[11px]">
+              <p className="max-w-[72%] text-[12px] font-bold leading-[1] text-right text-white/75 sm:max-w-none sm:text-[11px]">
                 {slide.eyebrow}
               </p>
-              <h1 className="mt-1 max-w-[90%] text-[19px] font-black leading-[1.65] tracking-tight sm:mt-2 sm:max-w-[78%] sm:text-[22px] md:mt-3 md:max-w-none md:whitespace-nowrap md:text-[23px] lg:text-[29px]">
+              <h1 className="mt-1 max-w-[90%] text-[24px] font-bold leading-[1] tracking-tight sm:mt-2 sm:max-w-[78%] sm:text-[22px] md:mt-3 md:max-w-none md:whitespace-nowrap md:text-[23px] lg:text-[29px]" style={{ fontFamily: '"KalamehFaNum", "Dana", sans-serif' }}>
                 {slide.title}
               </h1>
-              <p className="mt-1 max-w-[92%] text-[10px] leading-5 text-white/75 sm:mt-2 sm:max-w-[85%] sm:text-[10px] sm:leading-6 md:mt-2 md:max-w-[490px] md:text-[11px] md:leading-7 lg:text-[12px]">
+              <p className="mt-1 max-w-[92%] text-[14px] font-medium leading-[1.6] text-white/75 sm:mt-2 sm:max-w-[85%] sm:text-[10px] sm:leading-6 md:mt-2 md:max-w-[490px] md:text-[11px] md:leading-7 lg:text-[12px]" style={{ fontFamily: '"Dana", sans-serif' }}>
                 {slide.description}
               </p>
             </div>
@@ -137,10 +137,10 @@ export function HeroSection() {
                 <ShieldCheck size={18} strokeWidth={1.8} />
               </span>
               <div className="min-w-0 flex-1 text-right">
-                <h2 className="text-[9px] font-bold leading-5 sm:text-[10px] md:text-[12px] md:leading-6">
+                <h2 className="text-[14px] font-bold leading-[2] sm:text-[10px] md:text-[12px] md:leading-6" style={{ fontFamily: '"KalamehFaNum", "Dana", sans-serif' }}>
                   ضمانت اصالت و اورجینال بودن
                 </h2>
-                <p className="mt-0.5 text-[8px] leading-4 text-[#7B858F] sm:text-[9px] md:text-[11px] md:leading-5">
+                <p className="mt-0.5 text-[14px] font-medium leading-[1] text-[#7B858F] sm:text-[9px] md:text-[11px] md:leading-5" style={{ fontFamily: '"Dana", sans-serif' }}>
                   تضمین اصالت و کیفیت کالا، با خیالی آسوده از فروشنده معتبر خرید کنید.
                 </p>
               </div>
