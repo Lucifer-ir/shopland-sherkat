@@ -98,9 +98,9 @@ export function HomeCategories() {
           <Link
             key={category.id}
             href={category.href}
-            className={`group relative flex h-[112px] min-w-0 items-center justify-between overflow-hidden rounded-[16px] bg-[#F6F7F9] px-3 py-3 transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#F1F4F7] hover:shadow-[0_8px_24px_rgba(27,48,68,0.06)] sm:h-[126px] sm:px-4 md:h-[112px] lg:h-[126px] ${category.order}`}
+            className={`group relative flex h-[260px] min-w-0 flex-col items-stretch justify-start overflow-hidden rounded-[24px] bg-[#F6F7F9] px-5 pb-4 pt-5 transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#F1F4F7] hover:shadow-[0_8px_24px_rgba(27,48,68,0.06)] md:h-[112px] md:flex-row md:items-center md:justify-between md:rounded-[16px] md:px-3 md:py-3 sm:px-5 md:sm:px-4 md:pt-3 md:pb-3 lg:h-[126px] ${category.order}`}
           >
-            <div className="relative z-10 flex min-w-0 flex-1 flex-col items-start">
+            <div className="relative z-10 flex min-w-0 w-full flex-col items-end text-right md:w-auto md:flex-1 md:items-start">
               <h3
                 className="text-right text-[14px] font-semibold leading-[2] text-[#27313B]"
                 style={{ fontFamily: '"Dana", sans-serif' }}
@@ -114,7 +114,7 @@ export function HomeCategories() {
                 {category.description}
               </p>
               <span
-                className="mt-2 inline-flex items-center gap-1 text-center text-[12px] font-normal leading-none text-[#68737E] transition-all duration-300 group-hover:gap-2 group-hover:text-[#398BC5]"
+                className="mt-8 inline-flex items-center gap-1 text-center text-[12px] font-normal leading-none text-[#68737E] transition-all duration-300 group-hover:gap-2 group-hover:text-[#398BC5] md:mt-2"
                 style={{ fontFamily: '"Dana", sans-serif' }}
               >
                 مشاهده
@@ -122,12 +122,12 @@ export function HomeCategories() {
               </span>
             </div>
 
-            <div className="relative ml-1 h-[76px] w-[76px] shrink-0 sm:h-[88px] sm:w-[88px] md:h-[72px] md:w-[72px] lg:h-[88px] lg:w-[88px]">
+            <div className="relative mx-auto mt-auto h-[112px] w-[132px] shrink-0 md:mx-0 md:ml-1 md:mt-0 md:h-[72px] md:w-[72px] lg:h-[88px] lg:w-[88px]">
               <Image
                 src={assetPath(category.image)}
                 alt={category.title}
                 fill
-                sizes="(max-width: 767px) 88px, 100px"
+                sizes="(max-width: 767px) 132px, 100px"
                 className="object-contain transition-transform duration-500 group-hover:scale-105"
               />
             </div>
