@@ -185,7 +185,7 @@ export function HeroSection() {
         {/* کارت ساعت در سمت چپ */}
         <Link
           href="/shops"
-          className="group relative order-2 mx-auto h-[210px] w-full max-w-[386px] overflow-hidden rounded-[24px] bg-[#F4F6F8] md:h-[400px] md:max-w-none md:rounded-[22px]"
+          className="group relative order-2 mx-auto h-[210px] w-full max-w-[386px] overflow-hidden rounded-[24px] bg-[#F4F6F8] md:h-[401px] md:w-[322px] md:max-w-[322px] md:justify-self-center md:rounded-[22px]"
         >
           <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0 overflow-hidden">
             <Compass className="absolute right-[8%] top-[12%] h-8 w-8 rotate-12 text-[#398BC5] opacity-10" strokeWidth={1.5} />
@@ -211,7 +211,7 @@ export function HeroSection() {
               fill
               priority
               sizes="30vw"
-              className="hidden object-cover object-bottom p-0 transition-transform duration-700 group-hover:scale-[1.015] md:block"
+              className="hidden object-contain object-bottom p-0 md:block"
             />
           </div>
 
