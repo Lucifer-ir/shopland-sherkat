@@ -173,16 +173,16 @@ export function HeroSection() {
           href="/shops"
           className="group relative order-2 h-[208px] overflow-hidden rounded-[18px] bg-[#F4F6F8] md:h-[400px] md:rounded-[22px]"
         >
-          <Image
-            src={assetPath("/images/home/herro/whatch.png")}
-            alt="ساعت‌های هوشمند اپل"
-            fill
-            priority
-            sizes="(max-width: 767px) 100vw, 30vw"
-            className="watch-image-enter object-contain object-left-bottom p-0 md:object-cover md:object-center transition-transform duration-700 group-hover:scale-[1.015]"
-          />
-
-          <div className="pointer-events-none absolute inset-0 z-[1] bg-gradient-to-b from-[#F4F6F8]/95 via-transparent to-transparent" />
+          <div className="watch-image-enter absolute inset-x-0 bottom-[-30%] h-[130%] w-full md:inset-0 md:bottom-0 md:h-full">
+            <Image
+              src={assetPath("/images/home/herro/whatch.png")}
+              alt="ساعت‌های هوشمند اپل"
+              fill
+              priority
+              sizes="(max-width: 767px) 100vw, 30vw"
+              className="object-contain object-left-bottom p-0 transition-transform duration-700 group-hover:scale-[1.015] md:object-cover md:object-center"
+            />
+          </div>
 
           <div className="relative z-10 flex h-full w-[68%] flex-col items-start px-4 pt-5 sm:p-4 md:w-full md:p-7 lg:p-8">
             <p className="text-right text-xl font-bold leading-[1] text-[#202833] sm:text-[14px] md:text-[17px] md:leading-7 lg:text-[19px]" style={{ fontFamily: '"KalamehFaNum", sans-serif' }}>
