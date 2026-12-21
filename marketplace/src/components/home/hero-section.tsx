@@ -85,7 +85,7 @@ export function HeroSection() {
       <div className="grid grid-cols-1 gap-4 md:grid-cols-[minmax(0,2.45fr)_minmax(0,1fr)] md:gap-5 lg:gap-6">
         {/* اسلایدر اصلی */}
         <div
-          className="relative isolate order-1 h-[490px] overflow-hidden rounded-[20px] bg-[#222B3A] text-white sm:h-[400px] md:rounded-[22px]"
+          className="relative isolate order-1 h-[530px] overflow-hidden rounded-[20px] bg-[#222B3A] text-white sm:h-[400px] md:rounded-[22px]"
           onPointerDown={(event) => {
             if (event.pointerType === "touch" || event.pointerType === "pen") {
               touchStartX.current = event.clientX;
@@ -109,13 +109,13 @@ export function HeroSection() {
 
           {/* تنها یک لایه اسلاید در هر لحظه؛ عناصر با فاصله زمانی وارد می‌شوند */}
           <div key={slide.id} className="absolute inset-0">
-            <div className="hero-image-enter pointer-events-none absolute bottom-[-8%] left-[-10%] z-30 h-[60%] w-[105%] sm:bottom-0 sm:left-0 sm:h-[54%] sm:w-[60%] md:left-0 md:h-[82%] md:w-[54%]">
+            <div className="hero-image-enter pointer-events-none absolute bottom-[-8%] left-[-10%] z-30 h-[60%] w-[90%] sm:bottom-0 sm:left-0 sm:h-[54%] sm:w-[60%] md:left-0 md:h-[82%] md:w-[54%]">
               <Image
                 src={assetPath("/images/home/herro/iphone_18.png")}
                 alt="گوشی هوشمند"
                 fill
                 priority
-                sizes="(max-width: 767px) 56vw, 54vw"
+                sizes="(max-width: 767px) 50vw, 54vw"
                 className="object-contain object-bottom"
               />
             </div>
