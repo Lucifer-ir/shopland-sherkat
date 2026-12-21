@@ -648,7 +648,7 @@ export function AmazingProducts() {
             suppressClick.current = false;
           }
         }}
-        className="amazing-products-track mx-0 flex w-full cursor-grab select-none snap-x snap-mandatory gap-3 overflow-x-auto scroll-smooth px-0 pb-2 active:cursor-grabbing sm:mx-3 sm:w-auto sm:gap-4 sm:px-3"
+        className="amazing-products-track mx-0 flex w-full cursor-grab select-none snap-x snap-mandatory gap-3 overflow-x-auto overscroll-x-contain scroll-smooth touch-pan-x px-0 pb-2 active:cursor-grabbing sm:mx-3 sm:w-auto sm:gap-4 sm:px-3"
       >
         {carouselProducts.map((product, index) => (
           <div
@@ -751,7 +751,7 @@ export function AmazingProducts() {
       <style jsx>{`
         .amazing-products-track {
           scrollbar-width: none;
-          touch-action: auto;
+          touch-action: pan-x pan-y;
           -webkit-overflow-scrolling: touch;
           -ms-overflow-style: none;
         }
