@@ -196,7 +196,7 @@ export function HeroSection() {
             <Navigation className="absolute left-[55%] top-[48%] h-6 w-6 -rotate-45 text-[#2D9B83] opacity-10" strokeWidth={1.5} />
           </div>
 
-          <div className="watch-image-enter absolute inset-0 md:inset-x-0 md:bottom-0 md:top-[23%] md:h-[77%] md:w-full">
+          <div className="watch-image-enter absolute inset-0 md:inset-x-0 md:bottom-0 md:top-[28%] md:h-[72%] md:w-full">
             <Image
               src={assetPath("/images/home/herro/whatch_mobile.png")}
               alt="ساعت‌های هوشمند اپل"
@@ -211,7 +211,7 @@ export function HeroSection() {
               fill
               priority
               sizes="30vw"
-              className="hidden object-contain object-bottom p-0 transition-transform duration-700 group-hover:scale-[1.015] md:block"
+              className="hidden object-cover object-bottom p-0 transition-transform duration-700 group-hover:scale-[1.015] md:block"
             />
           </div>
 
