@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { ArrowLeft, BadgeCheck, ShieldCheck } from "lucide-react";
+import { ArrowLeft, BadgeCheck, ShieldCheck, Compass, MapPin, Navigation, LocateFixed, MapPinned } from "lucide-react";
 import { assetPath } from "@/lib/asset-path";
 
 const heroSlides = Array.from({ length: 6 }, (_, index) => ({
@@ -187,6 +187,15 @@ export function HeroSection() {
           href="/shops"
           className="group relative order-2 mx-auto h-[210px] w-full max-w-[386px] overflow-hidden rounded-[24px] bg-[#F4F6F8] md:h-[400px] md:max-w-none md:rounded-[22px]"
         >
+          <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0 overflow-hidden">
+            <Compass className="absolute right-[8%] top-[12%] h-8 w-8 rotate-12 text-[#398BC5] opacity-10" strokeWidth={1.5} />
+            <MapPin className="absolute right-[42%] top-[18%] h-7 w-7 -rotate-12 text-[#E28B45] opacity-10" strokeWidth={1.6} />
+            <Navigation className="absolute left-[12%] top-[14%] h-9 w-9 rotate-[32deg] text-[#398BC5] opacity-10" strokeWidth={1.5} />
+            <LocateFixed className="absolute left-[38%] bottom-[14%] h-8 w-8 -rotate-12 text-[#2D9B83] opacity-10" strokeWidth={1.5} />
+            <MapPinned className="absolute right-[16%] bottom-[12%] h-9 w-9 rotate-6 text-[#E28B45] opacity-10" strokeWidth={1.5} />
+            <Navigation className="absolute left-[55%] top-[48%] h-6 w-6 -rotate-45 text-[#2D9B83] opacity-10" strokeWidth={1.5} />
+          </div>
+
           <div className="watch-image-enter absolute inset-0 md:inset-0 md:h-full md:w-full">
             <Image
               src={assetPath("/images/home/herro/whatch_mobile.png")}
