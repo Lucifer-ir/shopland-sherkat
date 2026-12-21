@@ -84,7 +84,7 @@ export function HomeAppliancesShowcase() {
               key={product.id}
               data-home-slide
               style={{ animationDelay: `${Math.min(index * 70, 560)}ms` }}
-              className="home-appliances-card home-appliances-card-enter w-[262px] min-w-[262px] shrink-0 snap-start"
+              className="home-appliances-card home-appliances-card-enter w-[308px] min-w-[308px] shrink-0 snap-start sm:w-[302px] sm:min-w-[302px]"
             >
               <ProductCard
                 product={product}
@@ -159,7 +159,7 @@ export function HomeAppliancesShowcase() {
       )}
 
       <style jsx>{`
-        .home-appliances-track { scrollbar-width: none; -ms-overflow-style: none; touch-action: auto; -webkit-overflow-scrolling: touch; }
+        .home-appliances-track { scrollbar-width: none; -ms-overflow-style: none; touch-action: pan-x pan-y; -webkit-overflow-scrolling: touch; }
         .home-appliances-track::-webkit-scrollbar { display: none; }
         .home-appliances-card { flex: 0 0 auto; }
         .home-appliances-card-enter { animation: home-appliances-card-enter 560ms cubic-bezier(.2,.75,.25,1) both; will-change: transform, opacity; }
@@ -170,10 +170,6 @@ export function HomeAppliancesShowcase() {
         @media (prefers-reduced-motion: reduce) {
           .home-appliances-card-enter { animation: none !important; }
         }
-        .home-appliances-card :global(article) { height: 392px !important; min-height: 392px !important; padding: 12px !important; border-radius: 18px !important; }
-        .home-appliances-card :global(article > div:first-child) { height: 235px !important; border-radius: 14px !important; }
-        .home-appliances-card :global(article > div:nth-child(2)) { margin-top: 7px !important; min-height: 20px !important; }
-        .home-appliances-card :global(article h3) { font-size: 10px !important; line-height: 1.6 !important; }
       `}</style>
     </section>
   );
