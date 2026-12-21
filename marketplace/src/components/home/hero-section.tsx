@@ -171,7 +171,7 @@ export function HeroSection() {
         {/* کارت ساعت در سمت چپ */}
         <Link
           href="/shops"
-          className="group relative order-2 h-[208px] overflow-hidden rounded-[18px] bg-[#F4F6F8] md:h-[400px] md:rounded-[22px]"
+          className="group relative order-2 mx-auto h-[210px] w-full max-w-[386px] overflow-hidden rounded-[24px] bg-[#F4F6F8] md:h-[400px] md:max-w-none md:rounded-[22px]"
         >
           <div className="watch-image-enter absolute inset-0 md:inset-0 md:h-full md:w-full">
             <Image
@@ -180,7 +180,7 @@ export function HeroSection() {
               fill
               priority
               sizes="100vw"
-              className="object-contain object-left-bottom p-0 md:hidden"
+              className="origin-bottom-left scale-[0.8] object-contain object-left-bottom p-0 md:hidden"
             />
             <Image
               src={assetPath("/images/home/herro/whatch.png")}
