@@ -171,7 +171,7 @@ export function HeroSection() {
         {/* کارت ساعت در سمت چپ */}
         <Link
           href="/shops"
-          className="group relative order-2 h-[132px] overflow-hidden rounded-[18px] bg-[#F4F6F8] md:h-[400px] md:rounded-[22px]"
+          className="group relative order-2 h-[208px] overflow-hidden rounded-[18px] bg-[#F4F6F8] md:h-[400px] md:rounded-[22px]"
         >
           <Image
             src={assetPath("/images/home/herro/whatch.png")}
@@ -184,14 +184,14 @@ export function HeroSection() {
 
           <div className="pointer-events-none absolute inset-0 z-[1] bg-gradient-to-b from-[#F4F6F8]/95 via-transparent to-transparent" />
 
-          <div className="relative z-10 flex flex-col items-start p-3 sm:p-4 md:p-7 lg:p-8">
-            <p className="text-[12px] font-bold leading-5 text-[#202833] sm:text-[14px] md:text-[17px] md:leading-7 lg:text-[19px]">
+          <div className="relative z-10 flex h-full w-[68%] flex-col items-start px-4 pt-5 sm:p-4 md:w-full md:p-7 lg:p-8">
+            <p className="text-right text-xl font-bold leading-[1] text-[#202833] sm:text-[14px] md:text-[17px] md:leading-7 lg:text-[19px]" style={{ fontFamily: '"KalamehFaNum", sans-serif' }}>
               ساعت‌های <span className="text-[#398BC5]">هوشمند اپل</span>
             </p>
-            <p className="mt-0.5 text-[8px] leading-4 text-[#7D8792] sm:text-[9px] md:mt-1 md:text-[12px] md:leading-6">
+            <p className="mt-2 text-right text-[12px] font-medium leading-[1] text-[#7D8792] sm:text-[9px] md:mt-1 md:text-[12px] md:leading-6" style={{ fontFamily: '"DanaFaNum", sans-serif' }}>
               خرید ساعت‌های اپل و دیگر برندها
             </p>
-            <span className="mt-1 inline-flex items-center gap-1 text-[8px] font-semibold text-[#398BC5] transition-all duration-300 group-hover:gap-2 sm:text-[9px] md:mt-3 md:gap-2 md:text-[12px]">
+            <span className="mt-5 inline-flex items-center justify-center gap-2 text-[14px] font-normal leading-[1] text-[#398BC5] transition-all duration-300 group-hover:gap-3 sm:text-[9px] md:mt-3 md:gap-2 md:text-[12px]" style={{ fontFamily: '"DanaFaNum", sans-serif' }}>
               مشاهده فروشندگان
               <ArrowLeft size={12} className="md:!h-[15px] md:!w-[15px]" />
             </span>
