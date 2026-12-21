@@ -84,7 +84,7 @@ export function FashionShowcase() {
               key={product.id}
               data-fashion-slide
               style={{ animationDelay: `${Math.min(index * 70, 560)}ms` }}
-              className="fashion-showcase-card fashion-showcase-card-enter w-[262px] min-w-[262px] shrink-0 snap-start"
+              className="fashion-showcase-card fashion-showcase-card-enter w-[308px] min-w-[308px] shrink-0 snap-start sm:w-[302px] sm:min-w-[302px]"
             >
               <ProductCard
                 product={product}
@@ -161,7 +161,7 @@ export function FashionShowcase() {
       )}
 
       <style jsx>{`
-        .fashion-showcase-track { scrollbar-width: none; -ms-overflow-style: none; touch-action: auto; -webkit-overflow-scrolling: touch; }
+        .fashion-showcase-track { scrollbar-width: none; -ms-overflow-style: none; touch-action: pan-x pan-y; -webkit-overflow-scrolling: touch; }
         .fashion-showcase-track::-webkit-scrollbar { display: none; }
         .fashion-showcase-card { flex: 0 0 auto; }
         .fashion-showcase-card-enter { animation: fashion-card-enter 560ms cubic-bezier(.2,.75,.25,1) both; will-change: transform, opacity; }
@@ -172,15 +172,7 @@ export function FashionShowcase() {
         @media (prefers-reduced-motion: reduce) {
           .fashion-showcase-card-enter { animation: none !important; }
         }
-        .fashion-showcase-card :global(article) { height: 392px !important; min-height: 392px !important; padding: 12px !important; border-radius: 18px !important; }
-        .fashion-showcase-card :global(article > div:first-child) { height: 235px !important; border-radius: 14px !important; }
-        .fashion-showcase-card :global(article > div:nth-child(2)) { margin-top: 7px !important; min-height: 20px !important; }
-        .fashion-showcase-card :global(article h3) { font-size: 10px !important; line-height: 1.6 !important; }
-        .fashion-showcase-card :global(article button) { }
-        @media (max-width: 639px) {
-          .fashion-showcase-card :global(article) { height: 392px !important; min-height: 392px !important; }
-          .fashion-showcase-card :global(article > div:first-child) { height: 235px !important; }
-        }
+
       `}</style>
     </section>
   );
