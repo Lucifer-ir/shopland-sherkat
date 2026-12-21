@@ -96,10 +96,10 @@ export function HeroSection() {
         }
       `}</style>
 
-      <div className="grid grid-cols-1 gap-4 md:grid-cols-[minmax(0,2.45fr)_minmax(0,1fr)] md:gap-5 lg:gap-6">
+      <div className="grid grid-cols-1 gap-4 md:grid-cols-[minmax(0,1fr)_322px] md:gap-5 lg:gap-6">
         {/* اسلایدر اصلی */}
         <div
-          className="relative isolate order-1 h-[530px] overflow-hidden rounded-[20px] bg-[#222B3A] text-white sm:h-[400px] md:rounded-[22px]"
+          className="relative isolate order-1 h-[530px] overflow-hidden rounded-[20px] bg-[#222B3A] text-white sm:h-[400px] md:h-[401px] md:rounded-[22px]"
           onPointerDown={(event) => {
             if (event.pointerType === "touch" || event.pointerType === "pen") {
               touchStartX.current = event.clientX;
@@ -185,7 +185,7 @@ export function HeroSection() {
         {/* کارت ساعت در سمت چپ */}
         <Link
           href="/shops"
-          className="group relative order-2 mx-auto h-[210px] w-full max-w-[386px] overflow-hidden rounded-[24px] bg-[#F4F6F8] md:h-[401px] md:w-[322px] md:max-w-[322px] md:justify-self-center md:rounded-[22px]"
+          className="group relative order-2 mx-auto h-[210px] w-full max-w-[386px] overflow-hidden rounded-[24px] bg-[#F4F6F8] md:h-[401px] md:w-full md:max-w-none md:justify-self-stretch md:rounded-[22px]"
         >
           <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0 overflow-hidden">
             <Compass className="absolute right-[8%] top-[12%] h-8 w-8 rotate-12 text-[#398BC5] opacity-10" strokeWidth={1.5} />
@@ -210,8 +210,8 @@ export function HeroSection() {
               alt="ساعت‌های هوشمند اپل"
               fill
               priority
-              sizes="30vw"
-              className="hidden object-contain object-bottom p-0 md:block"
+              sizes="322px"
+              className="hidden h-full w-full object-contain object-bottom p-0 md:block"
             />
           </div>
 
