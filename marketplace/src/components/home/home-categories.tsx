@@ -77,14 +77,18 @@ export function HomeCategories() {
       dir="rtl"
       className="mx-auto w-full max-w-[1580px] px-4 pb-10 pt-2 sm:px-6 sm:pb-12 lg:px-8"
     >
-      <div className="mb-5 text-center sm:mb-6">
+      <div className="mb-5 text-right sm:mb-6">
         <h2
           id="home-categories-title"
-          className="text-[16px] font-extrabold leading-7 text-[#202833] sm:text-[18px]"
+          className="text-right text-[18px] font-bold leading-[1] text-[#202833] md:text-[20px]"
+          style={{ fontFamily: '"KalamehFaNum", sans-serif' }}
         >
           از هر چیزی که بخوای، اینجا هست!
         </h2>
-        <p className="mt-1 text-[10px] leading-5 text-[#9299A1] sm:text-[11px]">
+        <p
+          className="mt-2 text-right text-[14px] font-normal leading-[1] text-[#9299A1]"
+          style={{ fontFamily: '"Dana", sans-serif' }}
+        >
           دنیایی از محصولات متنوع برای خریدی راحت‌تر و انتخابی بهتر.
         </p>
       </div>
