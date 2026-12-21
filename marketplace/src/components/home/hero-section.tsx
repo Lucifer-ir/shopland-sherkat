@@ -109,14 +109,14 @@ export function HeroSection() {
 
           {/* تنها یک لایه اسلاید در هر لحظه؛ عناصر با فاصله زمانی وارد می‌شوند */}
           <div key={slide.id} className="absolute inset-0">
-            <div className="hero-image-enter pointer-events-none absolute bottom-[-8%] left-[-10%] z-30 h-[60%] w-[90%] sm:bottom-0 sm:left-0 sm:h-[54%] sm:w-[60%] md:left-0 md:h-[82%] md:w-[54%]">
+            <div className="hero-image-enter pointer-events-none absolute bottom-[-8%] left-0 z-30 h-[60%] w-full sm:bottom-0 sm:left-0 sm:h-[54%] sm:w-[60%] md:left-0 md:h-[82%] md:w-[54%]">
               <Image
                 src={assetPath("/images/home/herro/iphone_18.png")}
                 alt="گوشی هوشمند"
                 fill
                 priority
-                sizes="(max-width: 767px) 50vw, 54vw"
-                className="object-contain object-bottom"
+                sizes="(max-width: 767px) 100vw, 54vw"
+                className="origin-bottom scale-[0.86] object-contain object-bottom sm:scale-100"
               />
             </div>
 
