@@ -614,14 +614,14 @@ export function AmazingProducts() {
         </div>
 
         <div className="mt-[10px] flex w-full items-center justify-between gap-3 sm:justify-end">
-          <div className="flex h-[74px] w-full items-center gap-0 rounded-[22px] border border-[#E8EAED] bg-[#F5F6F8] p-[6px] sm:h-auto sm:gap-1 sm:rounded-full sm:border-0 sm:bg-[#F4F6F8] sm:p-1">
+          <div className="flex h-[50px] w-full items-center gap-0 rounded-[22px] border border-[#E8EAED] bg-[#F5F6F8] p-[4px] sm:h-auto sm:w-auto sm:gap-1 sm:rounded-full sm:border-0 sm:bg-[#F4F6F8] sm:p-1">
             {filters.map((filter) => (
               <button
                 key={filter.id}
                 type="button"
                 onClick={() => setActiveFilter(filter.id)}
                 aria-pressed={activeFilter === filter.id}
-                className={`flex h-full flex-1 items-center justify-center rounded-[17px] px-2 py-2 text-[14px] font-semibold leading-5 transition-all duration-300 sm:h-auto sm:flex-none sm:rounded-full sm:px-4 ${
+                className={`flex h-full flex-1 items-center justify-center rounded-[17px] px-2 py-1 text-[14px] font-semibold leading-5 transition-all duration-300 sm:h-auto sm:flex-none sm:rounded-full sm:px-4 sm:py-2 ${
                   activeFilter === filter.id
                     ? "bg-white text-[#398BC5] shadow-sm"
                     : "text-[#737D87] hover:text-[#263746]"
