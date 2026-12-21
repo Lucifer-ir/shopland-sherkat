@@ -222,7 +222,7 @@ export function HeroSection() {
             <p className="watch-card-text watch-card-text-description mt-2 text-right text-[12px] font-medium leading-[1] text-[#7D8792] sm:text-[9px] md:mt-1 md:text-[12px] md:leading-6" style={{ fontFamily: '"Dana", sans-serif' }}>
               خرید ساعت‌های اپل و دیگر برندها
             </p>
-            <span className="watch-card-text watch-card-text-link mt-5 inline-flex items-center justify-center gap-2 text-[14px] font-normal leading-[1] text-[#398BC5] transition-all duration-300 group-hover:gap-3 sm:text-[9px] md:mt-3 md:gap-2 md:text-[12px]" style={{ fontFamily: '"DanaFaNum", sans-serif' }}>
+            <span className="watch-card-text watch-card-text-link mt-[30px] inline-flex items-center justify-center gap-2 text-[14px] font-normal leading-[1] text-[#398BC5] transition-all duration-300 group-hover:gap-3 sm:text-[9px] md:mt-3 md:gap-2 md:text-[12px]" style={{ fontFamily: '"Dana", sans-serif' }}>
               مشاهده فروشندگان
               <ArrowLeft size={12} className="md:!h-[15px] md:!w-[15px]" />
             </span>
