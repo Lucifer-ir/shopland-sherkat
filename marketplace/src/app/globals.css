@@ -245,3 +245,9 @@ h6 {
   font-family: var(--font-heading-family);
 }
 
+
+
+/* Shared site content container */
+[class~="max-w-[1580px]"] {
+  max-width: min(1440px, 100%);
+}
