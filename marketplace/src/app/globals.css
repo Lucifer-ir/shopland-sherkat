@@ -115,6 +115,15 @@
   font-display: swap;
 }
 
+/* DanaFaNum alias for the requested Persian-number Dana face */
+@font-face {
+  font-family: "DanaFaNum";
+  src: url("../../public/fonts/dana/dana-demibold.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
 /* ========================================
    DANA FONT FAMILY - ITALIC
 ======================================== */
