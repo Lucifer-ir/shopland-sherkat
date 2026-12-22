@@ -20,6 +20,8 @@ export function ProductDetail({ slug }: { slug: string }) {
   const [quantity, setQuantity] = useState(1);
   const [favorite, setFavorite] = useState(false);
   const [selectedColor, setSelectedColor] = useState("مشکی");
+  const [galleryOpen, setGalleryOpen] = useState(false);
+  const [zoomOpen, setZoomOpen] = useState(false);
 
   return (
     <>
@@ -138,18 +140,18 @@ export function ProductDetail({ slug }: { slug: string }) {
                     <Image src={assetPath(src)} alt="" fill sizes="(max-width: 1024px) 82px, 108px" className="object-contain p-[10px] lg:px-6 lg:py-[10px]" />
                   </button>
                 ))}
-                <div className="relative flex h-[73.64px] w-[82.5px] min-w-[82.5px] flex-col items-center overflow-hidden rounded-[24px] border border-[#E8EBEF] bg-white pt-3 text-center transition hover:border-[#398BC5] lg:h-[96.4px] lg:w-[108px] lg:min-w-[108px] lg:pt-3">
+                <button type="button" onClick={() => setGalleryOpen(true)} aria-label="مشاهده همه تصاویر محصول" className="relative flex h-[73.64px] w-[82.5px] min-w-[82.5px] flex-col items-center overflow-hidden rounded-[24px] border border-[#E8EBEF] bg-white pt-3 text-center transition hover:border-[#398BC5] lg:h-[96.4px] lg:w-[108px] lg:min-w-[108px] lg:pt-3">
                   <span className="z-10 whitespace-nowrap text-[10px] font-bold leading-none text-[#929BA5] lg:text-[16px]" style={{ fontFamily: '"DanaFaNum", sans-serif' }}>مشاهده بیشتر</span>
                   <span className="absolute left-1/2 top-[38px] -translate-x-1/2 whitespace-nowrap text-[39.55px] font-extrabold leading-none text-[#C7C9CC] lg:top-[48px] lg:text-[52.61px]" style={{ fontFamily: '"DanaFaNum", sans-serif' }}>+۲۰</span>
-                </div>
+                </button>
               </div>
               <div className="relative order-1 mx-auto flex h-[308.76px] w-full max-w-[354px] items-center justify-center overflow-hidden rounded-[24px] bg-white p-6 lg:order-2 lg:mx-0 lg:h-[546px] lg:w-[626px] lg:max-w-none">
                 <Image src={assetPath(productImages[activeImage])} alt="تلویزیون LED هوشمند دوو مدل ۵۵ اینچ" fill priority sizes="(max-width: 1024px) 354px, 626px" className="object-contain p-6" />
                 <div className="pointer-events-none absolute inset-x-0 bottom-0 z-[1] h-[88px] bg-[linear-gradient(to_bottom,transparent_0%,rgba(0,0,0,0.08)_24%,rgba(0,0,0,0.38)_62%,rgba(0,0,0,0.78)_100%)]" />
                 <div className="absolute left-4 top-4 z-10 flex items-center gap-2" dir="ltr">
                   <button type="button" onClick={() => setFavorite(!favorite)} aria-label="افزودن به علاقه‌مندی‌ها" className="flex h-8 w-8 items-center justify-center rounded-full bg-white/90 text-[#687783] shadow-sm backdrop-blur"><Heart size={15} fill={favorite ? "currentColor" : "none"} /></button>
-                  <button type="button" aria-label="جست‌وجو" className="flex h-8 w-8 items-center justify-center rounded-full bg-white/90 text-[#687783] shadow-sm backdrop-blur"><Search size={15} /></button>
-                  <button type="button" aria-label="اشتراک‌گذاری" className="flex h-8 w-8 items-center justify-center rounded-full bg-white/90 text-[#687783] shadow-sm backdrop-blur"><Share2 size={15} /></button>
+                  <button type="button" onClick={() => setZoomOpen(true)} aria-label="بزرگ‌نمایی تصویر" className="flex h-8 w-8 items-center justify-center rounded-full bg-white/90 text-[#687783] shadow-sm backdrop-blur"><Search size={15} /></button>
+                  <button type="button" onClick={async () => { const url = window.location.href; if (navigator.share) await navigator.share({ title: "محصول", url }); else if (navigator.clipboard) await navigator.clipboard.writeText(url); }} aria-label="اشتراک‌گذاری" className="flex h-8 w-8 items-center justify-center rounded-full bg-white/90 text-[#687783] shadow-sm backdrop-blur"><Share2 size={15} /></button>
                 </div>
                 <div className="absolute bottom-5 left-1/2 z-10 flex h-5 w-[116px] -translate-x-1/2 items-center justify-between gap-6 text-white" dir="ltr">
                   <button type="button" onClick={() => setActiveImage((value) => (value + productImages.length - 1) % productImages.length)} aria-label="تصویر قبلی" className="flex h-10 w-10 items-center justify-center"><ChevronLeft size={18} strokeWidth={2.5} /></button>
