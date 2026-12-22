@@ -62,9 +62,12 @@ export function ProductDetail({ slug }: { slug: string }) {
       }
       localStorage.setItem("shopland-cart", JSON.stringify(filtered));
       setSellerCartQuantities((values) => ({...values, [seller.id]: nextQuantity}));
+      setSellerCartLoading((values) => ({...values, [seller.id]: true}));
+      window.setTimeout(() => setSellerCartLoading((values) => ({...values, [seller.id]: false})), 450);
     } catch {}
   };
   const [sellerCartQuantities, setSellerCartQuantities] = useState<Record<string, number>>({});
+  const [sellerCartLoading, setSellerCartLoading] = useState<Record<string, boolean>>({});
   useEffect(() => {
     try {
       const current = JSON.parse(localStorage.getItem("shopland-cart") || "[]") as Array<{id:string; sellerId?:string; quantity?:number}>;
@@ -156,9 +159,9 @@ export function ProductDetail({ slug }: { slug: string }) {
                         <span className="text-[12px] font-normal leading-none text-[#89949E]">تهران</span>
                       </div>
                     </div>
-                    <div className="flex w-full min-w-0 flex-nowrap items-center justify-between gap-1 sm:w-auto sm:justify-end">
-                      {seller.tags.filter((tag)=>!tag.includes("ضمانت")).map((tag,i)=><span key={tag} className={`inline-flex min-w-0 flex-1 items-center justify-center whitespace-nowrap rounded-[4px] px-1.5 py-2 text-[10px] font-semibold leading-none text-white sm:flex-none sm:rounded-[8px] sm:px-2 sm:text-[12px]${tag.includes("محبوب")?" bg-[#6B35C8]":" bg-[#087A91]"}`} style={{fontFamily: '"DanaFaNum", sans-serif'}}>{tag}</span>)}
-                      <span className="inline-flex min-w-0 flex-1 items-center justify-center whitespace-nowrap rounded-[4px] bg-[#087A91] px-1.5 py-2 text-[10px] font-semibold leading-none text-white sm:flex-none sm:rounded-[8px] sm:px-2 sm:text-[12px]" style={{fontFamily: '"DanaFaNum", sans-serif'}}>ضمانت از طرف فروشگاه</span>
+                    <div className="flex w-fit max-w-full min-w-0 flex-nowrap items-center justify-start gap-1 sm:w-auto sm:justify-end">
+                      {seller.tags.filter((tag)=>!tag.includes("ضمانت")).map((tag,i)=><span key={tag} className={`inline-flex w-fit flex-none items-center justify-center whitespace-nowrap rounded-[4px] px-2 py-2 text-[10px] font-semibold leading-none text-white sm:flex-none sm:rounded-[8px] sm:px-2 sm:text-[12px]${tag.includes("محبوب")?" bg-[#6B35C8]":" bg-[#087A91]"}`} style={{fontFamily: '"DanaFaNum", sans-serif'}}>{tag}</span>)}
+                      <span className="inline-flex w-fit flex-none items-center justify-center whitespace-nowrap rounded-[4px] bg-[#087A91] px-2 py-2 text-[10px] font-semibold leading-none text-white sm:flex-none sm:rounded-[8px] sm:px-2 sm:text-[12px]" style={{fontFamily: '"DanaFaNum", sans-serif'}}>ضمانت از طرف فروشگاه</span>
                     </div>
                   </div>
                   <p className="mt-3 min-w-0 break-words text-right text-[15px] font-bold leading-[1.5] text-[#202833] sm:mt-4 sm:text-[16px]" dir="rtl" style={{fontFamily: '"DanaFaNum", sans-serif'}}>اندروید باکس شیائومی مدل TV Box S 3rd Gen global version</p>
@@ -167,15 +170,17 @@ export function ProductDetail({ slug }: { slug: string }) {
                     <p dir="rtl" className="shrink-0 text-right text-[15px] font-bold tabular-nums text-[#263746] sm:text-[16px]" style={{fontFamily: '"Dana", sans-serif'}}>{seller.price}<span className="mr-1 text-[10px] font-normal text-[#89949E]">تومان</span></p>
                   </div>
                   <div className="mt-auto flex min-w-0 flex-row items-center justify-start gap-2 pt-4" dir="rtl">
-                    <button type="button" onClick={()=>setChatOpen(true)} aria-label="گفت‌وگو با فروشنده" className="flex h-11 w-12 shrink-0 sm:h-8 sm:w-9 items-center justify-center rounded-full bg-[#F3F6F8] text-[#263746] transition-all duration-300 hover:bg-[#E5F2FA] hover:text-[#1684C4] sm:h-8 sm:w-9"><MessageCircle size={14}/></button>
                     {((sellerCartQuantities[seller.id] ?? 0) > 0) ? (
-                      <div className="flex h-11 min-w-0 flex-1 items-center justify-between overflow-hidden rounded-full border border-[#1684C4] bg-white text-[#1684C4] shadow-[0_3px_12px_rgba(22,132,196,0.08)] sm:h-8 sm:max-w-[180px]">
-                        <button type="button" onClick={()=>updateSellerCart(seller,(sellerCartQuantities[seller.id] ?? 1)+1)} aria-label="افزایش تعداد" className="flex h-full w-12 items-center justify-center transition-colors hover:bg-[#EAF5FB] sm:w-9"><Plus size={18}/></button>
-                        <span className="min-w-[32px] text-center text-[15px] font-bold tabular-nums" style={{fontFamily: '"DanaFaNum",sans-serif'}}>{sellerCartQuantities[seller.id]}</span>
-                        <button type="button" onClick={()=>updateSellerCart(seller,Math.max(0,(sellerCartQuantities[seller.id] ?? 1)-1))} aria-label={(sellerCartQuantities[seller.id] ?? 0)===1?"حذف از سبد خرید":"کاهش تعداد"} className="flex h-full w-12 items-center justify-center transition-colors hover:bg-[#FCEEEE] hover:text-[#D64A4A] sm:w-9">{sellerCartQuantities[seller.id]===1?<Trash2 size={16}/>:<Minus size={18}/>}</button>
+                      <div className="flex h-[64px] w-full max-w-[376px] flex-none items-center justify-between rounded-[24px] border-2 border-[#E1E1E1] bg-white px-5 text-[#E9163D] transition-all duration-300 sm:h-10 sm:w-auto sm:max-w-[180px] sm:rounded-full sm:border sm:px-2">
+                        <button type="button" onClick={()=>updateSellerCart(seller,(sellerCartQuantities[seller.id] ?? 1)+1)} aria-label="افزایش تعداد" disabled={!!sellerCartLoading[seller.id]} className="flex h-full w-12 items-center justify-center transition-all duration-200 hover:scale-110 disabled:opacity-60 sm:w-9">{sellerCartLoading[seller.id]?<LoaderCircle size={21} className="animate-spin"/>:<Plus size={30} strokeWidth={1.8}/>}</button>
+                        <span className="min-w-[32px] text-center text-[22px] font-medium tabular-nums transition-all duration-200" style={{fontFamily: '"DanaFaNum",sans-serif'}}>{sellerCartQuantities[seller.id]}</span>
+                        <button type="button" onClick={()=>updateSellerCart(seller,Math.max(0,(sellerCartQuantities[seller.id] ?? 1)-1))} aria-label={(sellerCartQuantities[seller.id] ?? 0)===1?"حذف از سبد خرید":"کاهش تعداد"} disabled={!!sellerCartLoading[seller.id]} className="flex h-full w-12 items-center justify-center transition-all duration-200 hover:scale-110 disabled:opacity-60 sm:w-9">{sellerCartLoading[seller.id]?<LoaderCircle size={21} className="animate-spin"/>:sellerCartQuantities[seller.id]===1?<Trash2 size={30} strokeWidth={1.8}/>:<Minus size={24}/>}</button>
                       </div>
                     ) : (
-                      <button type="button" onClick={()=>updateSellerCart(seller,1)} className="flex h-11 min-w-0 flex-1 items-center justify-center gap-1 rounded-full bg-[#1684C4] px-2 text-[12px] sm:h-8 sm:gap-2 sm:px-5 sm:text-[14px] font-semibold text-white transition-all duration-300 hover:bg-[#0F73AF] active:scale-[0.98] sm:h-8 sm:flex-none sm:min-w-[142px] sm:text-[10px]">افزودن به سبد خرید <ShoppingCart size={13}/></button>
+                      <div className="flex min-w-0 flex-row items-center gap-2">
+                        <button type="button" onClick={()=>setChatOpen(true)} aria-label="گفت‌وگو با فروشنده" className="flex h-11 w-12 shrink-0 items-center justify-center rounded-full bg-[#F3F6F8] text-[#263746] transition-all duration-300 hover:bg-[#E5F2FA] hover:text-[#1684C4] sm:h-8 sm:w-9"><MessageCircle size={14}/></button>
+                        <button type="button" onClick={()=>updateSellerCart(seller,1)} disabled={!!sellerCartLoading[seller.id]} className="flex h-11 min-w-0 items-center justify-center gap-1 rounded-full bg-[#1684C4] px-3 text-[12px] font-semibold text-white transition-all duration-300 hover:bg-[#0F73AF] active:scale-[0.98] disabled:opacity-70 sm:h-8 sm:px-5 sm:text-[10px]">{sellerCartLoading[seller.id]?<LoaderCircle size={15} className="animate-spin"/>:<>افزودن به سبد خرید <ShoppingCart size={13}/></>}</button>
+                      </div>
                     )}
                   </div>
                 </article>)}
