@@ -231,8 +231,8 @@ export function ProductDetail({ slug }: { slug: string }) {
                       ["فناوری‌های ارتباطی",<>Wi-Fi<br/>بلوتوث<br/>پورت HDMI<br/>پورت USB</>],
                       ["رزولوشن","4K"],
                       ["پردازنده","Quad-Core Cortex-A55"],
-                    ].map(([label,value])=><div key={String(label)} className="flex min-w-0 flex-col items-stretch gap-1 rounded-[14px] bg-white px-3 py-3 text-right">
-                      <span className="text-[12px] font-medium leading-[1.6] text-[#89949E] sm:text-[13px]">{label}</span>
+                    ].map(([label,value])=><div key={String(label)} className="grid min-w-0 grid-cols-2 items-center gap-2 rounded-[14px] bg-white px-3 py-3 text-right">
+                      <span className="min-w-0 text-[12px] font-medium leading-[1.6] text-[#89949E] sm:text-[13px]">{label}</span>
                       <span className="min-w-0 text-[12px] font-semibold leading-[1.8] text-[#35434F] sm:text-[13px]" dir="auto">{value}</span>
                     </div>)}
                   </div>
