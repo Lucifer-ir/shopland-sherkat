@@ -129,7 +129,7 @@ export function CategoryArchive({ slug }: { slug: string }) {
       {filtersOpen && <div className="fixed inset-0 z-[100] flex items-end bg-black/40 sm:items-center sm:justify-center" onClick={()=>setFiltersOpen(false)}>
         <div className="max-h-[85dvh] w-full overflow-y-auto rounded-t-[24px] bg-white p-4 sm:max-w-[420px] sm:rounded-[24px]" onClick={e=>e.stopPropagation()}>
           <div className="mb-3 flex items-center justify-between"><h2 className="font-bold">فیلترها</h2><button onClick={()=>setFiltersOpen(false)} aria-label="بستن"><X size={20}/></button></div>
-          <Filters/>
+          {renderFilters()}
           <button type="button" onClick={()=>setFiltersOpen(false)} className="mt-3 h-11 w-full rounded-full bg-[#1684C4] text-white">نمایش محصولات</button>
         </div>
       </div>}
