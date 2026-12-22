@@ -55,7 +55,6 @@ export function ProductDetail({ slug }: { slug: string }) {
   const updateSellerCart = (seller: (typeof sellerOptions)[number], nextQuantity: number) => {
     try {
       const current = JSON.parse(localStorage.getItem("shopland-cart") || "[]") as Array<{id:string; sellerId?:string}>;
-      const existing = current.find((item) => item.id === slug && item.sellerId === seller.id);
       const filtered = current.filter((item) => !(item.id === slug && item.sellerId === seller.id));
       if (nextQuantity > 0) {
         const entry = { id: slug, title: "Android TV Box Xiaomi TV Box S 3rd Gen", price: seller.priceValue, sellerId: seller.id, sellerName: seller.name, quantity: nextQuantity, color: selectedColor, image: productImages[0] };
@@ -74,6 +73,7 @@ export function ProductDetail({ slug }: { slug: string }) {
       setSellerCartQuantities(values);
     } catch {}
   }, [slug]);
+  const addToCart = (seller = selectedSeller) => updateSellerCart(seller, (sellerCartQuantities[seller.id] ?? 0) + quantity);
 
   return (
     <>
@@ -147,7 +147,7 @@ export function ProductDetail({ slug }: { slug: string }) {
             <div className="order-1 min-w-0 lg:order-1 lg:sticky lg:top-28 lg:self-start">
               <section id="product-sellers" className="scroll-mt-28 rounded-[22px] bg-[#F4F6FA] p-3 sm:p-5">
                 <div dir="rtl" className="mb-4 flex flex-col items-start gap-2 text-right"><h2 className="text-right text-[18px] font-bold leading-none text-[#202833] sm:text-xl" style={{fontFamily: '"KalamehFaNum", sans-serif'}}>فروشندگان این کالا</h2><span className="text-right text-[12px] font-bold leading-none text-[#89949E]" style={{fontFamily: '"DanaFaNum", sans-serif'}}>از ۱۵ فروشنده معتبر</span><p className="text-right text-[10px] font-normal leading-[1.8] text-[#89949E]" style={{fontFamily: '"DanaFaNum", sans-serif'}}>دسترسی به محصولات متنوع از فروشگاه‌های مختلف.</p></div>
-                {sellerOptions.map((seller,index)=><article key={seller.id} className={`mb-3 flex min-h-[250px] flex-col rounded-[17px] border bg-white px-3 py-3 shadow-[0_2px_10px_rgba(30,55,75,0.035)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_8px_22px_rgba(30,55,75,0.08)] sm:min-h-[220px] sm:px-4 sm:py-3.5 ${selectedSellerId===seller.id?"border-[#D7EAF5]":"border-transparent"}`}>
+                {sellerOptions.map((seller,index)=><article key={seller.id} className={`mb-3 flex h-[250px] flex-col rounded-[17px] border bg-white px-3 py-3 shadow-[0_2px_10px_rgba(30,55,75,0.035)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_8px_22px_rgba(30,55,75,0.08)] sm:h-[220px] sm:px-4 sm:py-3.5 ${selectedSellerId===seller.id?"border-[#D7EAF5]":"border-transparent"}`}>
                   <div className="flex flex-col items-start gap-2 sm:flex-row sm:items-start sm:justify-between sm:gap-2" dir="rtl">
                     <div className="flex shrink-0 items-center gap-1.5 text-right text-[16px] font-medium leading-none text-[#35434F]" style={{fontFamily: '"DanaFaNum", sans-serif'}}>
                       <img src={assetPath("/images/logo-brand/xiaomi.svg")} alt="شیائومی" width={23} height={23} className="h-[23px] w-[23px] object-contain"/>
