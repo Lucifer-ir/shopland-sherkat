@@ -141,18 +141,18 @@ export function ProductDetail({ slug }: { slug: string }) {
                       </div>
                     </div>
                     <div className="flex w-full flex-wrap items-center justify-start gap-1 sm:w-auto sm:justify-end">
-                      {seller.tags.map((tag,i)=><span key={tag} className={`inline-flex items-center gap-1 rounded-md px-2 py-1 text-[12px] font-semibold leading-none text-white ${i===0&&seller.best?"bg-[#6B35C8]":tag.includes("ارسال")?"bg-[#087A91]":"bg-[#087A91]"}`}>{i===0&&seller.best&&<Star size={12} fill="currentColor"/>}{tag}</span>)}
+                      {seller.tags.map((tag,i)=><span key={tag} className={`inline-flex items-center gap-1 rounded-[8px] p-2 text-[12px] font-semibold leading-none text-white ${i===0&&seller.best?"bg-[#6B35C8]":"bg-[#087A91]"}`} style={{fontFamily: '"DanaFaNum", sans-serif'}}>{i===0&&seller.best&&<Star size={12} fill="currentColor"/>}{tag.includes("ضمانت")&&<img src={assetPath("/images/icons/Content.svg")} alt="" width={16} height={16} className="h-4 w-4 object-contain"/>}{tag}</span>)}
                     </div>
-                    <span className="inline-flex items-center gap-1 rounded-lg bg-[#477C27] px-3 py-1.5 text-[11px] font-semibold text-white sm:hidden"><ShieldCheck size={12}/> {seller.warranty}</span>
+                    <span className="inline-flex items-center gap-1 rounded-[8px] bg-[#477C27] p-2 text-[12px] font-semibold leading-none text-white sm:hidden" style={{fontFamily: '"DanaFaNum", sans-serif'}}><ShieldCheck size={14}/> {seller.warranty}</span>
                   </div>
-                  <p className="mt-4 text-right text-[16px] font-bold leading-none text-[#202833]" dir="rtl" style={{fontFamily: '"DanaFaNum", sans-serif'}}>اندروید باکس شیائومی مدل TV Box S 3rd Gen global version</p>
+                  <p className="mt-4 text-right text-[16px] font-bold leading-[1.45] text-[#202833]" dir="rtl" style={{fontFamily: '"DanaFaNum", sans-serif'}}>اندروید باکس شیائومی مدل TV Box S 3rd Gen global version</p>
                   <div className="mt-2 flex flex-row items-center justify-between gap-3" dir="rtl">
                     <span className="flex items-center gap-1 text-right text-[10px] text-[#89949E]"><Truck size={12} className="shrink-0 text-[#1684C4]"/>{seller.delivery}</span>
                     <p dir="rtl" className="shrink-0 text-right text-[16px] font-bold tabular-nums text-[#263746]" style={{fontFamily: '"Dana", sans-serif'}}>{seller.price}<span className="mr-1 text-[10px] font-normal text-[#89949E]">تومان</span></p>
                   </div>
-                  <div className="mt-3 flex flex-row items-center justify-start gap-2" dir="rtl">
-                    <button type="button" onClick={()=>setChatOpen(true)} aria-label="گفت‌وگو با فروشنده" className="flex h-8 w-9 shrink-0 items-center justify-center rounded-full bg-[#F3F6F8] text-[#53616D] transition-all duration-300 hover:bg-[#E5F2FA] hover:text-[#1684C4]"><MessageCircle size={14}/></button>
-                    <button type="button" onClick={()=>{setSelectedSellerId(seller.id);addToCart(seller);}} className="flex h-8 min-w-[142px] items-center justify-center gap-2 rounded-full bg-[#1684C4] px-5 text-[10px] font-semibold text-white transition-all duration-300 hover:bg-[#0F73AF] active:scale-[0.98]">{addedToCart&&selectedSellerId===seller.id?"به سبد خرید اضافه شد":"افزودن به سبد خرید"} <ShoppingCart size={13}/></button>
+                  <div className="mt-5 flex flex-row items-center justify-start gap-3" dir="rtl">
+                    <button type="button" onClick={()=>setChatOpen(true)} aria-label="گفت‌وگو با فروشنده" className="flex h-12 w-[68px] shrink-0 items-center justify-center rounded-full bg-[#F3F6F8] text-[#263746] transition-all duration-300 hover:bg-[#E5F2FA] hover:text-[#1684C4] sm:h-8 sm:w-9"><MessageCircle size={14}/></button>
+                    <button type="button" onClick={()=>{setSelectedSellerId(seller.id);addToCart(seller);}} className="flex h-12 flex-1 items-center justify-center gap-2 rounded-full bg-[#1684C4] px-5 text-[14px] font-semibold text-white transition-all duration-300 hover:bg-[#0F73AF] active:scale-[0.98] sm:h-8 sm:flex-none sm:min-w-[142px] sm:text-[10px]">{addedToCart&&selectedSellerId===seller.id?"به سبد خرید اضافه شد":"افزودن به سبد خرید"} <ShoppingCart size={13}/></button>
                     {selectedSellerId===seller.id&&<span className="mr-auto text-[9px] font-medium text-[#1684C4]">انتخاب‌شده</span>}
                   </div>
                 </article>)}
