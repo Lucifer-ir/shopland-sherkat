@@ -297,16 +297,32 @@ export function ProductDetail({ slug }: { slug: string }) {
 
           <section id="recommended-products" className="mt-12 scroll-mt-28" dir="rtl">
             <div className="mb-5 flex items-center justify-between gap-3">
-              <div>
+              <div className="min-w-0">
                 <h2 className="text-right text-[18px] font-bold leading-none text-[#202833] sm:text-[20px]" style={{fontFamily: '"KalamehFaNum", sans-serif'}}>پیشنهادهای مشابه</h2>
-                <p className="mt-2 text-right text-[10px] text-[#89949E]" style={{fontFamily: '"DanaFaNum", sans-serif'}}>محصولاتی که ممکن است بپسندید</p>
+                <div className="mt-2 flex items-center gap-2.5 sm:gap-3">
+                  <div className="flex shrink-0 items-center pr-1" dir="rtl" aria-label="بیش از ۱۵ فروشنده معتبر">
+                    <span className="relative z-50 flex h-8 w-8 items-center justify-center rounded-full border-2 border-white bg-white text-[9px] font-extrabold text-[#303944] shadow-[0_2px_8px_rgba(20,30,40,0.12)] sm:h-9 sm:w-9">+۱۰</span>
+                    <span className="relative z-40 -mr-2 flex h-8 w-8 items-center justify-center rounded-full border-2 border-white bg-[#E8AD18] text-[13px] font-black text-white shadow-sm sm:h-9 sm:w-9">✦</span>
+                    <span className="relative z-30 -mr-2 flex h-8 w-8 items-center justify-center rounded-full border-2 border-white bg-[#5652D9] text-[13px] font-black text-white shadow-sm sm:h-9 sm:w-9">◆</span>
+                    <span className="relative z-20 -mr-2 flex h-8 w-8 items-center justify-center rounded-full border-2 border-white bg-[#D92B8A] text-[13px] font-black text-white shadow-sm sm:h-9 sm:w-9">⌁</span>
+                    <span className="relative z-10 -mr-2 flex h-8 w-8 items-center justify-center rounded-full border-2 border-white bg-[#17191D] text-[13px] font-black text-white shadow-sm sm:h-9 sm:w-9">✦</span>
+                  </div>
+                  <div className="min-w-0 text-right">
+                    <p className="text-right text-[12px] font-bold leading-[1] text-[#303944]" style={{fontFamily: '"DanaFaNum", sans-serif'}}>از ۱۵ فروشنده معتبر</p>
+                    <p className="mt-1 whitespace-nowrap text-right text-[10px] font-normal leading-4 text-[#9299A1]" style={{fontFamily: '"DanaFaNum", sans-serif'}}>دسترسی به محصولات متنوع از فروشگاه‌های مختلف.</p>
+                  </div>
+                </div>
               </div>
             </div>
-            <div className="flex snap-x snap-mandatory gap-3 overflow-x-auto overscroll-x-contain pb-3 sm:gap-4" style={{scrollbarWidth:"none"}}>
-              {[amazingProducts[3],amazingProducts[2],amazingProducts[1],amazingProducts[0]].map((product)=>(
-                <div key={product.id} className="shrink-0 snap-start">
+            <div className="flex snap-x snap-mandatory gap-3 overflow-x-auto overscroll-x-contain pb-3 sm:gap-4 lg:grid lg:grid-cols-4 lg:gap-x-4 lg:gap-y-5 lg:overflow-visible lg:pb-0" style={{scrollbarWidth:"none"}}>
+              {[
+                amazingProducts[3], amazingProducts[2], amazingProducts[1], amazingProducts[0],
+                amazingProducts[5], amazingProducts[6], amazingProducts[7], amazingProducts[8],
+                amazingProducts[9], amazingProducts[10], amazingProducts[11], amazingProducts[12],
+              ].map((product, index)=>(
+                <div key={`similar-${index}-${product.id}`} className="shrink-0 snap-start lg:flex lg:justify-center">
                   <ProductCard
-                    product={product}
+                    product={{...product,id:`similar-${index}-${product.id}`}}
                     isFavorite={recommendedFavorites.includes(product.id)}
                     onToggleFavorite={()=>setRecommendedFavorites((current)=>current.includes(product.id)?current.filter((id)=>id!==product.id):[...current,product.id])}
                     onQuickView={()=>{window.location.href=product.href;}}
