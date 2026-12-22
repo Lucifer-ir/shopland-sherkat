@@ -140,6 +140,7 @@ export function CategoryArchive({ slug }: { slug: string }) {
           <div className="shrink-0 border-t border-[#E9EDF1] bg-white p-4"><button type="button" onClick={()=>setFiltersOpen(false)} className="h-11 w-full rounded-full bg-[#1684C4] text-white">نمایش محصولات</button></div>
         </div>
       </div>}
+      <div className="h-12 lg:h-16" aria-hidden="true"/>
       <SiteFooter/>
       <style jsx global>{`@keyframes archiveRiseIn { from { opacity: 0; transform: translate3d(0, 18px, 0); } to { opacity: 1; transform: translate3d(0, 0, 0); } } .archive-product-enter { min-width: 0; animation: archiveRiseIn 520ms cubic-bezier(.2,.75,.25,1) both; } .archive-sortbar { animation: archiveRiseIn 320ms cubic-bezier(.2,.75,.25,1) both; } .archive-reveal { transform-origin: top; animation: archiveRiseIn 260ms cubic-bezier(.2,.75,.25,1) both; } @media (prefers-reduced-motion: reduce) { .archive-product-enter, .archive-reveal, .archive-sortbar { animation: none; } }`}</style>
     </main>
