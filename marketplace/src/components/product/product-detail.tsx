@@ -278,15 +278,15 @@ export function ProductDetail({ slug }: { slug: string }) {
                 <button type="button" dir="rtl" onClick={()=>setChatOpen(true)} className="mt-4 flex w-full items-center justify-end gap-2 text-left text-[11px] font-medium text-[#1684C4] transition-all duration-300 hover:gap-3" style={{fontFamily: '"DanaFaNum", sans-serif'}}>مشاهده همه نظرات <ArrowLeft size={14} className="shrink-0"/></button>
               </article>
               <a href="#recommended-products" className="group block overflow-hidden rounded-[16px] bg-[#202936] text-white transition-transform duration-300 hover:-translate-y-1 sm:rounded-[22px]">
-                <div className="relative min-h-[310px] overflow-hidden bg-[#202936] p-5 sm:min-h-[310px] sm:p-5">
-                  <div className="absolute inset-0 bg-[radial-gradient(circle_at_28%_70%,rgba(105,119,151,0.55),transparent_48%),linear-gradient(145deg,#303947,#171E2A)]"/>
-                  <div className="absolute bottom-0 left-0 z-[1] h-full w-[54%]">
-                    <Image src={assetPath("/images/home/herro/iphone_18.png")} alt="گوشی آیفون ۱۸" fill sizes="(max-width: 640px) 54vw, 285px" className="object-contain object-left-bottom transition-transform duration-700 group-hover:scale-[1.02]"/>
-                  </div>
-                  <div className="relative z-10 ml-auto w-[49%] max-w-[260px] text-right" dir="rtl">
+                <div className="relative flex min-h-[322px] flex-col overflow-hidden bg-[#202936] px-4 pt-5 sm:min-h-[310px] sm:px-5 sm:pt-5">
+                  <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_75%,rgba(105,119,151,0.55),transparent_48%),linear-gradient(145deg,#303947,#171E2A)]"/>
+                  <div className="relative z-10 w-full shrink-0 text-right" dir="rtl">
                     <p className="text-[12px] font-bold leading-[1.5] text-white" style={{fontFamily: '"DanaFaNum", sans-serif'}}>هر چیزی که دنبالش هستی، همین‌جاست!</p>
-                    <h2 className="mt-3 text-[32px] font-bold leading-[0.98] text-white" style={{fontFamily: '"KalamehFaNum", sans-serif'}}>خرید به روز ترین گوشی ها،</h2>
-                    <p className="mt-4 text-[16px] font-medium leading-[1.6] text-white/80" style={{fontFamily: '"DanaFaNum", sans-serif'}}>از جدیدترین محصولات دیجیتال تا لوازم خانه، پوشاک و سبک زندگی؛ هر چیزی که نیاز داری با چند کلیک پیدا کن.</p>
+                    <h2 className="mt-2 text-[32px] font-bold leading-[0.98] text-white" style={{fontFamily: '"KalamehFaNum", sans-serif'}}>خرید به روز ترین گوشی ها،</h2>
+                    <p className="mt-2 text-[16px] font-medium leading-[1.6] text-white/80" style={{fontFamily: '"DanaFaNum", sans-serif'}}>از جدیدترین محصولات دیجیتال تا لوازم خانه، پوشاک و سبک زندگی؛ هر چیزی که نیاز داری با چند کلیک پیدا کن.</p>
+                  </div>
+                  <div className="relative z-[1] mt-2 min-h-0 w-full flex-1">
+                    <Image src={assetPath("/images/home/herro/iphone_18.png")} alt="گوشی آیفون ۱۸" fill sizes="(max-width: 640px) 100vw, 285px" className="object-contain object-center-bottom transition-transform duration-700 group-hover:scale-[1.02]"/>
                   </div>
                 </div>
               </a>
