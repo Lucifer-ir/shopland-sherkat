@@ -213,13 +213,13 @@ export function ProductDetail({ slug }: { slug: string }) {
 
             <aside className="order-2 min-w-0 space-y-4 lg:order-2 lg:self-start">
               <article id="product-description" className="scroll-mt-28 rounded-[22px] bg-[#F4F6FA] p-4 sm:p-5">
-                <h2 className="text-right text-[15px] font-bold text-[#202833]">معرفی محصول</h2>
-                <p className="mt-3 text-justify text-[11px] leading-[2.15] text-[#77838D]">اندروید باکس شیائومی TV Box S 3rd Gen یک پخش‌کننده هوشمند چندرسانه‌ای با سیستم‌عامل Google TV است که امکان دسترسی به سرویس‌های پخش آنلاین، نصب برنامه‌ها و تماشای محتوای باکیفیت را فراهم می‌کند. طراحی جمع‌وجور، رابط کاربری ساده و پشتیبانی از وضوح تصویر 4K، آن را به گزینه‌ای کاربردی برای هوشمند کردن تلویزیون تبدیل می‌کند.</p>
-                <a href="#product-specifications" className="mt-4 inline-flex items-center gap-1 text-[10px] font-semibold text-[#1684C4] transition hover:gap-2">مشاهده مشخصات محصول <ChevronLeft size={13}/></a>
-                <div id="product-specifications" className="mt-5 scroll-mt-28">
-                  <h3 className="mb-3 text-right text-[14px] font-bold text-[#263746]">مشخصات محصول</h3>
-                  <div className="grid grid-cols-2 gap-2 text-[10px]">
-                    {[[ "برند","Xiaomi"],["سیستم‌عامل","Google TV"],["کیفیت تصویر","4K Ultra HD"],["پردازنده","Quad Core"],["حافظه داخلی","۳۲ گیگابایت"],["اتصالات","Wi‑Fi / Bluetooth"],["درگاه‌ها","HDMI / USB"],["نسخه","Global Version"]].map(([label,value])=><div key={label} className="flex min-h-[48px] items-center justify-between gap-2 rounded-xl bg-white px-3 py-2"><span className="text-[#89949E]">{label}</span><span className="text-left font-semibold text-[#35434F]" dir="auto">{value}</span></div>)}
+                <h2 className="text-right text-[18px] font-bold leading-none text-[#202833] sm:text-[20px]" style={{fontFamily: '"KalamehFaNum", sans-serif'}}>معرفی محصول</h2>
+                <p className="mt-4 text-right text-[14px] font-normal leading-[2] text-[#77838D]" style={{fontFamily: '"DanaFaNum", sans-serif'}}>اگر از تلویزیون‌تان فقط برای تماشای شبکه‌های معمولی استفاده می‌کنید، وقتشه تغییری اساسی بدید. با اندروید باکس شیائومی نسل سوم یا همون Xiaomi TV Box S 3rd Gen، می‌توانید تلویزیون‌ رو به یک مرکز پخش حرفه‌ای تبدیل کرد. یکی از ویژگی‌های برجسته این دستگاه، پشتیبانی از پخش تصویر 4K UHD با کیفیت خیره‌کننده‌ست. اگر اهل تماشای سریال هستید، تفاوت کیفیت رو فوراً احساس می‌کنید. این باکس از فناوری‌های Dolby Vision و HDR10+ هم پشتیبانی می‌کند که باعث می‌شود روشنایی، کنتراست و رنگ‌ها بهتر نمایش داده شوند.</p>
+                <a href="#product-specifications" className="mt-4 inline-flex items-center gap-1 text-[11px] font-semibold text-[#1684C4] transition hover:gap-2" style={{fontFamily: '"DanaFaNum", sans-serif'}}>مشاهده مشخصات محصول <ChevronLeft size={13}/></a>
+                <div id="product-specifications" className="mt-6 scroll-mt-28">
+                  <h3 className="mb-4 text-right text-[18px] font-bold leading-none text-[#263746] sm:text-[20px]" style={{fontFamily: '"KalamehFaNum", sans-serif'}}>مشخصات محصول</h3>
+                  <div className="grid grid-cols-2 gap-2 text-[14px]" style={{fontFamily: '"DanaFaNum", sans-serif'}}>
+                    {[[ "برند","Xiaomi"],["سیستم‌عامل","Google TV"],["کیفیت تصویر","4K Ultra HD"],["پردازنده","Quad Core"],["حافظه داخلی","۳۲ گیگابایت"],["اتصالات","Wi‑Fi / Bluetooth"],["درگاه‌ها","HDMI / USB"],["نسخه","Global Version"]].map(([label,value])=><div key={label} className="flex min-h-[52px] items-center justify-between gap-2 rounded-xl bg-white px-3 py-2"><span className="text-right text-[14px] font-medium text-[#89949E]" style={{fontFamily: '"DanaFaNum", sans-serif'}}>{label}</span><span className="text-left text-[14px] font-semibold text-[#35434F]" dir="auto">{value}</span></div>)}
                   </div>
                   <button type="button" onClick={()=>setReportOpen(true)} className="mt-3 text-[10px] text-[#89949E] transition hover:text-[#1684C4]">گزارش مغایرت در مشخصات</button>
                 </div>
