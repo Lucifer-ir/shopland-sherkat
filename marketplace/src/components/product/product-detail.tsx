@@ -131,7 +131,7 @@ export function ProductDetail({ slug }: { slug: string }) {
               </div>
             </div>
 
-            <div className="order-1 flex min-w-0 flex-col gap-[10px] lg:order-1 lg:grid lg:grid-cols-[108px_626px] lg:items-start lg:gap-3">
+            <div className="order-1 flex min-w-0 flex-col gap-[10px] lg:sticky lg:top-6 lg:order-1 lg:grid lg:grid-cols-[108px_626px] lg:self-start lg:items-start lg:gap-3">
               <div className="order-2 flex w-full flex-row gap-[10px] overflow-x-auto lg:order-1 lg:h-[546px] lg:w-[108px] lg:flex-col lg:justify-between lg:gap-0 lg:overflow-visible">
                 {productImages.map((src, index) => (
                   <button key={index} type="button" onClick={() => setActiveImage(index)} aria-label={`تصویر شماره ${index + 1}`} className={`relative h-[73.64px] w-[82.5px] min-w-[82.5px] overflow-hidden rounded-[24px] border bg-white p-[10px] transition lg:h-[96.4px] lg:w-[108px] lg:min-w-[108px] lg:px-6 lg:py-[10px] ${index === 3 ? "hidden lg:block" : "block"} ${activeImage === index ? "border-[#398BC5]" : "border-[#E8EBEF] hover:border-[#C7D7E3]"}`}>
