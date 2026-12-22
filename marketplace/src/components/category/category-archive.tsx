@@ -1,0 +1,121 @@
+"use client";
+
+import { useMemo, useState } from "react";
+import { SlidersHorizontal, ChevronDown, ChevronUp, Search, X, RotateCcw } from "lucide-react";
+import Link from "next/link";
+import { SiteHeader } from "@/components/layout/header/site-header";
+import { SiteFooter } from "@/components/layout/footer/site-footer";
+import { ProductCard, products } from "@/components/home/amazing-products";
+
+const brandOptions = [
+  { label: "شیائومی", en: "Xiaomi" },
+  { label: "سامسونگ", en: "Samsung" },
+  { label: "اپل", en: "Apple" },
+  { label: "اچ تی سی", en: "HTC" },
+];
+
+const categoryOptions = ["تلویزیون", "لپ‌تاپ", "کنسول بازی", "لوازم جانبی"];
+
+export function CategoryArchive({ slug }: { slug: string }) {
+  const [favoriteIds, setFavoriteIds] = useState<string[]>([]);
+  const [selectedBrands, setSelectedBrands] = useState<string[]>(["شیائومی"]);
+  const [selectedCategories, setSelectedCategories] = useState<string[]>([]);
+  const [minPrice, setMinPrice] = useState("");
+  const [maxPrice, setMaxPrice] = useState("");
+  const [query, setQuery] = useState("");
+  const [availableOnly, setAvailableOnly] = useState(true);
+  const [discountOnly, setDiscountOnly] = useState(true);
+  const [filtersOpen, setFiltersOpen] = useState(false);
+  const [expanded, setExpanded] = useState({ price: true, brand: true, color: false, category: false, seller: false });
+
+  const categoryTitle = slug === "digital" ? "کالای دیجیتال" : slug === "audio-visual" ? "صوتی و تصویری" : "محصولات";
+  const filteredProducts = useMemo(() => products.filter((product) => {
+    const brandMatch = selectedBrands.length === 0 || selectedBrands.some((brand) =>
+      brand === "شیائومی" ? product.category === "xiaomi" :
+      brand === "سامسونگ" ? product.category === "samsung" :
+      brand === "اپل" ? product.category === "iphone" : false
+    );
+    const categoryMatch = selectedCategories.length === 0 || selectedCategories.some((category) =>
+      category === "تلویزیون" ? product.id.includes("tv") :
+      category === "لپ‌تاپ" ? product.id.includes("laptop") :
+      category === "کنسول بازی" ? product.id.includes("ps5") : product.id.includes("adapter")
+    );
+    const searchMatch = !query.trim() || product.title.toLowerCase().includes(query.trim().toLowerCase());
+    const price = Number(product.price.replace(/[^0-9]/g, ""));
+    const min = Number(minPrice.replace(/[^0-9]/g, ""));
+    const max = Number(maxPrice.replace(/[^0-9]/g, ""));
+    const priceMatch = (!minPrice || price >= min) && (!maxPrice || price <= max);
+    const discountMatch = !discountOnly || Boolean(product.oldPrice);
+    return brandMatch && categoryMatch && searchMatch && priceMatch && discountMatch && (availableOnly || true);
+  }), [selectedBrands, selectedCategories, query, minPrice, maxPrice, discountOnly, availableOnly]);
+
+  const toggleBrand = (brand: string) => setSelectedBrands((current) => current.includes(brand) ? current.filter((item) => item !== brand) : [...current, brand]);
+  const toggleCategory = (category: string) => setSelectedCategories((current) => current.includes(category) ? current.filter((item) => item !== category) : [...current, category]);
+  const toggleSection = (key: keyof typeof expanded) => setExpanded((current) => ({ ...current, [key]: !current[key] }));
+
+  const Filters = () => (
+    <aside className="rounded-[22px] bg-[#F4F6FA] p-5" dir="rtl">
+      <div className="mb-5 flex items-center justify-between">
+        <h2 className="text-[18px] font-bold text-[#202833]" style={{fontFamily:'"KalamehFaNum",sans-serif'}}>فیلترها</h2>
+        <button type="button" onClick={() => {setSelectedBrands([]);setSelectedCategories([]);setMinPrice("");setMaxPrice("");setQuery("");setDiscountOnly(false);setAvailableOnly(false);}} className="inline-flex items-center gap-1 text-[11px] text-[#89949E] hover:text-[#1684C4]"><RotateCcw size={13}/>حذف همه</button>
+      </div>
+      <div className="border-b border-[#E5E9EE] pb-5">
+        <button type="button" onClick={()=>toggleSection("price")} className="flex w-full items-center justify-between text-[13px] font-bold text-[#303B46]"><span>محدوده قیمت</span>{expanded.price?<ChevronUp size={15}/>:<ChevronDown size={15}/>}</button>
+        {expanded.price && <div className="mt-4 space-y-3">
+          <label className="flex items-center gap-2 text-[11px] text-[#687681]"><span className="w-7">از</span><input value={minPrice} onChange={e=>setMinPrice(e.target.value)} inputMode="numeric" placeholder="حداقل قیمت" className="h-10 min-w-0 flex-1 rounded-full border border-[#E2E7EC] bg-white px-3 text-right outline-none focus:border-[#1684C4]"/><span>تومان</span></label>
+          <label className="flex items-center gap-2 text-[11px] text-[#687681]"><span className="w-7">تا</span><input value={maxPrice} onChange={e=>setMaxPrice(e.target.value)} inputMode="numeric" placeholder="حداکثر قیمت" className="h-10 min-w-0 flex-1 rounded-full border border-[#E2E7EC] bg-white px-3 text-right outline-none focus:border-[#1684C4]"/><span>تومان</span></label>
+          <button type="button" className="h-10 w-full rounded-full bg-[#1684C4] text-[12px] font-semibold text-white transition hover:bg-[#0F73AF]">اعمال فیلتر</button>
+        </div>}
+      </div>
+      <div className="border-b border-[#E5E9EE] py-5">
+        <button type="button" onClick={()=>toggleSection("brand")} className="flex w-full items-center justify-between text-[13px] font-bold text-[#303B46]"><span>برند</span>{expanded.brand?<ChevronUp size={15}/>:<ChevronDown size={15}/>}</button>
+        {expanded.brand && <><div className="relative mt-4"><Search size={15} className="absolute left-3 top-3 text-[#89949E]"/><input value={query} onChange={e=>setQuery(e.target.value)} placeholder="جست‌وجو در محصولات" className="h-10 w-full rounded-full border border-[#E2E7EC] bg-white px-4 pr-3 text-[11px] outline-none focus:border-[#1684C4]"/></div>
+          <div className="mt-3 space-y-3">{brandOptions.map((brand)=><label key={brand.label} className="flex cursor-pointer items-center justify-between gap-3 text-[12px]"><span className="text-[#89949E]" dir="ltr">{brand.en}</span><span className="flex items-center gap-2 text-[#303B46]"><input type="checkbox" checked={selectedBrands.includes(brand.label)} onChange={()=>toggleBrand(brand.label)} className="h-4 w-4 accent-[#1684C4]"/>{brand.label}</span></label>)}</div>
+        </>}
+      </div>
+      {(["color","category","seller"] as const).map((key,index)=><div key={key} className="border-b border-[#E5E9EE] py-4 last:border-0">
+        <button type="button" onClick={()=>toggleSection(key)} className="flex w-full items-center justify-between text-[13px] font-bold text-[#303B46]"><span>{["رنگ","دسته‌بندی","فروشنده"][index]}</span>{expanded[key]?<ChevronUp size={15}/>:<ChevronDown size={15}/>}</button>
+        {key==="category" && expanded.category && <div className="mt-3 space-y-3">{categoryOptions.map(item=><label key={item} className="flex items-center justify-between text-[12px] text-[#303B46]"><span>{item}</span><input type="checkbox" checked={selectedCategories.includes(item)} onChange={()=>toggleCategory(item)} className="h-4 w-4 accent-[#1684C4]"/></label>)}</div>}
+        {key==="color" && expanded.color && <div className="mt-3 flex gap-2"><button aria-label="مشکی" className="h-6 w-6 rounded-full border border-gray-300 bg-black"/><button aria-label="سفید" className="h-6 w-6 rounded-full border border-gray-300 bg-white"/><button aria-label="نقره‌ای" className="h-6 w-6 rounded-full border border-gray-300 bg-gray-300"/></div>}
+        {key==="seller" && expanded.seller && <p className="mt-3 text-[11px] text-[#89949E]">فروشندگان معتبر و منتخب</p>}
+      </div>)}
+      <label className="mt-3 flex items-center justify-between text-[12px] font-semibold text-[#303B46]"><span>فقط کالاهای موجود</span><input type="checkbox" checked={availableOnly} onChange={e=>setAvailableOnly(e.target.checked)} className="h-4 w-4 accent-[#1684C4]"/></label>
+      <label className="mt-4 flex items-center justify-between text-[12px] font-semibold text-[#303B46]"><span>تخفیف‌دارها</span><input type="checkbox" checked={discountOnly} onChange={e=>setDiscountOnly(e.target.checked)} className="h-4 w-4 accent-[#1684C4]"/></label>
+    </aside>
+  );
+
+  return (
+    <main dir="rtl" className="min-h-screen bg-white pb-12">
+      <SiteHeader/>
+      <div className="mx-auto w-full max-w-[1580px] px-4 pt-5 sm:px-6 lg:px-8">
+        <nav aria-label="مسیر صفحه" className="mb-5 flex items-center gap-3 overflow-hidden whitespace-nowrap text-[12px] text-[#929BA5]" style={{fontFamily:'"Dana",sans-serif'}}>
+          <Link href="/" className="transition-colors hover:text-[#398BC5]">خانه</Link><span className="h-3.5 w-px shrink-0 bg-[#D8DDE3]"/>
+          <Link href="/categories/digital/" className="transition-colors hover:text-[#398BC5]">کالای دیجیتال</Link><span className="h-3.5 w-px shrink-0 bg-[#D8DDE3]"/>
+          <span className="truncate font-semibold text-[#303B46]">{categoryTitle}</span>
+        </nav>
+        <div className="mb-4 flex items-center justify-between lg:hidden">
+          <h1 className="text-[18px] font-bold text-[#202833]" style={{fontFamily:'"KalamehFaNum",sans-serif'}}>{categoryTitle}</h1>
+          <button type="button" onClick={()=>setFiltersOpen(true)} className="inline-flex h-10 items-center gap-2 rounded-full border border-[#E2E7EC] px-4 text-[12px]"><SlidersHorizontal size={15}/>فیلترها</button>
+        </div>
+        <div className="grid grid-cols-1 items-start gap-5 lg:grid-cols-[minmax(0,1fr)_320px]">
+          <section className="min-w-0">
+            <div className="hidden lg:flex items-center justify-between pb-4"><h1 className="text-[20px] font-bold text-[#202833]" style={{fontFamily:'"KalamehFaNum",sans-serif'}}>{categoryTitle}</h1><span className="text-[11px] text-[#89949E]">{filteredProducts.length} کالا</span></div>
+            <div className="grid grid-cols-1 justify-items-center gap-4 sm:grid-cols-2 xl:grid-cols-3 xl:justify-items-start">
+              {filteredProducts.map((product,index)=><ProductCard key={product.id} product={product} isFavorite={favoriteIds.includes(product.id)} onToggleFavorite={()=>setFavoriteIds(current=>current.includes(product.id)?current.filter(id=>id!==product.id):[...current,product.id])} onQuickView={()=>{window.location.href=product.href;}}/>)}
+            </div>
+            {filteredProducts.length===0 && <div className="rounded-2xl bg-[#F4F6FA] p-10 text-center text-[13px] text-[#89949E]">محصولی با این فیلترها پیدا نشد.</div>}
+          </section>
+          <div className="hidden lg:block"><Filters/></div>
+        </div>
+      </div>
+      {filtersOpen && <div className="fixed inset-0 z-[100] flex items-end bg-black/40 sm:items-center sm:justify-center" onClick={()=>setFiltersOpen(false)}>
+        <div className="max-h-[85dvh] w-full overflow-y-auto rounded-t-[24px] bg-white p-4 sm:max-w-[420px] sm:rounded-[24px]" onClick={e=>e.stopPropagation()}>
+          <div className="mb-3 flex items-center justify-between"><h2 className="font-bold">فیلترها</h2><button onClick={()=>setFiltersOpen(false)} aria-label="بستن"><X size={20}/></button></div>
+          <Filters/>
+          <button type="button" onClick={()=>setFiltersOpen(false)} className="mt-3 h-11 w-full rounded-full bg-[#1684C4] text-white">نمایش محصولات</button>
+        </div>
+      </div>}
+      <SiteFooter/>
+    </main>
+  );
+}
