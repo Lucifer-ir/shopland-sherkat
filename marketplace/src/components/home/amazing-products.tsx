@@ -341,7 +341,7 @@ export function ProductCard({
   };
 
   return (
-    <article className="relative box-border flex h-[453px] w-[308px] min-w-[308px] shrink-0 snap-start flex-col rounded-[24px] bg-[#F3F5F7] p-2 sm:w-[302px] sm:min-w-[302px]" style={{ fontFamily: '"Dana", sans-serif' }}>
+    <article className={`relative box-border flex h-[453px] ${archiveCard ? "w-[304px] min-w-[304px]" : "w-[308px] min-w-[308px] sm:w-[302px] sm:min-w-[302px]"} shrink-0 snap-start flex-col rounded-[24px] bg-[#F3F5F7] p-2`} style={{ fontFamily: '"Dana", sans-serif' }}>
       <div className="relative h-[255px] shrink-0 overflow-hidden rounded-[20px] border-[1.22px] border-[#EAEAEA] bg-white p-2">
         <Link href={product.href} className="absolute inset-0">
           <Image
