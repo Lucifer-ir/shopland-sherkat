@@ -296,19 +296,19 @@ export function ProductDetail({ slug }: { slug: string }) {
           </section>
 
           <section id="recommended-products" className="mt-12 scroll-mt-28" dir="rtl">
-            <div className="mb-5 flex w-full items-center justify-between gap-3" dir="rtl">
+            <div className="mb-5 flex w-full flex-col items-stretch gap-3 sm:flex-row sm:items-center sm:justify-between" dir="rtl">
               <h2 className="shrink-0 text-right text-[18px] font-bold leading-none text-[#202833] sm:text-[20px]" style={{fontFamily: '"KalamehFaNum", sans-serif'}}>پیشنهادهای مشابه</h2>
-              <div className="flex min-w-0 items-center gap-2 sm:gap-3" dir="ltr">
-                <div className="min-w-0 text-left" dir="rtl">
-                  <p className="whitespace-nowrap text-[10px] font-bold leading-[1.2] text-[#303944] sm:text-[12px]" style={{fontFamily: '"DanaFaNum", sans-serif'}}>از ۱۵ فروشنده معتبر</p>
-                  <p className="mt-1 whitespace-nowrap text-[8px] font-normal leading-[1.2] text-[#9299A1] sm:text-[10px]" style={{fontFamily: '"DanaFaNum", sans-serif'}}>دسترسی به محصولات متنوع از فروشگاه‌های مختلف.</p>
-                </div>
-                <div className="flex shrink-0 items-center pl-1" dir="rtl" aria-label="بیش از ۱۵ فروشنده معتبر">
+              <div className="flex w-full items-center justify-start gap-2 sm:w-auto sm:gap-3" dir="rtl">
+                <div className="flex shrink-0 items-center pr-1" dir="rtl" aria-label="بیش از ۱۵ فروشنده معتبر">
                   <span className="relative z-50 flex h-7 w-7 items-center justify-center rounded-full border-2 border-white bg-white text-[8px] font-extrabold text-[#303944] shadow-[0_2px_8px_rgba(20,30,40,0.12)] sm:h-9 sm:w-9 sm:text-[9px]">+۱۰</span>
                   <span className="relative z-40 -mr-2 flex h-7 w-7 items-center justify-center rounded-full border-2 border-white bg-[#E8AD18] text-[11px] font-black text-white shadow-sm sm:h-9 sm:w-9 sm:text-[13px]">✦</span>
                   <span className="relative z-30 -mr-2 flex h-7 w-7 items-center justify-center rounded-full border-2 border-white bg-[#5652D9] text-[11px] font-black text-white shadow-sm sm:h-9 sm:w-9 sm:text-[13px]">◆</span>
                   <span className="relative z-20 -mr-2 flex h-7 w-7 items-center justify-center rounded-full border-2 border-white bg-[#D92B8A] text-[11px] font-black text-white shadow-sm sm:h-9 sm:w-9 sm:text-[13px]">⌁</span>
                   <span className="relative z-10 -mr-2 flex h-7 w-7 items-center justify-center rounded-full border-2 border-white bg-[#17191D] text-[11px] font-black text-white shadow-sm sm:h-9 sm:w-9 sm:text-[13px]">✦</span>
+                </div>
+                <div className="min-w-0 text-right" dir="rtl">
+                  <p className="whitespace-nowrap text-right text-[10px] font-bold leading-[1.2] text-[#303944] sm:text-[12px]" style={{fontFamily: '"DanaFaNum", sans-serif'}}>از ۱۵ فروشنده معتبر</p>
+                  <p className="mt-1 whitespace-nowrap text-right text-[8px] font-normal leading-[1.2] text-[#9299A1] sm:text-[10px]" style={{fontFamily: '"DanaFaNum", sans-serif'}}>دسترسی به محصولات متنوع از فروشگاه‌های مختلف.</p>
                 </div>
               </div>
             </div>
