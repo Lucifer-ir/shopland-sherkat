@@ -15,11 +15,11 @@ export function HomeCta() {
         className="group relative isolate flex h-[180px] w-full flex-col items-center justify-start overflow-visible rounded-[14px] px-3 pb-0 pt-[96px] text-white outline-none transition-[filter,transform] duration-300 hover:brightness-[1.04] focus-visible:ring-2 focus-visible:ring-[#398BC5] focus-visible:ring-offset-4 sm:h-auto sm:min-h-[124px] sm:flex-row sm:items-center sm:justify-start sm:overflow-visible sm:rounded-[18px] sm:px-7 sm:pb-7 sm:pt-5 md:h-[184px] md:min-h-[184px] md:rounded-[24px] md:px-10 md:py-6"
       >
         <span className="absolute inset-0 -z-10 rounded-[14px] bg-gradient-to-b from-[#1685C8] to-[#0875BD] sm:rounded-[18px] sm:bg-gradient-to-l sm:from-[#0875BD] sm:via-[#1685C8] sm:to-[#4B9DD1] md:rounded-[24px]" />
-        <div className="relative z-20 mx-auto flex w-full flex-col items-center text-center sm:ml-0 sm:mr-auto sm:w-[48%] sm:items-start sm:text-right">
-          <h2 className="text-center text-[20px] font-bold leading-[1] tracking-[0] sm:text-right sm:text-[30px]" style={{ fontFamily: '"KalamehFaNum", sans-serif' }}>
+        <div className="relative z-20 mx-auto flex w-full flex-col items-center text-center sm:ml-auto sm:mr-0 sm:w-[48%] sm:items-start sm:text-right">
+          <h2 className="text-center text-[20px] font-bold leading-[1.2] tracking-[0] sm:text-right sm:text-[30px]" style={{ fontFamily: '"KalamehFaNum", sans-serif' }}>
             خــــرید راحـــت، زنـــدگی خوشــــمزه‌تـــر!
           </h2>
-          <p className="mt-2 max-w-[420px] text-center text-[14px] font-semibold leading-[1] tracking-[0] text-white/90 sm:text-right sm:text-[16px] sm:leading-6" style={{ fontFamily: '"DanaFaNum", sans-serif' }}>
+          <p className="mt-3 max-w-[420px] text-center text-[14px] font-semibold leading-[1.5] tracking-[0] text-white/90 sm:mt-2 sm:text-right sm:text-[16px] sm:leading-6" style={{ fontFamily: '"DanaFaNum", sans-serif' }}>
             تازه‌ترین و متنوع‌ترین محصولات خوراکی رو با چند کلیک سفارش بده و درب خونه تحویل بگیر.
           </p>
         </div>
