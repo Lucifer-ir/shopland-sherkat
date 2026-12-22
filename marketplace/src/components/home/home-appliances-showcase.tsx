@@ -131,10 +131,11 @@ export function HomeAppliancesShowcase() {
               پرفروش‌ترین‌های لوازم خانه
             </span>
             <span
-              className="mt-2 text-right text-[14px] font-normal leading-none tracking-[0]"
+              className="mt-2 inline-flex items-center gap-1 text-right text-[14px] font-normal leading-none tracking-[0]"
               style={{ fontFamily: '"DanaFaNum", sans-serif' }}
             >
-              انتخاب‌های محبوب برای خانه‌ای زیباتر
+              مشاهده بیشتر
+              <ArrowLeft size={14} aria-hidden="true" />
             </span>
           </span>
         </Link>
