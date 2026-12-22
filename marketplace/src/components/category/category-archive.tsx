@@ -61,7 +61,7 @@ export function CategoryArchive({ slug }: { slug: string }) {
     const observer = new IntersectionObserver((entries) => {
       if (entries.some((entry) => entry.isIntersecting) && !loadingMore) {
         setLoadingMore(true);
-        window.setTimeout(() => { setVisibleCount((count) => Math.min(count + 6, filteredProducts.length)); setLoadingMore(false); }, 750);
+        window.setTimeout(() => { setVisibleCount((count) => Math.min(count + 6, filteredProducts.length)); setLoadingMore(false); }, 3000);
       }
     }, { rootMargin: "240px" });
     observer.observe(node);
@@ -77,7 +77,7 @@ export function CategoryArchive({ slug }: { slug: string }) {
       <div className="mb-6 flex items-center justify-start"><h2 className="text-[18px] font-bold text-[#202833]" style={{fontFamily:"KalamehFaNum,sans-serif"}}>فیلترها</h2></div>
       <div className="border-b border-[#E5E9EE] pb-5">
         <button type="button" onClick={()=>toggleSection("price")} className="flex w-full flex-row-reverse items-center justify-between text-[13px] font-bold text-[#303B46]"><span>محدوده قیمت</span>{expanded.price?<ChevronUp size={15}/>:<ChevronDown size={15}/>}</button>
-        {expanded.price && <div className="mt-4 space-y-3">
+        {expanded.price && <div className="archive-reveal mt-4 space-y-3">
           <label className="flex items-center gap-2 text-[11px] text-[#687681]"><span className="w-7">از</span><input value={minPrice} onChange={e=>setMinPrice(e.target.value)} inputMode="numeric" placeholder="حداقل قیمت" className="h-10 min-w-0 flex-1 rounded-full border border-[#E2E7EC] bg-white px-3 text-right outline-none focus:border-[#1684C4]"/><span>تومان</span></label>
           <label className="flex items-center gap-2 text-[11px] text-[#687681]"><span className="w-7">تا</span><input value={maxPrice} onChange={e=>setMaxPrice(e.target.value)} inputMode="numeric" placeholder="حداکثر قیمت" className="h-10 min-w-0 flex-1 rounded-full border border-[#E2E7EC] bg-white px-3 text-right outline-none focus:border-[#1684C4]"/><span>تومان</span></label>
           <div className="flex gap-2 pt-1"><button type="button" onClick={() => {setMinPrice("");setMaxPrice("");}} className="h-10 w-[30%] rounded-full border border-[#303B46] text-[12px] font-semibold">حذف</button><button type="button" className="h-10 flex-1 rounded-full bg-[#1684C4] text-[12px] font-semibold text-white">اعمال فیلتر</button></div>
@@ -85,15 +85,15 @@ export function CategoryArchive({ slug }: { slug: string }) {
       </div>
       <div className="border-b border-[#E5E9EE] py-5">
         <button type="button" onClick={()=>toggleSection("brand")} className="flex w-full items-center justify-between text-[13px] font-bold text-[#303B46]"><span>برند</span>{expanded.brand?<ChevronUp size={15}/>:<ChevronDown size={15}/>}</button>
-        {expanded.brand && <><div className="relative mt-4"><Search size={15} className="absolute left-3 top-3 text-[#89949E]"/><input value={query} onChange={e=>setQuery(e.target.value)} placeholder="جست‌وجو در محصولات" className="h-10 w-full rounded-full border border-[#E2E7EC] bg-white px-4 pr-3 text-[11px] outline-none focus:border-[#1684C4]"/></div>
-          <div className="mt-3 space-y-3">{brandOptions.map((brand)=><label key={brand.label} className="flex cursor-pointer flex-row-reverse items-center justify-between gap-3 text-[12px]"><span className="text-[#89949E]" dir="ltr">{brand.en}</span><span className="flex items-center gap-2 text-[#303B46]"><input type="checkbox" checked={selectedBrands.includes(brand.label)} onChange={()=>toggleBrand(brand.label)} className="h-4 w-4 accent-[#1684C4]"/>{brand.label}</span></label>)}</div>
+        {expanded.brand && <><div className="archive-reveal relative mt-4"><Search size={15} className="absolute left-3 top-3 text-[#89949E]"/><input value={query} onChange={e=>setQuery(e.target.value)} placeholder="جست‌وجو در محصولات" className="h-10 w-full rounded-full border border-[#E2E7EC] bg-white px-4 pr-3 text-[11px] outline-none focus:border-[#1684C4]"/></div>
+          <div className="archive-reveal mt-3 space-y-3">{brandOptions.map((brand)=><label key={brand.label} className="flex cursor-pointer flex-row-reverse items-center justify-between gap-3 text-[12px]"><span className="text-[#89949E]" dir="ltr">{brand.en}</span><span className="flex items-center gap-2 text-[#303B46]"><input type="checkbox" checked={selectedBrands.includes(brand.label)} onChange={()=>toggleBrand(brand.label)} className="h-4 w-4 accent-[#1684C4]"/>{brand.label}</span></label>)}</div>
         </>}
       </div>
       {(["color","category","seller"] as const).map((key,index)=><div key={key} className="border-b border-[#E5E9EE] py-4 last:border-0">
         <button type="button" onClick={()=>toggleSection(key)} className="flex w-full items-center justify-between text-[13px] font-bold text-[#303B46]"><span>{["رنگ","دسته‌بندی","فروشنده"][index]}</span>{expanded[key]?<ChevronUp size={15}/>:<ChevronDown size={15}/>}</button>
-        {key==="category" && expanded.category && <div className="mt-3 space-y-3">{categoryOptions.map(item=><label key={item} className="flex flex-row-reverse items-center justify-between text-[12px] text-[#303B46]"><span>{item}</span><input type="checkbox" checked={selectedCategories.includes(item)} onChange={()=>toggleCategory(item)} className="h-4 w-4 accent-[#1684C4]"/></label>)}</div>}
-        {key==="color" && expanded.color && <div className="mt-3 flex gap-2"><button aria-label="مشکی" className="h-6 w-6 rounded-full border border-gray-300 bg-black"/><button aria-label="سفید" className="h-6 w-6 rounded-full border border-gray-300 bg-white"/><button aria-label="نقره‌ای" className="h-6 w-6 rounded-full border border-gray-300 bg-gray-300"/></div>}
-        {key==="seller" && expanded.seller && <p className="mt-3 text-[11px] text-[#89949E]">فروشندگان معتبر و منتخب</p>}
+        {key==="category" && expanded.category && <div className="archive-reveal mt-3 space-y-3">{categoryOptions.map(item=><label key={item} className="flex flex-row-reverse items-center justify-between text-[12px] text-[#303B46]"><span>{item}</span><input type="checkbox" checked={selectedCategories.includes(item)} onChange={()=>toggleCategory(item)} className="h-4 w-4 accent-[#1684C4]"/></label>)}</div>}
+        {key==="color" && expanded.color && <div className="archive-reveal mt-3 flex gap-2"><button aria-label="مشکی" className="h-6 w-6 rounded-full border border-gray-300 bg-black"/><button aria-label="سفید" className="h-6 w-6 rounded-full border border-gray-300 bg-white"/><button aria-label="نقره‌ای" className="h-6 w-6 rounded-full border border-gray-300 bg-gray-300"/></div>}
+        {key==="seller" && expanded.seller && <p className="archive-reveal mt-3 text-[11px] text-[#89949E]">فروشندگان معتبر و منتخب</p>}
       </div>)}
       <label className="mt-3 flex items-center justify-between text-[12px] font-semibold text-[#303B46]"><span>فقط کالاهای موجود</span><input type="checkbox" checked={availableOnly} onChange={e=>setAvailableOnly(e.target.checked)} className="h-4 w-4 accent-[#1684C4]"/></label>
       <label className="mt-4 flex items-center justify-between text-[12px] font-semibold text-[#303B46]"><span>تخفیف‌دارها</span><input type="checkbox" checked={discountOnly} onChange={e=>setDiscountOnly(e.target.checked)} className="h-4 w-4 accent-[#1684C4]"/></label>
@@ -113,12 +113,12 @@ export function CategoryArchive({ slug }: { slug: string }) {
           <h1 className="text-[18px] font-bold text-[#202833]" style={{fontFamily:'"KalamehFaNum",sans-serif'}}>{categoryTitle}</h1>
           <button type="button" onClick={()=>setFiltersOpen(true)} className="inline-flex h-10 items-center gap-2 rounded-full border border-[#E2E7EC] px-4 text-[12px]"><SlidersHorizontal size={15}/>فیلترها</button>
         </div>
-        <div className="mt-8 grid grid-cols-1 items-start gap-5 lg:grid-cols-[320px_minmax(0,1fr)]">
+        <div className="mt-8 grid grid-cols-1 items-start gap-5 lg:grid-cols-[320px_944px] lg:justify-center">
           <div className="hidden lg:sticky lg:top-28 lg:col-start-1 lg:row-start-1 lg:block lg:self-start"><Filters/></div>
           <section className="order-2 min-w-0 lg:order-none lg:col-start-2 lg:row-start-1">
             <div className="hidden lg:flex items-center justify-between pb-4"><h1 className="text-[20px] font-bold text-[#202833]" style={{fontFamily:'"KalamehFaNum",sans-serif'}}>{categoryTitle}</h1><span className="text-[11px] text-[#89949E]">{filteredProducts.length} کالا</span></div>
-            <div className="grid grid-cols-1 justify-items-center gap-4 sm:grid-cols-2 2xl:grid-cols-3 2xl:justify-items-start">
-              {filteredProducts.slice(0, visibleCount).map((product)=><ProductCard key={product.id} product={product} archiveCard isFavorite={favoriteIds.includes(product.id)} onToggleFavorite={()=>setFavoriteIds(current=>current.includes(product.id)?current.filter(id=>id!==product.id):[...current,product.id])} onQuickView={()=>{window.location.href=product.href;}}/>)}
+            <div className="grid grid-cols-1 justify-items-center gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:justify-items-start">
+              {filteredProducts.slice(0, visibleCount).map((product,index)=><div key={product.id} className="archive-product-enter" style={{animationDelay: (index % 9) * 45 + "ms"}}><ProductCard product={product} archiveCard isFavorite={favoriteIds.includes(product.id)} onToggleFavorite={()=>setFavoriteIds(current=>current.includes(product.id)?current.filter(id=>id!==product.id):[...current,product.id])} onQuickView={()=>{window.location.href=product.href;}}/></div>)}
             </div>
             {visibleCount < filteredProducts.length && <div ref={loadMoreRef} className="flex min-h-16 items-center justify-center py-5 text-[#1684C4]" aria-live="polite">{loadingMore ? <LoaderCircle size={22} className="animate-spin"/> : <span className="h-2 w-2 animate-pulse rounded-full bg-[#1684C4]"/>}</div>}
             {filteredProducts.length > 0 && visibleCount >= filteredProducts.length && <p className="py-5 text-center text-[11px] text-[#9AA4AD]">همه محصولات نمایش داده شدند</p>}
@@ -134,6 +134,7 @@ export function CategoryArchive({ slug }: { slug: string }) {
         </div>
       </div>}
       <SiteFooter/>
+      <style jsx global>{`@keyframes archiveRiseIn { from { opacity: 0; transform: translate3d(0, 18px, 0); } to { opacity: 1; transform: translate3d(0, 0, 0); } } .archive-product-enter { min-width: 0; animation: archiveRiseIn 520ms cubic-bezier(.2,.75,.25,1) both; } .archive-reveal { transform-origin: top; animation: archiveRiseIn 260ms cubic-bezier(.2,.75,.25,1) both; } @media (prefers-reduced-motion: reduce) { .archive-product-enter, .archive-reveal { animation: none; } }`}</style>
     </main>
   );
 }
