@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowLeft, Check, ChevronLeft, Heart, MessageCircle, Minus, Plus, Search, Share2, ShieldCheck, ShoppingCart, Truck } from "lucide-react";
+import { ArrowLeft, Check, ChevronLeft, Copy, Heart, MessageCircle, Minus, Plus, Scale, Share2, ShieldCheck, ShoppingCart, Truck } from "lucide-react";
 import { SiteHeader } from "@/components/layout/header/site-header";
 import { SiteFooter } from "@/components/layout/footer/site-footer";
 import { assetPath } from "@/lib/asset-path";
@@ -22,6 +22,9 @@ export function ProductDetail({ slug }: { slug: string }) {
   const [selectedColor, setSelectedColor] = useState("مشکی");
   const [galleryOpen, setGalleryOpen] = useState(false);
   const [zoomOpen, setZoomOpen] = useState(false);
+  const [shareOpen, setShareOpen] = useState(false);
+  const [copied, setCopied] = useState(false);
+  const [compare, setCompare] = useState(false);
 
   return (
     <>
@@ -140,9 +143,9 @@ export function ProductDetail({ slug }: { slug: string }) {
                     <Image src={assetPath(src)} alt="" fill sizes="(max-width: 1024px) 82px, 108px" className="object-contain p-[10px] lg:px-6 lg:py-[10px]" />
                   </button>
                 ))}
-                <button type="button" onClick={() => setGalleryOpen(true)} aria-label="مشاهده همه تصاویر محصول" className="relative flex h-[73.64px] w-[82.5px] min-w-[82.5px] flex-col items-center overflow-hidden rounded-[24px] border border-[#E8EBEF] bg-white pt-3 text-center transition hover:border-[#398BC5] lg:h-[96.4px] lg:w-[108px] lg:min-w-[108px] lg:pt-3">
+                <button type="button" onClick={() => setGalleryOpen(true)} aria-label="مشاهده همه تصاویر محصول" className="group relative flex h-[73.64px] w-[82.5px] min-w-[82.5px] flex-col items-center overflow-hidden rounded-[24px] border border-[#E8EBEF] bg-gradient-to-b from-white to-[#F7FBFE] pt-3 text-center shadow-[0_2px_8px_rgba(30,65,90,0.05)] transition-all duration-300 hover:-translate-y-1 hover:border-[#8CC8E8] hover:shadow-[0_8px_20px_rgba(22,132,196,0.12)] lg:h-[96.4px] lg:w-[108px] lg:min-w-[108px] lg:pt-3">
                   <span className="z-10 whitespace-nowrap text-[10px] font-bold leading-none text-[#929BA5] lg:text-[16px]" style={{ fontFamily: '"DanaFaNum", sans-serif' }}>مشاهده بیشتر</span>
-                  <span className="absolute left-1/2 top-[38px] -translate-x-1/2 whitespace-nowrap text-[39.55px] font-extrabold leading-none text-[#C7C9CC] lg:top-[48px] lg:text-[52.61px]" style={{ fontFamily: '"DanaFaNum", sans-serif' }}>+۲۰</span>
+                  <span className="absolute left-1/2 top-[38px] -translate-x-1/2 whitespace-nowrap text-[39.55px] font-extrabold leading-none text-[#D7EAF5] transition-transform duration-500 group-hover:-translate-y-2 lg:top-[48px] lg:text-[52.61px]" style={{ fontFamily: '"DanaFaNum", sans-serif' }}>+۲۰</span>
                 </button>
               </div>
               <div className="relative order-1 mx-auto flex h-[308.76px] w-full max-w-[354px] items-center justify-center overflow-hidden rounded-[24px] bg-white p-6 lg:order-2 lg:mx-0 lg:h-[546px] lg:w-[626px] lg:max-w-none">
@@ -150,10 +153,10 @@ export function ProductDetail({ slug }: { slug: string }) {
                 <div className="pointer-events-none absolute inset-x-0 bottom-0 z-[1] h-[88px] bg-[linear-gradient(to_bottom,transparent_0%,rgba(0,0,0,0.08)_24%,rgba(0,0,0,0.38)_62%,rgba(0,0,0,0.78)_100%)]" />
                 <div className="absolute left-4 top-4 z-10 flex items-center gap-2" dir="ltr">
                   <button type="button" onClick={() => setFavorite(!favorite)} aria-label="افزودن به علاقه‌مندی‌ها" className="flex h-8 w-8 items-center justify-center rounded-full bg-white/90 text-[#687783] shadow-sm backdrop-blur"><Heart size={15} fill={favorite ? "currentColor" : "none"} /></button>
-                  <button type="button" onClick={() => setZoomOpen(true)} aria-label="بزرگ‌نمایی تصویر" className="flex h-8 w-8 items-center justify-center rounded-full bg-white/90 text-[#687783] shadow-sm backdrop-blur"><Search size={15} /></button>
-                  <button type="button" onClick={async () => { const url = window.location.href; if (navigator.share) await navigator.share({ title: "محصول", url }); else if (navigator.clipboard) await navigator.clipboard.writeText(url); }} aria-label="اشتراک‌گذاری" className="flex h-8 w-8 items-center justify-center rounded-full bg-white/90 text-[#687783] shadow-sm backdrop-blur"><Share2 size={15} /></button>
+                  <button type="button" onClick={() => setCompare((value) => !value)} aria-pressed={compare} aria-label="مقایسه محصول" className="flex h-8 w-8 items-center justify-center rounded-full bg-white/90 text-[#687783] shadow-sm backdrop-blur transition-all duration-300 hover:-translate-y-0.5"><Scale size={15} /></button>
+                  <button type="button" onClick={() => setShareOpen((value) => !value)} aria-expanded={shareOpen} aria-label="اشتراک‌گذاری" className="flex h-8 w-8 items-center justify-center rounded-full bg-white/90 text-[#687783] shadow-sm backdrop-blur transition-all duration-300 hover:-translate-y-0.5"><Share2 size={15} /></button>
                 </div>
-                <div className="absolute bottom-5 left-1/2 z-10 flex h-5 w-[116px] -translate-x-1/2 items-center justify-between gap-6 text-white" dir="ltr">
+                {shareOpen && (\n                  <div dir="rtl" className="absolute left-4 top-14 z-30 w-[220px] rounded-2xl border border-[#E8EDF1] bg-white p-3 text-right shadow-[0_14px_40px_rgba(25,42,58,0.18)]">\n                    <p className="mb-2 text-[12px] font-bold text-[#263746]">اشتراک‌گذاری محصول</p>\n                    <button type="button" onClick={async () => { try { await navigator.clipboard.writeText(window.location.href); setCopied(true); window.setTimeout(() => setCopied(false), 1800); } catch {} }} className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#1684C4] px-3 py-2.5 text-[11px] font-semibold text-white transition hover:bg-[#0F73AF]">{copied ? <Check size={14} /> : <Copy size={14} />}{copied ? "لینک کپی شد" : "کپی لینک محصول"}</button>\n                    <button type="button" onClick={async () => { if (navigator.share) await navigator.share({ title: "تلویزیون LED هوشمند دوو مدل ۵۵ اینچ", url: window.location.href }); else { await navigator.clipboard.writeText(window.location.href); setCopied(true); } setShareOpen(false); }} className="mt-2 w-full rounded-xl bg-[#F2F5F7] px-3 py-2.5 text-[11px] font-semibold text-[#53616D] transition hover:bg-[#E8EDF1]">اشتراک‌گذاری با برنامه‌ها</button>\n                  </div>\n                )}\n                <div className="absolute bottom-5 left-1/2 z-10 flex h-5 w-[116px] -translate-x-1/2 items-center justify-between gap-6 text-white" dir="ltr">
                   <button type="button" onClick={() => setActiveImage((value) => (value + productImages.length - 1) % productImages.length)} aria-label="تصویر قبلی" className="flex h-10 w-10 items-center justify-center"><ChevronLeft size={18} strokeWidth={2.5} /></button>
                   <span className="whitespace-nowrap text-[14px] font-normal leading-none tracking-[0] text-right text-white" style={{ fontFamily: '"DanaFaNum", sans-serif' }}>{activeImage + 1} / {productImages.length}</span>
                   <button type="button" onClick={() => setActiveImage((value) => (value + 1) % productImages.length)} aria-label="تصویر بعدی" className="flex h-10 w-10 items-center justify-center"><ChevronLeft size={18} strokeWidth={2.5} className="rotate-180" /></button>
