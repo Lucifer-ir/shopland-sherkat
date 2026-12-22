@@ -1,0 +1,158 @@
+"use client";
+
+import { useState } from "react";
+import Image from "next/image";
+import Link from "next/link";
+import { ArrowLeft, Check, ChevronLeft, Heart, MessageCircle, Minus, Plus, Share2, ShieldCheck, ShoppingCart, Truck } from "lucide-react";
+import { SiteHeader } from "@/components/layout/header/site-header";
+import { SiteFooter } from "@/components/layout/footer/site-footer";
+import { assetPath } from "@/lib/asset-path";
+
+const productImages = [
+  "/images/home/amazing_product/tv.png",
+  "/images/home/amazing_product/tv.png",
+  "/images/home/amazing_product/tv.png",
+  "/images/home/amazing_product/tv.png",
+];
+
+export function ProductDetail({ slug }: { slug: string }) {
+  const [activeImage, setActiveImage] = useState(0);
+  const [quantity, setQuantity] = useState(1);
+  const [favorite, setFavorite] = useState(false);
+  const [selectedColor, setSelectedColor] = useState("مشکی");
+
+  return (
+    <>
+      <SiteHeader />
+      <main dir="rtl" className="min-h-screen bg-white pb-12">
+        <div className="mx-auto w-full max-w-[1580px] px-4 pt-5 sm:px-6 lg:px-8">
+          <nav aria-label="مسیر صفحه" className="mb-4 flex items-center gap-2 overflow-hidden whitespace-nowrap text-[12px] text-[#929BA5]" style={{ fontFamily: '"Dana", sans-serif' }}>
+            <Link href="/" className="transition-colors hover:text-[#398BC5]">خانه</Link>
+            <ChevronLeft size={13} />
+            <Link href="/categories/digital" className="transition-colors hover:text-[#398BC5]">کالای دیجیتال</Link>
+            <ChevronLeft size={13} />
+            <Link href="/categories/digital" className="transition-colors hover:text-[#398BC5]">صوتی و تصویری</Link>
+            <ChevronLeft size={13} />
+            <span className="truncate font-semibold text-[#303B46]">تلویزیون هوشمند دوو مدل ۵۵ اینچ</span>
+          </nav>
+
+          <section className="grid grid-cols-1 gap-5 rounded-[24px] bg-[#F4F6FA] p-4 lg:grid-cols-[minmax(0,0.82fr)_minmax(0,1.45fr)] lg:gap-6 lg:p-5 xl:p-6">
+            <div className="order-2 min-w-0 lg:order-1">
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="inline-flex items-center gap-1 rounded-lg bg-[#E7F2FA] px-3 py-1.5 text-[11px] font-semibold text-[#287FB5]">
+                  <Check size={13} /> پیشنهاد ویژه فروشگاه
+                </span>
+                <span className="rounded-lg bg-[#6B35C8] px-3 py-1.5 text-[11px] font-semibold text-white">محبوب کاربران</span>
+              </div>
+
+              <div className="mt-4 flex items-start justify-between gap-3">
+                <div className="min-w-0">
+                  <div className="mb-2 flex items-center gap-2 text-[12px] font-semibold text-[#303B46]">
+                    <span className="flex h-6 w-6 items-center justify-center rounded-md bg-[#F28A24] text-[12px] font-black text-white">D</span>
+                    فروشگاه دیجیتال پلاس
+                  </div>
+                  <h1 className="text-right text-[22px] font-bold leading-[1.7] text-[#202833]" style={{ fontFamily: '"KalamehFaNum", sans-serif' }}>
+                    تلویزیون LED هوشمند دوو مدل ۵۵ اینچ
+                  </h1>
+                  <p className="mt-1 text-[11px] text-[#8B949D]">Daewoo Smart LED TV 55 inch</p>
+                </div>
+                <div className="flex shrink-0 items-center gap-2">
+                  <button type="button" onClick={() => setFavorite(!favorite)} aria-label="افزودن به علاقه‌مندی‌ها" className={`flex h-9 w-9 items-center justify-center rounded-full bg-white shadow-sm transition ${favorite ? "text-rose-500" : "text-[#77818B]"}`}>
+                    <Heart size={17} fill={favorite ? "currentColor" : "none"} />
+                  </button>
+                  <button type="button" aria-label="اشتراک‌گذاری" className="flex h-9 w-9 items-center justify-center rounded-full bg-white text-[#77818B] shadow-sm">
+                    <Share2 size={16} />
+                  </button>
+                </div>
+              </div>
+
+              <div className="mt-5 inline-flex items-center gap-2 rounded-lg bg-[#287C3D] px-3 py-2 text-[11px] font-semibold text-white">
+                <ShieldCheck size={14} /> ۵ سال ضمانت
+              </div>
+
+              <div className="mt-5 border-t border-[#E4E8EE] pt-4">
+                <p className="mb-3 text-[12px] font-semibold text-[#59636E]">انتخاب رنگ:</p>
+                <div className="flex items-center gap-2">
+                  {["مشکی", "سفید"].map((color) => (
+                    <button key={color} type="button" onClick={() => setSelectedColor(color)} className={`flex h-10 min-w-[92px] items-center justify-center gap-2 rounded-xl border bg-white px-3 text-[12px] transition ${selectedColor === color ? "border-[#287FB5] text-[#263746] ring-1 ring-[#287FB5]" : "border-[#E5E9ED] text-[#7C8791]"}`}>
+                      <span className={`h-4 w-4 rounded-full border border-black/10 ${color === "مشکی" ? "bg-[#202124]" : "bg-white"}`} />
+                      {color}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              <div className="mt-4 flex items-center justify-between text-[12px] text-[#4D5964]">
+                <span>فروشنده‌های دیگر</span>
+                <button type="button" className="inline-flex items-center gap-1 font-semibold text-[#303B46]">۱۲ فروشنده دیگر <ChevronLeft size={14} /></button>
+              </div>
+
+              <div className="mt-5 flex items-end justify-between border-t border-[#E4E8EE] pt-4">
+                <span className="text-[11px] text-[#929BA5]">بهترین قیمت</span>
+                <div className="text-left">
+                  <p className="text-[12px] text-[#A5ADB5] line-through">۲۲۰٬۰۰۰٬۰۰۰</p>
+                  <p className="text-[24px] font-bold tabular-nums text-[#202833]" style={{ fontFamily: '"Dana", sans-serif' }}>۲۰۰٬۹۴۹٬۰۰۰ <span className="text-[11px] font-normal text-[#7E8993]">تومان</span></p>
+                </div>
+              </div>
+
+              <div className="mt-4 flex items-center gap-3">
+                <div className="flex h-11 items-center gap-3 rounded-xl border border-[#E1E6EB] bg-white px-3">
+                  <button type="button" onClick={() => setQuantity((value) => value + 1)} aria-label="افزایش تعداد" className="text-[#398BC5]"><Plus size={15} /></button>
+                  <span className="min-w-4 text-center text-[13px] font-semibold tabular-nums">{quantity}</span>
+                  <button type="button" onClick={() => setQuantity((value) => Math.max(1, value - 1))} aria-label="کاهش تعداد" className="text-[#7C8791]"><Minus size={15} /></button>
+                </div>
+                <button type="button" className="flex h-11 flex-1 items-center justify-center gap-2 rounded-xl bg-[#1684C4] px-4 text-[13px] font-semibold text-white shadow-[0_5px_14px_rgba(22,132,196,0.18)] transition hover:bg-[#0F73AF]">
+                  <ShoppingCart size={17} /> افزودن به سبد خرید
+                </button>
+              </div>
+
+              <div className="mt-4 rounded-xl border border-[#B7DFF5] bg-[#EAF6FD] p-3">
+                <div className="flex items-center justify-between gap-3">
+                  <div>
+                    <p className="text-[12px] font-bold text-[#263746]">امکان پرداخت اقساطی اسنپ‌پی</p>
+                    <p className="mt-1 text-[10px] text-[#6E7E8B]">۴ قسط ماهانه، بدون سود و کارمزد</p>
+                  </div>
+                  <span className="rounded-lg bg-[#1684C4] px-2 py-1 text-[11px] font-black text-white">Snapp! Pay</span>
+                </div>
+              </div>
+
+              <div className="mt-4 space-y-3 rounded-xl bg-white/70 p-3">
+                <div className="flex items-center gap-2 text-[11px] text-[#52616D]">
+                  <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#E7F6EF] text-[#159B70]"><Check size={13} /></span>
+                  قیمت این محصول به‌روز شده است
+                </div>
+                <div className="flex items-center gap-2 text-[11px] text-[#52616D]">
+                  <Truck size={16} className="text-[#398BC5]" /> ارسال رایگان برای خریدهای بالای ۵۰۰ هزار تومان
+                </div>
+                <p className="rounded-lg bg-[#F0F3F6] p-3 text-[10px] leading-6 text-[#89939D]">
+                  درخواست مرجوعی کالا تا ۷ روز پس از دریافت، مطابق با شرایط فروشگاه امکان‌پذیر است. مشخصات و اطلاعات محصول به‌زودی تکمیل می‌شود.
+                </p>
+                <button type="button" className="flex items-center gap-2 text-[10px] text-[#7F8992]"><MessageCircle size={14} /> گزارش مشخصات کالا یا موارد فنی</button>
+              </div>
+            </div>
+
+            <div className="order-1 grid min-w-0 grid-cols-[76px_minmax(0,1fr)] gap-3 lg:order-2 lg:grid-cols-[76px_minmax(0,1fr)]">
+              <div className="flex flex-col gap-3">
+                {productImages.map((src, index) => (
+                  <button key={index} type="button" onClick={() => setActiveImage(index)} aria-label={`تصویر شماره ${index + 1}`} className={`relative aspect-square w-full overflow-hidden rounded-[16px] border bg-white transition ${activeImage === index ? "border-[#398BC5] ring-1 ring-[#398BC5]" : "border-transparent hover:border-[#C7D7E3]"}`}>
+                    <Image src={assetPath(src)} alt="" fill sizes="76px" className="object-contain p-1" />
+                  </button>
+                ))}
+                <div className="flex aspect-square items-center justify-center rounded-[16px] bg-white text-[10px] text-[#929BA5]">+۲۰ تصویر</div>
+              </div>
+              <div className="relative flex min-h-[430px] items-center justify-center overflow-hidden rounded-[20px] bg-white lg:min-h-[560px]">
+                <Image src={assetPath(productImages[activeImage])} alt="تلویزیون LED هوشمند دوو مدل ۵۵ اینچ" fill priority sizes="(max-width: 1024px) 100vw, 760px" className="object-contain p-8 lg:p-12" />
+                <div className="absolute bottom-4 left-1/2 flex -translate-x-1/2 items-center gap-5 rounded-full bg-[#202833]/65 px-4 py-2 text-[10px] text-white backdrop-blur">
+                  <button type="button" onClick={() => setActiveImage((value) => (value + productImages.length - 1) % productImages.length)} aria-label="تصویر قبلی"><ArrowLeft size={14} /></button>
+                  <span>{activeImage + 1} / {productImages.length}</span>
+                  <button type="button" onClick={() => setActiveImage((value) => (value + 1) % productImages.length)} aria-label="تصویر بعدی"><ArrowLeft size={14} className="rotate-180" /></button>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+      </main>
+      <SiteFooter />
+    </>
+  );
+}
