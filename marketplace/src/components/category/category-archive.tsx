@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import { SlidersHorizontal, ChevronDown, ChevronUp, Search, X, LoaderCircle } from "lucide-react";
+import { SlidersHorizontal, ChevronDown, ChevronUp, Search, X } from "lucide-react";
 import Link from "next/link";
 import { SiteHeader } from "@/components/layout/header/site-header";
 import { SiteFooter } from "@/components/layout/footer/site-footer";
