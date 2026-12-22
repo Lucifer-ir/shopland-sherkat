@@ -128,14 +128,14 @@ export function FashionShowcase() {
           <span className="absolute right-4 top-4 z-10 flex max-w-[72%] flex-col text-right sm:right-6 sm:top-6">
             <span
               id="fashion-showcase-title"
-              className="text-[20px] font-bold leading-none tracking-[0] sm:text-[24px]"
+              className="text-[20px] font-bold leading-[2] tracking-[0] sm:text-[24px]"
               style={{ fontFamily: '"KalamehFaNum", sans-serif' }}
             >
               <span className="block">پرفروش‌ترین‌های</span>
               <span className="block">مـــد و پـــوشـــاک</span>
             </span>
             <span
-              className="mt-2 text-center text-[14px] font-normal leading-none tracking-[0]"
+              className="mt-2 text-right text-[14px] font-normal leading-none tracking-[0]"
               style={{ fontFamily: '"DanaFaNum", sans-serif' }}
             >
               مشاهده و خرید
