@@ -161,7 +161,7 @@ export function ProductDetail({ slug }: { slug: string }) {
                         <span className="text-[12px] font-normal leading-none text-[#202833]">تهران</span>
                       </div>
                     </div>
-                    <div className="flex w-fit max-w-full flex-wrap items-center justify-start gap-2 sm:ml-auto sm:max-w-[70%] sm:flex-nowrap sm:gap-2" dir="rtl">
+                    <div className="flex w-fit max-w-full flex-wrap items-center justify-start gap-2 sm:mr-auto sm:max-w-[70%] sm:flex-nowrap sm:gap-2" dir="rtl">
                       {seller.tags.filter((tag)=>!tag.includes("ضمانت")&&!tag.includes("ارسال")).map((tag)=><span key={tag} className={`inline-flex w-fit flex-none items-center justify-center whitespace-nowrap rounded-[8px] px-2 py-2 text-[12px] font-semibold leading-none text-white ${tag.includes("محبوب")?"bg-[#6B35C8]":"bg-[#087A91]"}`} style={{fontFamily: '"DanaFaNum", sans-serif'}}>{tag}</span>)}
                       <span className="inline-flex w-fit flex-none items-center justify-center whitespace-nowrap rounded-[8px] bg-[#087A91] px-2 py-2 text-[12px] font-semibold leading-none text-white" style={{fontFamily: '"DanaFaNum", sans-serif'}}>ضمانت از طرف فروشگاه</span>
                       {seller.best&&<span className="inline-flex w-fit flex-none items-center justify-center whitespace-nowrap rounded-[8px] bg-[#477C27] px-2 py-2 text-[12px] font-semibold leading-none text-white" style={{fontFamily: '"DanaFaNum", sans-serif'}}>۵ سال عضویت</span>}
@@ -177,7 +177,7 @@ export function ProductDetail({ slug }: { slug: string }) {
                     <div className="flex items-center gap-3" dir="ltr">
                       <button type="button" onClick={()=>setChatOpen(true)} aria-label="گفت‌وگو با فروشنده" className="flex h-12 w-[68px] shrink-0 items-center justify-center rounded-full bg-[#F3F6F8] text-[#263746] transition-all duration-300 hover:bg-[#E5F2FA] hover:text-[#1684C4]"><MessageCircle size={17}/></button>
                       {((sellerCartQuantities[seller.id] ?? 0) > 0) ? (
-                        <div className="flex h-11 w-[112px] items-center justify-between rounded-[4px] border border-[#1684C4] bg-white px-1 text-[#1684C4]" dir="rtl">
+                        <div className="flex h-11 w-[112px] items-center justify-between rounded-full border border-[#1684C4] bg-white px-1 text-[#1684C4]" dir="rtl">
                           <button type="button" onClick={()=>updateSellerCart(seller,(sellerCartQuantities[seller.id] ?? 1)+1)} className="flex h-full w-8 items-center justify-center transition-colors hover:bg-[#EAF5FB]"><Plus size={19}/></button>
                           <span className="text-[18px] font-medium tabular-nums" style={{fontFamily: '"DanaFaNum",sans-serif'}}>{sellerCartQuantities[seller.id]}</span>
                           <button type="button" onClick={()=>updateSellerCart(seller,Math.max(0,(sellerCartQuantities[seller.id] ?? 1)-1))} className="flex h-full w-8 items-center justify-center transition-colors hover:bg-[#EAF5FB]">{sellerCartQuantities[seller.id]===1?<Trash2 size={21}/>:<Minus size={21}/>}</button>
@@ -192,10 +192,10 @@ export function ProductDetail({ slug }: { slug: string }) {
                     <div className="flex items-center gap-3" dir="ltr">
                       <button type="button" onClick={()=>setChatOpen(true)} aria-label="گفت‌وگو با فروشنده" className="flex h-12 w-[68px] shrink-0 items-center justify-center rounded-full bg-[#F3F6F8] text-[#263746] transition-all duration-300 hover:bg-[#E5F2FA]"><MessageCircle size={17}/></button>
                       {((sellerCartQuantities[seller.id] ?? 0) > 0) ? (
-                        <div className="flex h-12 min-w-0 flex-1 items-center justify-between rounded-full border-2 border-[#E1E1E1] bg-white px-3 text-[#E9163D]">
-                          <button type="button" onClick={()=>updateSellerCart(seller,(sellerCartQuantities[seller.id] ?? 1)+1)} disabled={!!sellerCartLoading[seller.id]} className="flex h-full w-10 items-center justify-center disabled:opacity-60"><Plus size={20}/></button>
+                        <div className="flex h-12 w-[112px] flex-none items-center justify-between rounded-full border border-[#1684C4] bg-white px-1 text-[#1684C4]">
+                          <button type="button" onClick={()=>updateSellerCart(seller,(sellerCartQuantities[seller.id] ?? 1)+1)} disabled={!!sellerCartLoading[seller.id]} className="flex h-full w-8 items-center justify-center transition-colors hover:bg-[#EAF5FB]"><Plus size={19}/></button>
                           <span className="text-[18px] font-medium tabular-nums" style={{fontFamily: '"DanaFaNum",sans-serif'}}>{sellerCartQuantities[seller.id]}</span>
-                          <button type="button" onClick={()=>updateSellerCart(seller,Math.max(0,(sellerCartQuantities[seller.id] ?? 1)-1))} disabled={!!sellerCartLoading[seller.id]} className="flex h-full w-10 items-center justify-center disabled:opacity-60">{sellerCartQuantities[seller.id]===1?<Trash2 size={22}/>:<Minus size={22}/>}</button>
+                          <button type="button" onClick={()=>updateSellerCart(seller,Math.max(0,(sellerCartQuantities[seller.id] ?? 1)-1))} disabled={!!sellerCartLoading[seller.id]} className="flex h-full w-8 items-center justify-center transition-colors hover:bg-[#EAF5FB]">{sellerCartQuantities[seller.id]===1?<Trash2 size={21}/>:<Minus size={21}/>}</button>
                         </div>
                       ) : (
                         <button type="button" onClick={()=>updateSellerCart(seller,1,true)} disabled={!!sellerCartLoading[seller.id]} className="flex h-12 min-w-0 flex-1 items-center justify-center gap-2 rounded-full bg-[#1684C4] px-4 text-[14px] font-semibold text-white transition-all duration-300 hover:bg-[#0F73AF] disabled:opacity-70">{sellerCartLoading[seller.id]?<LoaderCircle size={17} className="animate-spin"/>:<>افزودن به سبد خرید <ShoppingCart size={16}/></>}</button>
