@@ -126,8 +126,20 @@ export function FashionShowcase() {
           </div>
           <span className="absolute inset-0 bg-gradient-to-t from-black/25 via-transparent to-black/10" />
           <span className="absolute right-4 top-4 z-10 flex max-w-[72%] flex-col text-right sm:right-6 sm:top-6">
-            <span className="text-[13px] font-extrabold leading-6 sm:text-[17px] sm:leading-7">پرفروش‌ترین‌های مد و پوشاک</span>
-            <span className="mt-1 text-[9px] leading-5 text-white/90 sm:text-[11px]">انتخاب‌های محبوب را با بهترین قیمت ببینید</span>
+            <span
+              id="fashion-showcase-title"
+              className="text-[20px] font-bold leading-none tracking-[0] sm:text-[24px]"
+              style={{ fontFamily: '"KalamehFaNum", sans-serif' }}
+            >
+              <span className="block">پرفروش‌ترین‌های</span>
+              <span className="block">مـــد و پـــوشـــاک</span>
+            </span>
+            <span
+              className="mt-2 text-center text-[14px] font-normal leading-none tracking-[0]"
+              style={{ fontFamily: '"DanaFaNum", sans-serif' }}
+            >
+              مشاهده و خرید
+            </span>
           </span>
         </Link>
       </div>
