@@ -5,37 +5,50 @@ import { assetPath } from "@/lib/asset-path";
 export function HomeCta() {
   return (
     <section
-      aria-label="خرید راحت، زندگی خوشمزه‌تر"
+      aria-label="خرید هوشمندانه گوشی‌های هوشمند"
       dir="rtl"
       className="mx-auto w-full max-w-[1580px] px-4 pb-9 pt-8 sm:px-6 sm:pb-11 sm:pt-10 lg:px-8 lg:pt-[70px]"
     >
       <Link
-        href="/shops"
-        aria-label="مشاهده فروشگاه‌ها و خرید"
-        className="group relative isolate flex h-[180px] w-full flex-col items-center justify-start overflow-visible rounded-[14px] px-3 pb-0 pt-[96px] text-white outline-none transition-[filter,transform] duration-300 hover:brightness-[1.04] focus-visible:ring-2 focus-visible:ring-[#398BC5] focus-visible:ring-offset-4 sm:h-auto sm:min-h-[124px] sm:flex-row sm:items-center sm:justify-start sm:overflow-visible sm:rounded-[18px] sm:px-7 sm:pb-7 sm:pt-5 md:h-[184px] md:min-h-[184px] md:rounded-[24px] md:px-10 md:py-6"
+        href="/categories/mobile/"
+        aria-label="مشاهده محصولات موبایل"
+        className="group relative isolate flex min-h-[300px] w-full flex-col items-stretch justify-start overflow-hidden rounded-[14px] px-5 py-7 text-white outline-none transition-[filter,transform] duration-300 hover:brightness-[1.04] focus-visible:ring-2 focus-visible:ring-[#398BC5] focus-visible:ring-offset-4 sm:min-h-[184px] sm:flex-row sm:items-center sm:justify-start sm:rounded-[18px] sm:px-7 sm:py-6 md:rounded-[24px] md:px-10"
       >
         <span className="absolute inset-0 -z-10 rounded-[14px] bg-gradient-to-b from-[#1685C8] to-[#0875BD] sm:rounded-[18px] sm:bg-gradient-to-l sm:from-[#0875BD] sm:via-[#1685C8] sm:to-[#4B9DD1] md:rounded-[24px]" />
-        <div className="relative z-20 mx-auto flex w-full flex-col items-center text-center sm:ml-auto sm:mr-0 sm:w-[48%] sm:items-start sm:text-right">
-          <h2 className="text-center text-[20px] font-bold leading-[1.2] tracking-[0] sm:text-right sm:text-[30px]" style={{ fontFamily: '"KalamehFaNum", sans-serif' }}>
-            خــــرید راحـــت، زنـــدگی خوشــــمزه‌تـــر!
+
+        <div className="relative z-20 flex w-full flex-col items-start text-right sm:ml-auto sm:mr-0 sm:w-[48%]">
+          <h2
+            className="w-full text-right text-[32px] font-bold leading-[1.2] tracking-[0]"
+            style={{ fontFamily: '"KalamehFaNum", sans-serif' }}
+          >
+            هوشمندانه بخر، بیشتر لذت ببر!
           </h2>
-          <p className="mt-3 max-w-[420px] text-center text-[14px] font-semibold leading-[1.5] tracking-[0] text-white/90 sm:mt-2 sm:text-right sm:text-[16px] sm:leading-6" style={{ fontFamily: '"DanaFaNum", sans-serif' }}>
-            تازه‌ترین و متنوع‌ترین محصولات خوراکی رو با چند کلیک سفارش بده و درب خونه تحویل بگیر.
+
+          <p
+            className="mt-4 w-full text-right text-[20px] font-normal leading-[1.2] tracking-[0] text-white/90"
+            style={{ fontFamily: '"DanaFaNum", sans-serif' }}
+          >
+            جدیدترین گوشی‌های هوشمند باکیفیت، قیمت‌های جذاب و انتخابی متناسب با بودجه‌ات.
           </p>
+
+          <span
+            className="mt-6 inline-flex min-h-12 items-center justify-center rounded-lg bg-white px-6 py-3 text-right text-[16px] font-medium leading-6 text-[#0875BD] transition-colors duration-200 group-hover:bg-white/90"
+            style={{ fontFamily: '"DanaFaNum", sans-serif' }}
+          >
+            مشاهده محصولات
+          </span>
         </div>
 
-        <div className="pointer-events-none absolute left-1/2 top-[-34px] z-10 h-[111px] w-[334px] max-w-[94%] -translate-x-1/2 sm:left-[57px] sm:top-[-24px] sm:h-[222px] sm:w-[664px] sm:max-w-[58%] sm:translate-x-0 md:top-[-24px] md:left-[57px] md:h-[222px] md:w-[664px] md:max-w-none">
+        <div className="pointer-events-none absolute bottom-0 left-1/2 z-10 h-[145px] w-[92%] max-w-[420px] -translate-x-1/2 sm:bottom-auto sm:left-[35px] sm:top-1/2 sm:h-[190px] sm:w-[48%] sm:max-w-[560px] sm:-translate-y-1/2 sm:translate-x-0 md:left-[57px] md:h-[222px] md:w-[50%]">
           <Image
-            src={assetPath("/images/home/cta/cta.png")}
+            src={assetPath("/images/home/cta/cta-2.png")}
             alt=""
             fill
-            sizes="(max-width: 640px) 334px, 664px"
-            className="object-contain object-center mix-blend-multiply transition-transform duration-700 ease-out group-hover:scale-[1.025] sm:object-left"
+            sizes="(max-width: 640px) 92vw, 560px"
+            className="object-contain object-bottom transition-transform duration-700 ease-out group-hover:scale-[1.025] sm:object-left"
           />
         </div>
       </Link>
-
-
     </section>
   );
 }
