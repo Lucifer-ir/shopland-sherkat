@@ -9,9 +9,9 @@ import { assetPath } from "@/lib/asset-path";
 const heroSlides = Array.from({ length: 6 }, (_, index) => ({
   id: index + 1,
   eyebrow: "هر چیزی که به دنبالش هستی، همینجاست!",
-  title: "خرید به‌روزترین گوشی‌ها،",
+  title: "خــــرید راحـــت، زنـــدگی خوشــــمزه‌تـــر!",
   description:
-    "از جدیدترین محصولات دیجیتال تا لوازم خانگی، پوشاک و سبک زندگی؛ هر چیزی که نیاز داری را چند کلیک پیدا کن.",
+    "تازه‌ترین و متنوع‌ترین محصولات خوراکی رو با چند کلیک سفارش بده و درب خونه تحویل بگیر.",
 }));
 
 export function HeroSection() {
@@ -142,10 +142,10 @@ export function HeroSection() {
               <p className="hidden max-w-[72%] text-[12px] font-bold leading-[1] text-right text-white/75 sm:block sm:max-w-none sm:text-[11px]">
                 {slide.eyebrow}
               </p>
-              <h1 className="my-[10px] mt-[10px] mb-[10px] max-w-[90%] text-[24px] font-bold leading-[1] tracking-tight sm:mt-2 sm:mb-0 sm:my-0 sm:max-w-[78%] sm:text-[22px] md:mt-3 md:max-w-none md:whitespace-nowrap md:text-[23px] lg:text-[29px]" style={{ fontFamily: '"KalamehFaNum", sans-serif' }}>
+              <h1 className="my-[10px] mt-[10px] mb-[10px] max-w-[90%] text-[20px] font-bold leading-[1] tracking-tight sm:mt-2 sm:mb-0 sm:my-0 sm:max-w-[78%] sm:text-[30px] md:mt-3 md:max-w-none md:whitespace-nowrap" style={{ fontFamily: '"KalamehFaNum", sans-serif' }}>
                 {slide.title}
               </h1>
-              <p className="mt-1 mb-[10px] w-full max-w-full p-[5px] text-[13px] font-medium leading-[1.6] text-white/75 sm:mt-2 sm:mb-0 sm:max-w-[85%] sm:p-0 sm:text-[10px] sm:leading-6 md:mt-2 md:max-w-[490px] md:text-[11px] md:leading-7 lg:text-[12px]" style={{ fontFamily: '"Dana", sans-serif' }}>
+              <p className="mt-1 mb-[10px] w-full max-w-full p-[5px] text-[14px] font-semibold leading-[1] text-right text-white/75 sm:mt-2 sm:mb-0 sm:max-w-[85%] sm:p-0 sm:text-[16px] sm:leading-6 md:mt-2 md:max-w-[490px]" style={{ fontFamily: '"DanaFaNum", sans-serif' }}>
                 {slide.description}
               </p>
             </div>
