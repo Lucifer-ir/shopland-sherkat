@@ -83,7 +83,7 @@ export function ShopStorefront({ slug }: { slug: string }) {
             <div><h2 className="text-[20px] font-bold text-[#202833]" style={{fontFamily:'"KalamehFaNum",sans-serif'}}>محصولات فروشگاه</h2><p className="mt-1 text-[11px] text-[#89949E]">محصولات منتخب {shop.name}</p></div>
             <span className="text-[11px] text-[#89949E]">{shopProducts.length.toLocaleString("fa-IR")} محصول</span>
           </div>
-          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4 xl:grid-cols-5">
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-4 xl:grid-cols-5">
             {shopProducts.map((product) => <div key={product.id} className="min-w-0"><ProductCard product={product} isFavorite={favoriteIds.includes(product.id)} onToggleFavorite={()=>setFavoriteIds((current)=>current.includes(product.id)?current.filter((id)=>id!==product.id):[...current,product.id])} onQuickView={()=>{}} /></div>)}
           </div>
         </section>
