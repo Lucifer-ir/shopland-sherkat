@@ -131,27 +131,27 @@ export function ProductDetail({ slug }: { slug: string }) {
               </div>
             </div>
 
-            <div className="order-1 flex min-w-0 flex-col gap-3 lg:order-1 lg:grid lg:grid-cols-[76px_minmax(0,1fr)]">
-              <div className="order-2 flex flex-row gap-2 overflow-x-auto lg:order-1 lg:flex-col lg:gap-3 lg:overflow-visible">
+            <div className="order-1 flex min-w-0 flex-col gap-[10px] lg:order-1 lg:grid lg:grid-cols-[108px_626px] lg:items-start lg:gap-3">
+              <div className="order-2 flex w-full flex-row gap-[10px] overflow-x-auto lg:order-1 lg:w-[108px] lg:flex-col lg:overflow-visible">
                 {productImages.map((src, index) => (
-                  <button key={index} type="button" onClick={() => setActiveImage(index)} aria-label={`تصویر شماره ${index + 1}`} className={`relative aspect-square w-[72px] min-w-[72px] overflow-hidden rounded-[12px] border bg-white transition lg:w-full lg:min-w-0 lg:rounded-[16px] ${activeImage === index ? "border-[#398BC5] ring-1 ring-[#398BC5]" : "border-transparent hover:border-[#C7D7E3]"}`}>
-                    <Image src={assetPath(src)} alt="" fill sizes="76px" className="object-contain p-1" />
+                  <button key={index} type="button" onClick={() => setActiveImage(index)} aria-label={`تصویر شماره ${index + 1}`} className={`relative h-[73.64px] w-[82.5px] min-w-[82.5px] overflow-hidden rounded-[24px] border bg-white p-[10px] transition lg:h-[96.4px] lg:w-[108px] lg:min-w-[108px] lg:px-6 lg:py-[10px] ${activeImage === index ? "border-[#398BC5]" : "border-[#E8EBEF] hover:border-[#C7D7E3]"}`}>
+                    <Image src={assetPath(src)} alt="" fill sizes="(max-width: 1024px) 82px, 108px" className="object-contain p-[10px] lg:p-0" />
                   </button>
                 ))}
-                <div className="flex aspect-square w-[72px] min-w-[72px] items-center justify-center rounded-[12px] bg-white text-[10px] text-[#929BA5] lg:w-full lg:min-w-0 lg:rounded-[16px]">+۲۰ تصویر</div>
+                <div className="flex h-[73.64px] w-[82.5px] min-w-[82.5px] items-center justify-center rounded-[24px] bg-white text-[10px] text-[#929BA5] lg:h-[96.4px] lg:w-[108px] lg:min-w-[108px]">+۲۰ تصویر</div>
               </div>
-              <div className="relative order-1 flex min-h-[300px] items-center justify-center overflow-hidden rounded-[16px] bg-white sm:min-h-[360px] lg:order-2 lg:min-h-[560px] lg:rounded-[20px]">
-                <Image src={assetPath(productImages[activeImage])} alt="تلویزیون LED هوشمند دوو مدل ۵۵ اینچ" fill priority sizes="(max-width: 1024px) 100vw, 760px" className="object-contain p-5 sm:p-7 lg:p-12" />
-                <div className="pointer-events-none absolute inset-x-0 bottom-0 z-[1] h-20 bg-gradient-to-t from-[#202833]/55 via-[#202833]/15 to-transparent" />
+              <div className="relative order-1 mx-auto flex h-[308.76px] w-full max-w-[354px] items-center justify-center overflow-hidden rounded-[24px] bg-white p-6 lg:order-2 lg:mx-0 lg:h-[546px] lg:w-[626px] lg:max-w-none">
+                <Image src={assetPath(productImages[activeImage])} alt="تلویزیون LED هوشمند دوو مدل ۵۵ اینچ" fill priority sizes="(max-width: 1024px) 354px, 626px" className="object-contain p-6" />
+                <div className="pointer-events-none absolute inset-x-0 bottom-0 z-[1] h-[92px] bg-gradient-to-b from-[#B8B8B8]/80 via-[#777777]/80 to-[#303030]/95" />
                 <div className="absolute left-4 top-4 z-10 flex items-center gap-2" dir="ltr">
                   <button type="button" onClick={() => setFavorite(!favorite)} aria-label="افزودن به علاقه‌مندی‌ها" className="flex h-8 w-8 items-center justify-center rounded-full bg-white/90 text-[#687783] shadow-sm backdrop-blur"><Heart size={15} fill={favorite ? "currentColor" : "none"} /></button>
                   <button type="button" aria-label="جست‌وجو" className="flex h-8 w-8 items-center justify-center rounded-full bg-white/90 text-[#687783] shadow-sm backdrop-blur"><Search size={15} /></button>
                   <button type="button" aria-label="اشتراک‌گذاری" className="flex h-8 w-8 items-center justify-center rounded-full bg-white/90 text-[#687783] shadow-sm backdrop-blur"><Share2 size={15} /></button>
                 </div>
-                <div className="absolute bottom-4 left-1/2 flex -translate-x-1/2 items-center gap-5 rounded-full bg-[#202833]/65 px-4 py-2 text-[10px] text-white backdrop-blur">
-                  <button type="button" onClick={() => setActiveImage((value) => (value + productImages.length - 1) % productImages.length)} aria-label="تصویر قبلی"><ArrowLeft size={14} /></button>
-                  <span>{activeImage + 1} / {productImages.length}</span>
-                  <button type="button" onClick={() => setActiveImage((value) => (value + 1) % productImages.length)} aria-label="تصویر بعدی"><ArrowLeft size={14} className="rotate-180" /></button>
+                <div className="absolute inset-x-0 bottom-0 z-10 flex h-[72px] items-center justify-between px-8 text-white lg:px-12" dir="ltr">
+                  <button type="button" onClick={() => setActiveImage((value) => (value + productImages.length - 1) % productImages.length)} aria-label="تصویر قبلی" className="flex h-10 w-10 items-center justify-center"><ArrowLeft size={28} strokeWidth={3} /></button>
+                  <span className="text-[24px] font-semibold leading-none tracking-[0.08em] text-white" style={{ fontFamily: '"Dana", sans-serif' }}>{activeImage + 1} / {productImages.length}</span>
+                  <button type="button" onClick={() => setActiveImage((value) => (value + 1) % productImages.length)} aria-label="تصویر بعدی" className="flex h-10 w-10 items-center justify-center"><ArrowLeft size={28} strokeWidth={3} className="rotate-180" /></button>
                 </div>
               </div>
             </div>
