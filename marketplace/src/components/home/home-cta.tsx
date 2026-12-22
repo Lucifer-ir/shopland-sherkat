@@ -5,7 +5,7 @@ import { assetPath } from "@/lib/asset-path";
 export function HomeCta() {
   return (
     <section
-      aria-label="خرید راحت، زندگی هوشمندتر"
+      aria-label="خرید راحت، زندگی خوشمزه‌تر"
       dir="rtl"
       className="mx-auto w-full max-w-[1580px] px-4 pb-9 pt-8 sm:px-6 sm:pb-11 sm:pt-10 lg:px-8"
     >
@@ -16,12 +16,11 @@ export function HomeCta() {
       >
         <span className="absolute inset-0 -z-10 rounded-[14px] bg-gradient-to-l from-[#0875BD] via-[#1685C8] to-[#4B9DD1] sm:rounded-[18px]" />
         <div className="relative z-20 ml-0 flex w-[49%] flex-col items-start text-right sm:w-[48%]">
-          <h2 className="text-[13px] font-extrabold leading-6 tracking-tight sm:text-[17px] md:text-[20px]">
-            خرید راحت، زندگی هوشمندتر!
+          <h2 className="text-right text-[20px] font-bold leading-[1] tracking-[0] sm:text-[30px]" style={{ fontFamily: '"KalamehFaNum", sans-serif' }}>
+            خــــرید راحـــت، زنـــدگی خوشــــمزه‌تـــر!
           </h2>
-          <p className="mt-1 max-w-[330px] text-[8px] font-medium leading-[1.8] text-white/90 sm:text-[10px] md:text-[11px]">
-            تنوعی از محصولات موردنیازت را با اطمینان انتخاب کن؛
-            تجربه‌ای لذت‌بخش از خرید آنلاین با لودو.
+          <p className="mt-2 max-w-[420px] text-right text-[14px] font-semibold leading-[1] tracking-[0] text-white/90 sm:text-[16px] sm:leading-6" style={{ fontFamily: '"DanaFaNum", sans-serif' }}>
+            تازه‌ترین و متنوع‌ترین محصولات خوراکی رو با چند کلیک سفارش بده و درب خونه تحویل بگیر.
           </p>
         </div>
 
