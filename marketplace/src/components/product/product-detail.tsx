@@ -135,7 +135,7 @@ export function ProductDetail({ slug }: { slug: string }) {
               <div className="order-2 flex w-full flex-row gap-[10px] overflow-x-auto lg:order-1 lg:w-[108px] lg:flex-col lg:overflow-visible">
                 {productImages.map((src, index) => (
                   <button key={index} type="button" onClick={() => setActiveImage(index)} aria-label={`تصویر شماره ${index + 1}`} className={`relative h-[73.64px] w-[82.5px] min-w-[82.5px] overflow-hidden rounded-[24px] border bg-white p-[10px] transition lg:h-[96.4px] lg:w-[108px] lg:min-w-[108px] lg:px-6 lg:py-[10px] ${activeImage === index ? "border-[#398BC5]" : "border-[#E8EBEF] hover:border-[#C7D7E3]"}`}>
-                    <Image src={assetPath(src)} alt="" fill sizes="(max-width: 1024px) 82px, 108px" className="object-contain p-[10px] lg:p-0" />
+                    <Image src={assetPath(src)} alt="" fill sizes="(max-width: 1024px) 82px, 108px" className="object-contain p-[10px] lg:px-6 lg:py-[10px]" />
                   </button>
                 ))}
                 <div className="flex h-[73.64px] w-[82.5px] min-w-[82.5px] items-center justify-center rounded-[24px] bg-white text-[10px] text-[#929BA5] lg:h-[96.4px] lg:w-[108px] lg:min-w-[108px]">+۲۰ تصویر</div>
