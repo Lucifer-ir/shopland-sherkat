@@ -101,7 +101,7 @@ function ShopCard({ shop, large = false }: { shop: Shop; large?: boolean }) {
         <h3 className={`font-extrabold leading-7 text-white drop-shadow-sm ${large ? "text-[19px] sm:text-[23px]" : "text-[13px] sm:text-[15px]"}`}>
           {shop.name}
         </h3>
-        <p className={`mt-1 text-white/90 drop-shadow-sm ${large ? "text-[11px] sm:text-[14px]" : "text-[9px] sm:text-[10px]"}`}>
+        <p className={`mt-1 text-white/90 drop-shadow-sm ${shop.id === 1 ? "text-[14px] font-medium leading-[1]" : large ? "text-[11px] sm:text-[14px]" : "text-[9px] sm:text-[10px]"}`} style={shop.id === 1 ? { fontFamily: '"DanaFaNum", sans-serif', fontWeight: 500 } : undefined}>
           {shop.subtitle}
         </p>
       </div>
@@ -118,14 +118,14 @@ export function PopularShops() {
       dir="rtl"
       className="mx-auto w-full max-w-[1580px] overflow-hidden px-4 pb-10 pt-5 sm:px-6 sm:pb-12 sm:pt-7 lg:px-8"
     >
-      <header className="mb-5 text-center sm:mb-6">
+      <header className="mb-5 text-right sm:mb-6">
         <h2
           id="popular-shops-title"
-          className="text-[17px] font-extrabold leading-7 text-[#202833] sm:text-[21px]"
+          className="text-[18px] font-bold leading-[1] text-right text-[#202833] sm:text-[20px]" style={{ fontFamily: '"KalamehFaNum", sans-serif', fontWeight: 700 }}
         >
           فروشگاه‌های محبوب و معتبر
         </h2>
-        <p className="mx-auto mt-1 max-w-[560px] text-[10px] leading-5 text-[#8A929A] sm:text-[12px]">
+        <p className="mt-2 max-w-[560px] text-[14px] font-normal leading-[1] text-right text-[#8A929A]" style={{ fontFamily: '"DanaFaNum", sans-serif', fontWeight: 400 }}>
           با فروشگاه‌های مختلف آشنا شو و از بین محصولات متنوعشون انتخاب کن.
         </p>
       </header>
