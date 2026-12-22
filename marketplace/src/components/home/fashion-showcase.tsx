@@ -128,7 +128,7 @@ export function FashionShowcase() {
           <span className="absolute right-4 top-4 z-10 flex max-w-[72%] flex-col text-right sm:right-6 sm:top-6">
             <span
               id="fashion-showcase-title"
-              className="text-[20px] font-bold leading-[2] tracking-[0] sm:text-[24px]"
+              className="text-[20px] font-bold leading-[calc(200%_-_5px)] tracking-[0] sm:text-[24px]"
               style={{ fontFamily: '"KalamehFaNum", sans-serif' }}
             >
               <span className="block">پرفروش‌ترین‌های</span>
