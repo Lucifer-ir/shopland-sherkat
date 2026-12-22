@@ -204,7 +204,7 @@ export function ProductDetail({ slug }: { slug: string }) {
                 </div>
                 <span className="inline-flex rounded-md bg-[#EAF4FA] px-2 py-1 text-[8px] font-semibold text-[#1684C4]">کالای دیجیتال</span>
                 <h3 className="mt-2 min-h-[42px] text-[10px] font-semibold leading-[1.9] text-[#35434F]">{product.name}</h3>
-                <div className="mt-3 flex items-center justify-between gap-2"><button type="button" onClick={addToCart} className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#1684C4] text-white transition hover:scale-105"><Plus size={14}/></button><p className="text-left text-[11px] font-bold text-[#263746]">{product.price}<span className="mr-1 text-[8px] font-normal text-[#89949E]">تومان</span></p></div>
+                <div className="mt-3 flex items-center justify-between gap-2"><button type="button" onClick={() => addToCart()} className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#1684C4] text-white transition hover:scale-105"><Plus size={14}/></button><p className="text-left text-[11px] font-bold text-[#263746]">{product.price}<span className="mr-1 text-[8px] font-normal text-[#89949E]">تومان</span></p></div>
               </article>)}
             </div>
           </section>
