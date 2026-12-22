@@ -254,11 +254,13 @@ export function ProductCard({
   isFavorite,
   onToggleFavorite,
   onQuickView,
+  archiveCard = false,
 }: {
   product: Product;
   isFavorite: boolean;
   onToggleFavorite: () => void;
   onQuickView: () => void;
+  archiveCard?: boolean;
 }) {
   const [cart, setCart] = useState<CartState>({ quantity: 0 });
   const [loading, setLoading] = useState(false);
