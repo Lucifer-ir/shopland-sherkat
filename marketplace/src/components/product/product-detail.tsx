@@ -7,6 +7,7 @@ import { ArrowLeft, Check, ChevronLeft, ChevronRight, Copy, Heart, MessageCircle
 import { SiteHeader } from "@/components/layout/header/site-header";
 import { SiteFooter } from "@/components/layout/footer/site-footer";
 import { assetPath } from "@/lib/asset-path";
+import { ProductCard, products as amazingProducts } from "@/components/home/amazing-products";
 
 const productImages = [
   "/images/home/amazing_product/tv.png",
@@ -30,6 +31,7 @@ export function ProductDetail({ slug }: { slug: string }) {
   const [sellerOpen, setSellerOpen] = useState(false);
   const [reportOpen, setReportOpen] = useState(false);
   const [descriptionExpanded, setDescriptionExpanded] = useState(false);
+  const [recommendedFavorites, setRecommendedFavorites] = useState<string[]>([]);
   const [chatOpen, setChatOpen] = useState(false);
   const [installmentOpen, setInstallmentOpen] = useState(false);
   const [addedToCart, setAddedToCart] = useState(false);
@@ -293,24 +295,24 @@ export function ProductDetail({ slug }: { slug: string }) {
             </aside>
           </section>
 
-          <section id="recommended-products" className="mt-12 scroll-mt-28">
-            <div className="mb-5 flex items-center justify-between gap-3"><div><h2 className="text-[17px] font-bold text-[#202833]">پیشنهادهای مشابه</h2><p className="mt-1 text-[10px] text-[#89949E]">محصولاتی که ممکن است بپسندید</p></div><div className="flex items-center gap-1 text-[10px] text-[#89949E]"><span>انتخاب هوشمند</span><span className="text-[#F5B544]">✦</span></div></div>
-            <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 xl:gap-4">
-              {[
-                {name:"لپ‌تاپ Lenovo IdeaPad Gaming",price:"۳۸٬۹۰۰٬۰۰۰",badge:"پیشنهاد ویژه"},
-                {name:"کنسول PlayStation 5 Pro",price:"۴۸٬۵۰۰٬۰۰۰",badge:"محبوب کاربران"},
-                {name:"آداپتور و شارژر USB‑C",price:"۱٬۲۹۰٬۰۰۰",badge:"ارسال سریع"},
-                {name:"تلویزیون هوشمند ۵۵ اینچ",price:"۲۹٬۸۰۰٬۰۰۰",badge:"پرفروش"}
-              ].map((product,index)=><article key={product.name} className="group min-w-0 rounded-[18px] border border-[#EDF0F3] bg-white p-2.5 transition-all duration-300 hover:-translate-y-1 hover:border-[#D8E8F2] hover:shadow-[0_12px_28px_rgba(30,65,90,0.09)] sm:p-3">
-                <div className="relative mb-3 flex aspect-square items-center justify-center overflow-hidden rounded-[13px] bg-[#F7F9FB] p-4">
-                  <Image src={assetPath(productImages[0])} alt={product.name} fill sizes="(max-width: 640px) 45vw, 25vw" className="object-contain p-4 transition-transform duration-500 group-hover:scale-105"/>
-                  <span className="absolute right-2 top-2 rounded-md bg-[#1684C4] px-2 py-1 text-[8px] font-semibold text-white">{product.badge}</span>
-                  <button type="button" onClick={()=>setFavorite((value)=>!value)} aria-label="افزودن به علاقه‌مندی‌ها" className="absolute left-2 top-2 flex h-7 w-7 items-center justify-center rounded-full bg-white text-[#7C8791] shadow-sm transition hover:text-rose-500"><Heart size={13}/></button>
+          <section id="recommended-products" className="mt-12 scroll-mt-28" dir="rtl">
+            <div className="mb-5 flex items-center justify-between gap-3">
+              <div>
+                <h2 className="text-right text-[18px] font-bold leading-none text-[#202833] sm:text-[20px]" style={{fontFamily: '"KalamehFaNum", sans-serif'}}>پیشنهادهای مشابه</h2>
+                <p className="mt-2 text-right text-[10px] text-[#89949E]" style={{fontFamily: '"DanaFaNum", sans-serif'}}>محصولاتی که ممکن است بپسندید</p>
+              </div>
+            </div>
+            <div className="flex snap-x snap-mandatory gap-3 overflow-x-auto overscroll-x-contain pb-3 sm:gap-4" style={{scrollbarWidth:"none"}}>
+              {[amazingProducts[3],amazingProducts[2],amazingProducts[1],amazingProducts[0]].map((product)=>(
+                <div key={product.id} className="shrink-0 snap-start">
+                  <ProductCard
+                    product={product}
+                    isFavorite={recommendedFavorites.includes(product.id)}
+                    onToggleFavorite={()=>setRecommendedFavorites((current)=>current.includes(product.id)?current.filter((id)=>id!==product.id):[...current,product.id])}
+                    onQuickView={()=>{window.location.href=product.href;}}
+                  />
                 </div>
-                <span className="inline-flex rounded-md bg-[#EAF4FA] px-2 py-1 text-[8px] font-semibold text-[#1684C4]">کالای دیجیتال</span>
-                <h3 className="mt-2 min-h-[42px] text-[10px] font-semibold leading-[1.9] text-[#35434F]">{product.name}</h3>
-                <div className="mt-3 flex items-center justify-between gap-2"><button type="button" onClick={() => addToCart()} className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#1684C4] text-white transition hover:scale-105"><Plus size={14}/></button><p className="text-left text-[11px] font-bold text-[#263746]">{product.price}<span className="mr-1 text-[8px] font-normal text-[#89949E]">تومان</span></p></div>
-              </article>)}
+              ))}
             </div>
           </section>
           {sellerOpen && <div className="fixed inset-0 z-[600] flex items-start justify-center overflow-y-auto overscroll-contain bg-black/50 p-3 py-4 sm:items-center sm:p-4" onClick={()=>setSellerOpen(false)}><div className="my-auto max-h-[calc(100dvh-2rem)] w-full max-w-[480px] overflow-y-auto overscroll-contain rounded-2xl bg-white p-5 shadow-xl" onClick={e=>e.stopPropagation()}><div className="mb-4 flex items-center justify-between"><h2 className="text-[15px] font-bold text-[#263746]">فروشندگان دیگر</h2><button type="button" onClick={()=>setSellerOpen(false)} className="rounded-full bg-[#F1F4F6] p-2"><X size={16}/></button></div>{["دیجیتال پلاس","موبایل سنتر","تک‌لند"].map((name,index)=><div key={name} className="flex items-center justify-between border-t border-[#EDF0F2] py-3"><div><p className="text-[12px] font-semibold text-[#35424D]">{name}</p><p className="mt-1 text-[10px] text-[#89949E]">{index===0?"ارسال فوری و ضمانت فروشگاه":"ارسال ۲ تا ۳ روز کاری"}</p></div><div className="text-left"><p className="text-[12px] font-bold text-[#263746]">{["۲٬۰۵۰٬۰۰۰","۲٬۱۲۰٬۰۰۰","۲٬۱۸۰٬۰۰۰"][index]} تومان</p><button type="button" onClick={()=>{setSellerOpen(false);addToCart();}} className="mt-1 text-[10px] font-semibold text-[#1684C4]">انتخاب فروشنده</button></div></div>)}</div></div>}
