@@ -1,9 +1,9 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowLeft, Check, ChevronLeft, Copy, Heart, MessageCircle, Minus, Plus, Scale, Share2, ShieldCheck, ShoppingCart, Truck } from "lucide-react";
+import { ArrowLeft, Check, ChevronLeft, ChevronRight, Copy, Heart, MessageCircle, Minus, Plus, Scale, Share2, ShieldCheck, ShoppingCart, Truck, X } from "lucide-react";
 import { SiteHeader } from "@/components/layout/header/site-header";
 import { SiteFooter } from "@/components/layout/footer/site-footer";
 import { assetPath } from "@/lib/asset-path";
@@ -24,7 +24,12 @@ export function ProductDetail({ slug }: { slug: string }) {
   const [zoomOpen, setZoomOpen] = useState(false);
   const [shareOpen, setShareOpen] = useState(false);
   const [copied, setCopied] = useState(false);
-  const [compare, setCompare] = useState(false);
+  const [compareItems, setCompareItems] = useState<string[]>([]);
+  const [compareOpen, setCompareOpen] = useState(false);
+  useEffect(() => { try { const saved = localStorage.getItem("shopland-compare-products"); if (saved) setCompareItems(JSON.parse(saved)); } catch {} }, []);
+  useEffect(() => { localStorage.setItem("shopland-compare-products", JSON.stringify(compareItems)); }, [compareItems]);
+  const isCompared = compareItems.includes(slug);
+  const toggleCompare = () => { setCompareItems((items) => items.includes(slug) ? items.filter((item) => item !== slug) : [...items, slug].slice(-4)); setCompareOpen(true); };
 
   return (
     <>
@@ -139,7 +144,7 @@ export function ProductDetail({ slug }: { slug: string }) {
             <div className="order-1 flex min-w-0 flex-col gap-[10px] lg:sticky lg:top-32 lg:order-1 lg:grid lg:grid-cols-[108px_626px] lg:self-start lg:items-start lg:gap-3">
               <div className="order-2 flex w-full flex-row gap-[10px] overflow-x-auto lg:order-1 lg:h-[546px] lg:w-[108px] lg:flex-col lg:justify-between lg:gap-0 lg:overflow-visible">
                 {productImages.map((src, index) => (
-                  <button key={index} type="button" onClick={() => setActiveImage(index)} aria-label={`تصویر شماره ${index + 1}`} className={`relative h-[73.64px] w-[82.5px] min-w-[82.5px] overflow-hidden rounded-[24px] border bg-white p-[10px] transition lg:h-[96.4px] lg:w-[108px] lg:min-w-[108px] lg:px-6 lg:py-[10px] ${index === 3 ? "hidden lg:block" : "block"} ${activeImage === index ? "border-[#398BC5]" : "border-[#E8EBEF] hover:border-[#C7D7E3]"}`}>
+                  <button key={index} type="button" onClick={() => setActiveImage(index)} aria-label={`تصویر شماره ${index + 1}`} className={`relative h-[73.64px] w-[82.5px] min-w-[82.5px] overflow-hidden rounded-[12px] border bg-white p-[10px] transition-all duration-300 ease-out lg:h-[96.4px] lg:w-[108px] lg:min-w-[108px] lg:px-6 lg:py-[10px] ${index === 3 ? "hidden lg:block" : "block"} ${activeImage === index ? "border-[#398BC5]" : "border-[#E8EBEF] hover:border-[#C7D7E3]"}`}>
                     <Image src={assetPath(src)} alt="" fill sizes="(max-width: 1024px) 82px, 108px" className="object-contain p-[10px] lg:px-6 lg:py-[10px]" />
                   </button>
                 ))}
@@ -149,11 +154,11 @@ export function ProductDetail({ slug }: { slug: string }) {
                 </button>
               </div>
               <div className="group relative order-1 mx-auto flex h-[308.76px] w-full max-w-[354px] items-center justify-center overflow-hidden rounded-[24px] bg-white p-6 lg:order-2 lg:mx-0 lg:h-[546px] lg:w-[626px] lg:max-w-none">
-                <Image src={assetPath(productImages[activeImage])} alt="تلویزیون LED هوشمند دوو مدل ۵۵ اینچ" fill priority sizes="(max-width: 1024px) 354px, 626px" className="object-contain p-6 transition-transform duration-500 ease-out group-hover:scale-[1.015]" />
+                <button type="button" onClick={() => setZoomOpen(true)} aria-label="نمایش تمام‌صفحه تصویر محصول" className="absolute inset-0 z-0 cursor-zoom-in"><Image key={activeImage} src={assetPath(productImages[activeImage])} alt="تلویزیون LED هوشمند دوو مدل ۵۵ اینچ" fill priority sizes="(max-width: 1024px) 354px, 626px" className="object-contain p-6 transition-all duration-500 ease-in-out group-hover:scale-[1.015]" /></button>
                 <div className="pointer-events-none absolute inset-x-0 bottom-0 z-[1] h-[88px] bg-[linear-gradient(to_bottom,transparent_0%,rgba(0,0,0,0.08)_24%,rgba(0,0,0,0.38)_62%,rgba(0,0,0,0.78)_100%)]" />
                 <div className="absolute left-4 top-4 z-10 flex items-center gap-2" dir="ltr">
                   <button type="button" onClick={() => setFavorite(!favorite)} aria-label="افزودن به علاقه‌مندی‌ها" className="flex h-8 w-8 items-center justify-center rounded-full bg-white/90 text-[#687783] shadow-sm backdrop-blur"><Heart size={15} fill={favorite ? "currentColor" : "none"} /></button>
-                  <button type="button" onClick={() => setCompare((value) => !value)} aria-pressed={compare} aria-label="مقایسه محصول" className="flex h-8 w-8 items-center justify-center rounded-full bg-white/90 text-[#687783] shadow-sm backdrop-blur transition-all duration-300 hover:-translate-y-0.5"><Scale size={15} /></button>
+                  <button type="button" onClick={toggleCompare} aria-pressed={isCompared} aria-label="مقایسه محصول" className={`flex h-8 w-8 items-center justify-center rounded-full bg-white/90 shadow-sm backdrop-blur transition-all duration-300 hover:-translate-y-0.5 ${isCompared ? "text-[#1684C4]" : "text-[#687783]"}`}><Scale size={15} /></button>
                   <button type="button" onClick={() => setShareOpen((value) => !value)} aria-expanded={shareOpen} aria-label="اشتراک‌گذاری" className="flex h-8 w-8 items-center justify-center rounded-full bg-white/90 text-[#687783] shadow-sm backdrop-blur transition-all duration-300 hover:-translate-y-0.5"><Share2 size={15} /></button>
                 </div>
                 {shareOpen && (
@@ -172,19 +177,42 @@ export function ProductDetail({ slug }: { slug: string }) {
             </div>
           </section>
           {galleryOpen && (
-            <div className="fixed inset-0 z-[500] flex items-center justify-center bg-[#111827]/80 p-4 animate-in fade-in duration-200" role="dialog" aria-modal="true" aria-label="گالری تصاویر محصول" onClick={() => setGalleryOpen(false)}>
-              <div className="w-full max-w-[900px] rounded-[24px] bg-white p-5 shadow-2xl animate-in zoom-in-95 slide-in-from-bottom-2 duration-300" onClick={(event) => event.stopPropagation()}>
+            <div className="fixed inset-0 z-[500] flex items-center justify-center bg-[#111827]/85 p-3 backdrop-blur-sm animate-in fade-in duration-200" role="dialog" aria-modal="true" aria-label="گالری تصاویر محصول" onClick={() => setGalleryOpen(false)}>
+              <div className="w-full max-w-[1050px] overflow-hidden rounded-[24px] bg-white p-4 shadow-2xl animate-in zoom-in-95 duration-300 sm:p-6" onClick={(event) => event.stopPropagation()}>
                 <div className="mb-4 flex items-center justify-between">
-                  <h2 className="text-[16px] font-bold text-[#263746]">تصاویر محصول</h2>
-                  <button type="button" onClick={() => setGalleryOpen(false)} className="rounded-full bg-[#F1F4F6] px-3 py-2 text-[12px]">بستن</button>
+                  <div><h2 className="text-[16px] font-bold text-[#263746]">گالری تصاویر محصول</h2><p className="mt-1 text-[11px] text-[#929BA5]">برای مشاهده جزئیات، تصویر را انتخاب کنید.</p></div>
+                  <button type="button" onClick={() => setGalleryOpen(false)} aria-label="بستن گالری" className="flex h-9 w-9 items-center justify-center rounded-full bg-[#F1F4F6] text-[#53616D] transition hover:bg-[#E5EBEF]"><X size={18} /></button>
                 </div>
-                <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+                <div className="relative mx-auto h-[48vh] min-h-[260px] max-h-[560px] w-full overflow-hidden rounded-2xl bg-[#F8FAFC]">
+                  <Image key={`gallery-${activeImage}`} src={assetPath(productImages[activeImage])} alt={`تصویر اصلی محصول ${activeImage + 1}`} fill sizes="90vw" className="object-contain p-5 transition-opacity duration-500" />
+                  <button type="button" onClick={() => setActiveImage((value) => (value + productImages.length - 1) % productImages.length)} aria-label="تصویر قبلی" className="absolute right-3 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-[#34495A] shadow-md transition hover:scale-105"><ChevronRight size={20} /></button>
+                  <button type="button" onClick={() => setActiveImage((value) => (value + 1) % productImages.length)} aria-label="تصویر بعدی" className="absolute left-3 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-[#34495A] shadow-md transition hover:scale-105"><ChevronLeft size={20} /></button>
+                  <span className="absolute bottom-3 left-1/2 -translate-x-1/2 rounded-full bg-[#17212B]/65 px-3 py-1 text-[11px] text-white" dir="ltr">{activeImage + 1} / {productImages.length}</span>
+                </div>
+                <div className="mt-4 flex gap-3 overflow-x-auto pb-1">
                   {productImages.map((src, index) => (
-                    <button key={index} type="button" onClick={() => { setActiveImage(index); setGalleryOpen(false); }} className="relative aspect-square overflow-hidden rounded-xl border border-[#E8EBEF] bg-white">
-                      <Image src={assetPath(src)} alt={"تصویر محصول " + (index + 1)} fill sizes="(max-width: 640px) 45vw, 200px" className="object-contain p-3" />
+                    <button key={index} type="button" onClick={() => setActiveImage(index)} aria-label={`نمایش تصویر ${index + 1}`} className={`relative h-[76px] w-[86px] shrink-0 overflow-hidden rounded-xl border bg-white p-2 transition-all duration-300 ${activeImage === index ? "border-[#1684C4] ring-2 ring-[#1684C4]/15" : "border-[#E8EBEF] opacity-75 hover:opacity-100"}`}>
+                      <Image src={assetPath(src)} alt={`تصویر بندانگشتی ${index + 1}`} fill sizes="86px" className="object-contain p-2" />
                     </button>
                   ))}
                 </div>
+              </div>
+            </div>
+          )}
+          {compareOpen && (
+            <div className="fixed inset-0 z-[520] flex items-center justify-center bg-[#111827]/75 p-3 backdrop-blur-sm animate-in fade-in duration-200" role="dialog" aria-modal="true" aria-label="مقایسه محصولات" onClick={() => setCompareOpen(false)}>
+              <div className="w-full max-w-[760px] overflow-hidden rounded-[24px] bg-white p-5 shadow-2xl animate-in zoom-in-95 duration-300" onClick={(event) => event.stopPropagation()}>
+                <div className="mb-4 flex items-center justify-between">
+                  <div><h2 className="text-[16px] font-bold text-[#263746]">مقایسه محصولات</h2><p className="mt-1 text-[11px] text-[#89949E]">محصولات را از صفحات مختلف به فهرست مقایسه اضافه کنید.</p></div>
+                  <button type="button" onClick={() => setCompareOpen(false)} aria-label="بستن مقایسه" className="flex h-9 w-9 items-center justify-center rounded-full bg-[#F1F4F6] text-[#53616D]"><X size={18} /></button>
+                </div>
+                {compareItems.length === 0 ? <div className="rounded-2xl bg-[#F7F9FB] px-4 py-10 text-center text-[12px] text-[#89949E]">هنوز محصولی برای مقایسه انتخاب نشده است.</div> : (
+                  <div className="overflow-x-auto"><table className="w-full min-w-[520px] border-separate border-spacing-0 text-right text-[12px]">
+                    <thead><tr><th className="w-[130px] rounded-tr-xl bg-[#F3F6F8] p-3 text-[#66737E]">مشخصات</th>{compareItems.map((item) => <th key={item} className="bg-[#F3F6F8] p-3 text-[#263746]">{item === slug ? "این محصول" : `محصول ${item}`}</th>)}</tr></thead>
+                    <tbody>{[["نام محصول", "تلویزیون LED هوشمند دوو مدل ۵۵ اینچ"], ["قیمت", "۲۰۰٬۹۴۹٬۰۰۰ تومان"], ["گارانتی", "۵ سال ضمانت"], ["فروشنده", "فروشگاه دیجیتال پلاس"], ["رنگ انتخابی", selectedColor]].map(([label, value]) => <tr key={label}><th className="border-b border-[#E9EDF0] p-3 font-semibold text-[#697681]">{label}</th>{compareItems.map((item) => <td key={item} className="border-b border-[#E9EDF0] p-3 text-[#35434F]">{value}</td>)}</tr>)}</tbody>
+                  </table></div>
+                )}
+                <div className="mt-4 flex flex-wrap items-center justify-between gap-3"><p className="text-[10px] text-[#929BA5]">حداکثر ۴ محصول در فهرست مقایسه نگهداری می‌شود.</p><button type="button" onClick={() => setCompareItems([])} className="rounded-xl bg-[#F2F5F7] px-4 py-2.5 text-[11px] font-semibold text-[#65727D] transition hover:bg-[#E8EDF1]">پاک‌کردن فهرست</button></div>
               </div>
             </div>
           )}
