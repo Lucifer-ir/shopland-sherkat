@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowLeft, Check, ChevronLeft, ChevronRight, Copy, Heart, MessageCircle, Minus, Plus, Scale, Share2, ShieldCheck, ShoppingCart, Truck, X } from "lucide-react";
+import { ArrowLeft, Check, ChevronLeft, ChevronRight, Copy, Heart, MessageCircle, Minus, Plus, Scale, Share2, ShieldCheck, ShoppingCart, Truck, X, AlertCircle, CreditCard } from "lucide-react";
 import { SiteHeader } from "@/components/layout/header/site-header";
 import { SiteFooter } from "@/components/layout/footer/site-footer";
 import { assetPath } from "@/lib/asset-path";
@@ -27,6 +27,11 @@ export function ProductDetail({ slug }: { slug: string }) {
   const [compareItems, setCompareItems] = useState<string[]>([]);
   const [compareOpen, setCompareOpen] = useState(false);
   const [comparePickerOpen, setComparePickerOpen] = useState(false);
+  const [sellerOpen, setSellerOpen] = useState(false);
+  const [reportOpen, setReportOpen] = useState(false);
+  const [chatOpen, setChatOpen] = useState(false);
+  const [installmentOpen, setInstallmentOpen] = useState(false);
+  const [addedToCart, setAddedToCart] = useState(false);
   useEffect(() => { try { const saved = localStorage.getItem("shopland-compare-products"); if (saved) setCompareItems(JSON.parse(saved)); } catch {} }, []);
   useEffect(() => { localStorage.setItem("shopland-compare-products", JSON.stringify(compareItems)); }, [compareItems]);
   const compareCatalog = [
@@ -37,6 +42,12 @@ export function ProductDetail({ slug }: { slug: string }) {
   ];
   const isCompared = compareItems.includes(slug);
   const toggleCompare = () => { setCompareItems((items) => items.includes(slug) ? items.filter((item) => item !== slug) : [...items, slug].slice(-4)); setCompareOpen(true); };
+  const addToCart = () => {
+    const entry = { id: slug, title: "Android TV Box Xiaomi TV Box S 3rd Gen", price: 2050000, quantity, color: selectedColor, image: productImages[0] };
+    try { const current = JSON.parse(localStorage.getItem("shopland-cart") || "[]"); localStorage.setItem("shopland-cart", JSON.stringify([...current.filter((item: {id:string}) => item.id !== slug), entry])); }
+    catch { localStorage.setItem("shopland-cart", JSON.stringify([entry])); }
+    setAddedToCart(true); window.setTimeout(() => setAddedToCart(false), 2500);
+  };
 
   return (
     <>
@@ -54,100 +65,21 @@ export function ProductDetail({ slug }: { slug: string }) {
           </nav>
 
           <section className="grid grid-cols-1 gap-4 bg-white p-0 lg:gap-6 lg:rounded-[24px] lg:bg-[#F4F6FA] lg:grid-cols-[minmax(0,1.45fr)_minmax(0,0.82fr)] lg:p-5 xl:p-6">
-            <div className="order-2 min-w-0 lg:order-2">
-              <div className="flex flex-wrap items-center gap-2">
-                <span className="inline-flex items-center gap-1 rounded-lg bg-[#E7F2FA] px-3 py-1.5 text-[11px] font-semibold text-[#287FB5]">
-                  <Check size={13} /> پیشنهاد ویژه فروشگاه
-                </span>
-                <span className="rounded-lg bg-[#6B35C8] px-3 py-1.5 text-[11px] font-semibold text-white">محبوب کاربران</span>
-              </div>
 
-              <div className="mt-4 flex items-start justify-between gap-3">
-                <div className="min-w-0">
-                  <div className="mb-2 flex items-center gap-2 text-[12px] font-semibold text-[#303B46]">
-                    <span className="flex h-6 w-6 items-center justify-center rounded-md bg-[#F28A24] text-[12px] font-black text-white">D</span>
-                    فروشگاه دیجیتال پلاس
-                  </div>
-                  <h1 className="text-right text-[22px] font-bold leading-[1.7] text-[#202833]" style={{ fontFamily: '"KalamehFaNum", sans-serif' }}>
-                    تلویزیون LED هوشمند دوو مدل ۵۵ اینچ
-                  </h1>
-                  <p className="mt-1 text-[11px] text-[#8B949D]">Daewoo Smart LED TV 55 inch</p>
-                </div>
-                <div className="flex shrink-0 items-center gap-2">
-                  <button type="button" onClick={() => setFavorite(!favorite)} aria-label="افزودن به علاقه‌مندی‌ها" className={`flex h-9 w-9 items-center justify-center rounded-full bg-white shadow-sm transition ${favorite ? "text-rose-500" : "text-[#77818B]"}`}>
-                    <Heart size={17} fill={favorite ? "currentColor" : "none"} />
-                  </button>
-                  <button type="button" aria-label="اشتراک‌گذاری" className="flex h-9 w-9 items-center justify-center rounded-full bg-white text-[#77818B] shadow-sm">
-                    <Share2 size={16} />
-                  </button>
-                </div>
+            <div className="order-2 min-w-0 rounded-[18px] bg-[#F5F7FA] px-3 py-3 lg:order-2 lg:px-6 lg:py-5">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div className="flex items-center gap-2 text-[11px] font-semibold text-[#303B46]"><span className="flex h-6 w-6 items-center justify-center rounded-lg bg-[#F28A24] text-[11px] font-black text-white">mi</span> شیائومی برند</div>
+                <div className="flex items-center gap-2"><span className="rounded-lg bg-[#6B35C8] px-3 py-1.5 text-[10px] font-semibold text-white">محبوب کاربران</span><span className="rounded-lg bg-[#087A91] px-3 py-1.5 text-[10px] font-semibold text-white">ضمانت از طرف فروشگاه</span></div>
               </div>
-
-              <div className="mt-5 inline-flex items-center gap-2 rounded-lg bg-[#287C3D] px-3 py-2 text-[11px] font-semibold text-white">
-                <ShieldCheck size={14} /> ۵ سال ضمانت
-              </div>
-
-              <div className="mt-5 border-t border-[#E4E8EE] pt-4">
-                <p className="mb-3 text-[12px] font-semibold text-[#59636E]">انتخاب رنگ:</p>
-                <div className="flex items-center gap-2">
-                  {["مشکی", "سفید"].map((color) => (
-                    <button key={color} type="button" onClick={() => setSelectedColor(color)} className={`flex h-10 min-w-[92px] items-center justify-center gap-2 rounded-xl border bg-white px-3 text-[12px] transition ${selectedColor === color ? "border-[#287FB5] text-[#263746] ring-1 ring-[#287FB5]" : "border-[#E5E9ED] text-[#7C8791]"}`}>
-                      <span className={`h-4 w-4 rounded-full border border-black/10 ${color === "مشکی" ? "bg-[#202124]" : "bg-white"}`} />
-                      {color}
-                    </button>
-                  ))}
-                </div>
-              </div>
-
-              <div className="mt-4 flex items-center justify-between text-[12px] text-[#4D5964]">
-                <span>فروشنده‌های دیگر</span>
-                <button type="button" className="inline-flex items-center gap-1 font-semibold text-[#303B46]">۱۲ فروشنده دیگر <ChevronLeft size={14} /></button>
-              </div>
-
-              <div className="mt-5 flex items-end justify-between border-t border-[#E4E8EE] pt-4">
-                <span className="text-[11px] text-[#929BA5]">بهترین قیمت</span>
-                <div className="text-left">
-                  <p className="text-[12px] text-[#A5ADB5] line-through">۲۲۰٬۰۰۰٬۰۰۰</p>
-                  <p className="text-[24px] font-bold tabular-nums text-[#202833]" style={{ fontFamily: '"Dana", sans-serif' }}>۲۰۰٬۹۴۹٬۰۰۰ <span className="text-[11px] font-normal text-[#7E8993]">تومان</span></p>
-                </div>
-              </div>
-
-              <div className="mt-4 flex items-center gap-3">
-                <div className="flex h-11 items-center gap-3 rounded-xl border border-[#E1E6EB] bg-white px-3">
-                  <button type="button" onClick={() => setQuantity((value) => value + 1)} aria-label="افزایش تعداد" className="text-[#398BC5]"><Plus size={15} /></button>
-                  <span className="min-w-4 text-center text-[13px] font-semibold tabular-nums">{quantity}</span>
-                  <button type="button" onClick={() => setQuantity((value) => Math.max(1, value - 1))} aria-label="کاهش تعداد" className="text-[#7C8791]"><Minus size={15} /></button>
-                </div>
-                <button type="button" className="flex h-11 flex-1 items-center justify-center gap-2 rounded-xl bg-[#1684C4] px-4 text-[13px] font-semibold text-white shadow-[0_5px_14px_rgba(22,132,196,0.18)] transition hover:bg-[#0F73AF]">
-                  <ShoppingCart size={17} /> افزودن به سبد خرید
-                </button>
-              </div>
-
-              <div className="mt-4 rounded-xl border border-[#B7DFF5] bg-[#EAF6FD] p-3">
-                <div className="flex items-center justify-between gap-3">
-                  <div>
-                    <p className="text-[12px] font-bold text-[#263746]">امکان پرداخت اقساطی اسنپ‌پی</p>
-                    <p className="mt-1 text-[10px] text-[#6E7E8B]">۴ قسط ماهانه، بدون سود و کارمزد</p>
-                  </div>
-                  <span className="rounded-lg bg-[#1684C4] px-2 py-1 text-[11px] font-black text-white">Snapp! Pay</span>
-                </div>
-              </div>
-
-              <div className="mt-4 space-y-3 rounded-xl bg-white/70 p-3">
-                <div className="flex items-center gap-2 text-[11px] text-[#52616D]">
-                  <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#E7F6EF] text-[#159B70]"><Check size={13} /></span>
-                  قیمت این محصول به‌روز شده است
-                </div>
-                <div className="flex items-center gap-2 text-[11px] text-[#52616D]">
-                  <Truck size={16} className="text-[#398BC5]" /> ارسال رایگان برای خریدهای بالای ۵۰۰ هزار تومان
-                </div>
-                <p className="rounded-lg bg-[#F0F3F6] p-3 text-[10px] leading-6 text-[#89939D]">
-                  درخواست مرجوعی کالا تا ۷ روز پس از دریافت، مطابق با شرایط فروشگاه امکان‌پذیر است. مشخصات و اطلاعات محصول به‌زودی تکمیل می‌شود.
-                </p>
-                <button type="button" className="flex items-center gap-2 text-[10px] text-[#7F8992]"><MessageCircle size={14} /> گزارش مشخصات کالا یا موارد فنی</button>
-              </div>
+              <h1 className="mt-3 text-right text-[19px] font-bold leading-[1.65] text-[#202833] sm:text-[21px]" style={{fontFamily:'"KalamehFaNum",sans-serif'}}>اندروید باکس شیائومی مدل TV Box S 3rd Gen global version</h1>
+              <div className="mt-4 flex justify-end"><span className="inline-flex items-center gap-1 rounded-lg bg-[#477C27] px-3 py-1.5 text-[10px] font-semibold text-white"><ShieldCheck size={12}/> ۵ سال ضمانت</span></div>
+              <div className="mt-4"><p className="mb-2 text-right text-[11px] font-medium text-[#3F4851]">انتخاب رنگ:</p><div className="flex items-center justify-end gap-2">{["مشکی","سفید"].map((color)=><button key={color} type="button" onClick={()=>setSelectedColor(color)} aria-pressed={selectedColor===color} className={"flex h-[38px] min-w-[74px] items-center justify-center gap-2 rounded-xl border bg-white px-3 text-[11px] transition-all "+(selectedColor===color?"border-[#1684C4] ring-1 ring-[#1684C4] text-[#263746]":"border-transparent text-[#687783]")}>{color}<span className={"h-3.5 w-3.5 rounded-full border border-black/10 "+(color==="مشکی"?"bg-black":"bg-white")}/></button>)}</div></div>
+              <button type="button" onClick={()=>setSellerOpen(true)} className="mt-5 flex w-full items-center justify-end gap-2 text-[12px] font-semibold text-[#35424D] transition hover:text-[#1684C4]">۱۲ فروشنده دیگر <ChevronLeft size={15}/></button>
+              <div className="mt-4 flex items-end justify-between"><span className="pb-1 text-[10px] text-[#929BA5]">بهترین قیمت</span><div className="text-left"><p className="text-[10px] text-[#A5ADB5] line-through">۲٬۳۵۰٬۰۰۰</p><p className="text-[22px] font-bold tabular-nums text-[#202833]" style={{fontFamily:'"Dana",sans-serif'}}>۲٬۰۵۰٬۰۰۰ <span className="text-[10px] font-normal text-[#7E8993]">تومان</span></p></div></div>
+              <div className="mt-3 flex items-center gap-3"><button type="button" onClick={()=>setChatOpen(true)} className="flex h-[42px] min-w-[112px] items-center justify-center gap-2 rounded-full bg-white px-4 text-[12px] font-semibold text-[#303B46] transition hover:bg-[#EAF3F8]"><MessageCircle size={16}/> گفت و گو</button><button type="button" onClick={addToCart} className="flex h-[42px] flex-1 items-center justify-center gap-2 rounded-full bg-[#1684C4] px-4 text-[12px] font-semibold text-white shadow-[0_4px_12px_rgba(22,132,196,0.18)] transition hover:bg-[#0F73AF]">{addedToCart?<><Check size={16}/> به سبد خرید اضافه شد</>:<><ShoppingCart size={16}/> افزودن به سبد خرید</>}</button></div>
+              <button type="button" onClick={()=>setInstallmentOpen(true)} className="mt-3 flex w-full items-center justify-center gap-3 rounded-[13px] border border-[#1684C4] bg-[#B9E3FF] px-2 py-2.5 text-right transition hover:bg-[#A9DAFA]"><span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[#1684C4] text-[9px] font-black leading-3 text-white">Snapp!<br/>Pay</span><span className="min-w-0 flex-1"><span className="block text-[11px] font-bold text-[#263746]">امکان پرداخت اقساطی اسنپ‌پی</span><span className="mt-1 block text-[9px] text-[#627987]">۴ قسط ماهیانه بدون سود و کارمزد</span></span><CreditCard size={17} className="shrink-0 text-[#1684C4]"/></button>
+              <div className="mt-4 space-y-2.5 px-1"><div className="flex items-center justify-between gap-2 text-[10px] text-[#367B62]"><span className="flex items-center gap-1"><Check size={12}/> قیمت این محصول به‌روز می‌باشد</span><span className="h-1.5 w-1.5 rounded-full bg-[#159B70]"/></div><div className="flex items-center justify-between gap-2 text-[10px] text-[#4E5962]"><span>ارسال رایگان برای خریدهای بالای ۵۰۰٬۰۰۰ تومان از فروشگاه</span><Truck size={14} className="shrink-0 text-[#1684C4]"/></div><p className="rounded-xl bg-[#E9EDF1] px-3 py-3 text-justify text-[9px] leading-[1.9] text-[#7B858E]">درخواست مرجوعی کالا مطابق با شرایط اعلام‌شده از طرف فروشگاه امکان‌پذیر است.</p><button type="button" onClick={()=>setReportOpen(true)} className="flex w-full items-center justify-end gap-1 pt-1 text-[10px] text-[#727E88] transition hover:text-[#1684C4]"><AlertCircle size={13}/> گزارش مشخصات کالا یا موارد قانونی</button></div>
             </div>
-
             <div className="order-1 flex min-w-0 flex-col gap-[10px] lg:sticky lg:top-32 lg:order-1 lg:grid lg:grid-cols-[108px_626px] lg:self-start lg:items-start lg:gap-3">
               <div className="order-2 flex w-full flex-row gap-[10px] overflow-x-auto lg:order-1 lg:h-[546px] lg:w-[108px] lg:flex-col lg:justify-between lg:gap-0 lg:overflow-visible">
                 {productImages.map((src, index) => (
