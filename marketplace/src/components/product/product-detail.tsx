@@ -61,10 +61,14 @@ export function ProductDetail({ slug }: { slug: string }) {
         filtered.push(entry);
       }
       localStorage.setItem("shopland-cart", JSON.stringify(filtered));
-      setSellerCartQuantities((values) => ({...values, [seller.id]: nextQuantity}));
       if (showLoading) {
         setSellerCartLoading((values) => ({...values, [seller.id]: true}));
-        window.setTimeout(() => setSellerCartLoading((values) => ({...values, [seller.id]: false})), 650);
+        window.setTimeout(() => {
+          setSellerCartQuantities((values) => ({...values, [seller.id]: nextQuantity}));
+          setSellerCartLoading((values) => ({...values, [seller.id]: false}));
+        }, 750);
+      } else {
+        setSellerCartQuantities((values) => ({...values, [seller.id]: nextQuantity}));
       }
     } catch {}
   };
@@ -178,12 +182,12 @@ export function ProductDetail({ slug }: { slug: string }) {
                       <button type="button" onClick={()=>setChatOpen(true)} aria-label="گفت‌وگو با فروشنده" className="flex h-12 w-[68px] shrink-0 items-center justify-center rounded-full bg-[#F3F6F8] text-[#263746] transition-all duration-300 hover:bg-[#E5F2FA] hover:text-[#1684C4]"><MessageCircle size={17}/></button>
                       {((sellerCartQuantities[seller.id] ?? 0) > 0) ? (
                         <div className="flex h-11 w-[112px] items-center justify-between rounded-full border border-[#1684C4] bg-white px-1 text-[#1684C4]" dir="rtl">
-                          <button type="button" onClick={()=>updateSellerCart(seller,(sellerCartQuantities[seller.id] ?? 1)+1)} className="flex h-full w-8 items-center justify-center transition-colors hover:bg-[#EAF5FB]"><Plus size={19}/></button>
-                          <span className="text-[18px] font-medium tabular-nums" style={{fontFamily: '"DanaFaNum",sans-serif'}}>{sellerCartQuantities[seller.id]}</span>
-                          <button type="button" onClick={()=>updateSellerCart(seller,Math.max(0,(sellerCartQuantities[seller.id] ?? 1)-1))} className="flex h-full w-8 items-center justify-center transition-colors hover:bg-[#EAF5FB]">{sellerCartQuantities[seller.id]===1?<Trash2 size={21}/>:<Minus size={21}/>}</button>
+                          <button type="button" onClick={()=>updateSellerCart(seller,(sellerCartQuantities[seller.id] ?? 1)+1)} className="flex h-full w-8 items-center justify-center rounded-full transition-colors hover:bg-[#EAF5FB]"><Plus size={19}/></button>
+                          <span className="text-[18px] font-medium tabular-nums" style={{fontFamily: '"DanaFaNum",sans-serif'}}>{sellerCartQuantities[seller.id].toLocaleString("fa-IR")}</span>
+                          <button type="button" onClick={()=>updateSellerCart(seller,Math.max(0,(sellerCartQuantities[seller.id] ?? 1)-1))} className="flex h-full w-8 items-center justify-center rounded-full rounded-full transition-colors hover:bg-[#EAF5FB]">{sellerCartQuantities[seller.id]===1?<Trash2 size={21}/>:<Minus size={21}/>}</button>
                         </div>
                       ) : (
-                        <button type="button" onClick={()=>updateSellerCart(seller,1,true)} disabled={!!sellerCartLoading[seller.id]} className="flex h-12 min-w-[184px] items-center justify-center gap-2 rounded-full bg-[#1684C4] px-6 text-[14px] font-semibold text-white transition-all duration-300 hover:bg-[#0F73AF] disabled:opacity-70">{sellerCartLoading[seller.id]?<LoaderCircle size={17} className="animate-spin"/>:<>افزودن به سبد خرید <ShoppingCart size={16}/></>}</button>
+                        <button type="button" onClick={()=>updateSellerCart(seller,1,true)} disabled={!!sellerCartLoading[seller.id]} className="flex h-12 min-w-[184px] items-center justify-center gap-2 rounded-full bg-[#1684C4] px-6 text-[14px] font-semibold text-white transition-all duration-300 hover:bg-[#0F73AF] disabled:opacity-70">{sellerCartLoading[seller.id]?<span className="inline-flex items-center gap-1" aria-label="در حال افزودن"><i className="h-1.5 w-1.5 animate-bounce rounded-full bg-white [animation-delay:-0.24s]"/><i className="h-1.5 w-1.5 animate-bounce rounded-full bg-white [animation-delay:-0.12s]"/><i className="h-1.5 w-1.5 animate-bounce rounded-full bg-white"/></span>:<>افزودن به سبد خرید <ShoppingCart size={16}/></>}</button>
                       )}
                     </div>
                   </div>
