@@ -133,15 +133,18 @@ export function ProductDetail({ slug }: { slug: string }) {
                 <div dir="rtl" className="mb-4 flex flex-col items-start gap-2 text-right"><h2 className="text-right text-[18px] font-bold leading-none text-[#202833] sm:text-xl" style={{fontFamily: '"KalamehFaNum", sans-serif'}}>فروشندگان این کالا</h2><span className="text-right text-[12px] font-bold leading-none text-[#89949E]" style={{fontFamily: '"DanaFaNum", sans-serif'}}>از ۱۵ فروشنده معتبر</span><p className="text-right text-[10px] font-normal leading-[1.8] text-[#89949E]" style={{fontFamily: '"DanaFaNum", sans-serif'}}>دسترسی به محصولات متنوع از فروشگاه‌های مختلف.</p></div>
                 {sellerOptions.map((seller,index)=><article key={seller.id} className={`mb-3 rounded-[17px] border bg-white px-3 py-3 shadow-[0_2px_10px_rgba(30,55,75,0.035)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_8px_22px_rgba(30,55,75,0.08)] sm:px-4 sm:py-3.5 ${selectedSellerId===seller.id?"border-[#D7EAF5]":"border-transparent"}`}>
                   <div className="flex flex-row items-start justify-between gap-2" dir="rtl">
-                    <div className="flex shrink-0 items-center gap-1.5 text-[12px] font-semibold text-[#35434F]">
+                    <div className="flex shrink-0 items-center gap-1.5 text-right text-[16px] font-medium leading-none text-[#35434F]" style={{fontFamily: '"DanaFaNum", sans-serif'}}>
                       <img src={assetPath("/images/logo-brand/xiaomi.svg")} alt="شیائومی" width={23} height={23} className="h-[23px] w-[23px] object-contain"/>
-                      <span>{seller.name}</span>
+                      <div className="flex flex-col items-start gap-1">
+                        <span>{seller.name}</span>
+                        <span className="text-[12px] font-normal leading-none text-[#89949E]">تهران</span>
+                      </div>
                     </div>
                     <div className="flex flex-wrap items-center justify-end gap-1">
-                      {seller.tags.map((tag,i)=><span key={tag} className={`rounded-md px-2 py-1 text-[8px] font-semibold text-white ${i===0&&seller.best?"bg-[#6B35C8]":tag.includes("ارسال")?"bg-[#087A91]":"bg-[#477C27]"}`}>{tag}</span>)}
+                      {seller.tags.map((tag,i)=><span key={tag} className={`rounded-md px-2 py-1 text-[12px] font-semibold leading-none text-white ${i===0&&seller.best?"bg-[#6B35C8]":tag.includes("ارسال")?"bg-[#087A91]":"bg-[#477C27]"}`}>{tag}</span>)}
                     </div>
                   </div>
-                  <p className="mt-4 text-right text-[15px] font-bold leading-[1.8] text-[#202833]" dir="rtl" style={{fontFamily: '"KalamehFaNum", sans-serif'}}>اندروید باکس شیائومی مدل TV Box S 3rd Gen global version</p>
+                  <p className="mt-4 text-right text-[16px] font-bold leading-none text-[#202833]" dir="rtl" style={{fontFamily: '"DanaFaNum", sans-serif'}}>اندروید باکس شیائومی مدل TV Box S 3rd Gen global version</p>
                   <div className="mt-2 flex flex-row items-center justify-between gap-3" dir="rtl">
                     <span className="flex items-center gap-1 text-right text-[10px] text-[#89949E]"><Truck size={12} className="shrink-0 text-[#1684C4]"/>{seller.delivery}</span>
                     <p dir="rtl" className="shrink-0 text-right text-[16px] font-bold tabular-nums text-[#263746]" style={{fontFamily: '"Dana", sans-serif'}}>{seller.price}<span className="mr-1 text-[10px] font-normal text-[#89949E]">تومان</span></p>
