@@ -31,6 +31,7 @@ export function CategoryArchive({ slug }: { slug: string }) {
   const [availableOnly, setAvailableOnly] = useState(true);
   const [discountOnly, setDiscountOnly] = useState(true);
   const [filtersOpen, setFiltersOpen] = useState(false);
+  const [filterCountLoading, setFilterCountLoading] = useState(false);
   const [visibleCount, setVisibleCount] = useState(9);
   const [loadingMore, setLoadingMore] = useState(false);
   const loadMoreRef = useRef<HTMLDivElement | null>(null);
@@ -58,9 +59,16 @@ export function CategoryArchive({ slug }: { slug: string }) {
     const colorLabels: Record<string, string> = { black: "مشکی", white: "سفید", silver: "نقره‌ای", gray: "خاکستری" };
     const colorMatch = selectedColors.length === 0 || selectedColors.some((color) => product.options?.some((option) => option.label.includes(colorLabels[color])));
     return brandMatch && categoryMatch && searchMatch && priceMatch && discountMatch && colorMatch;
-  }), [selectedBrands, selectedCategories, query, appliedMinPrice, appliedMaxPrice, discountOnly, availableOnly]);
+  }), [selectedBrands, selectedCategories, query, appliedMinPrice, appliedMaxPrice, discountOnly, availableOnly, selectedColors]);
 
   useEffect(() => { setVisibleCount(9); }, [selectedBrands, selectedCategories, query, appliedMinPrice, appliedMaxPrice, selectedColors, discountOnly, availableOnly, sortBy]);
+
+  useEffect(() => {
+    if (!filtersOpen) return;
+    setFilterCountLoading(true);
+    const timeout = window.setTimeout(() => setFilterCountLoading(false), 550);
+    return () => window.clearTimeout(timeout);
+  }, [filtersOpen, selectedBrands, selectedCategories, selectedColors, appliedMinPrice, appliedMaxPrice, minPrice, maxPrice, availableOnly, discountOnly]);
 
   useEffect(() => {
     const node = loadMoreRef.current;
@@ -137,7 +145,7 @@ export function CategoryArchive({ slug }: { slug: string }) {
         <div className="flex h-[100dvh] w-full flex-col overflow-hidden bg-white pt-[env(safe-area-inset-top)]" onClick={e=>e.stopPropagation()}>
           <div className="flex shrink-0 items-center justify-between border-b border-[#E9EDF1] px-5 py-4"><h2 className="font-bold">فیلترها</h2><button onClick={()=>setFiltersOpen(false)} aria-label="بستن" className="rounded-full p-2 transition hover:bg-[#F3F5F7]"><X size={20}/></button></div>
           <div className="min-h-0 flex-1 overflow-y-auto p-4">{renderFilters()}</div>
-          <div className="shrink-0 border-t border-[#E9EDF1] bg-white p-4"><button type="button" onClick={()=>setFiltersOpen(false)} className="h-11 w-full rounded-full bg-[#1684C4] text-white">نمایش محصولات</button></div>
+          <div className="shrink-0 border-t border-[#E9EDF1] bg-white p-4"><button type="button" onClick={()=>setFiltersOpen(false)} disabled={filterCountLoading} className="flex h-11 w-full items-center justify-center gap-2 rounded-full bg-[#1684C4] text-[13px] font-semibold text-white transition-colors disabled:cursor-wait"><span>{filterCountLoading ? "در حال محاسبه" : "مشاهده " + filteredProducts.length.toLocaleString("fa-IR") + " محصول"}</span>{filterCountLoading && <span className="flex items-center gap-1" aria-label="در حال بارگذاری"><i className="h-1 w-1 animate-bounce rounded-full bg-white [animation-delay:-0.2s]"/><i className="h-1 w-1 animate-bounce rounded-full bg-white [animation-delay:-0.1s]"/><i className="h-1 w-1 animate-bounce rounded-full bg-white"/></span>}</button><p className="mt-2 text-center text-[10px] text-[#89949E]">تعداد محصولات با فیلترهای فعال</p></div>
         </div>
       </div>}
       <div className="h-12 lg:h-16" aria-hidden="true"/>
