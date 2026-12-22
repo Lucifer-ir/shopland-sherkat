@@ -285,8 +285,8 @@ export function ProductDetail({ slug }: { slug: string }) {
                     <h2 className="mt-4 text-[32px] font-bold leading-[1.05] text-white" style={{fontFamily: '"KalamehFaNum", sans-serif'}}>خرید به روز ترین گوشی ها،</h2>
                     <p className="mt-4 text-[16px] font-medium leading-[1.6] text-white/80" style={{fontFamily: '"DanaFaNum", sans-serif'}}>از جدیدترین محصولات دیجیتال تا لوازم خانه، پوشاک و سبک زندگی؛ هر چیزی که نیاز داری با چند کلیک پیدا کن.</p>
                   </div>
-                  <div className="relative z-[1] mx-auto mt-4 min-h-[260px] w-[80%] flex-1 sm:mt-2 sm:min-h-0 sm:w-full lg:absolute lg:bottom-0 lg:left-1/2 lg:mt-0 lg:h-[687px] lg:w-[600px] lg:max-w-none lg:-translate-x-1/2 lg:flex-none">
-                    <Image src={assetPath("/images/home/herro/iphone_18.png")} alt="گوشی آیفون ۱۸" fill sizes="(max-width: 640px) 80vw, 600px" className="object-contain object-bottom transition-transform duration-700 group-hover:scale-[1.02]"/>
+                  <div className="relative z-[1] mx-auto mt-4 min-h-[260px] w-[80%] flex-1 sm:mt-2 sm:min-h-0 sm:w-full lg:relative lg:bottom-auto lg:left-auto lg:mt-4 lg:h-[470px] lg:w-[80%] lg:max-w-full lg:translate-x-0 lg:flex-none">
+                    <Image src={assetPath("/images/home/herro/iphone_18.png")} alt="گوشی آیفون ۱۸" fill sizes="(max-width: 640px) 80vw, 80vw" className="object-contain object-bottom transition-transform duration-700 group-hover:scale-[1.02]"/>
                   </div>
                 </div>
               </a>
