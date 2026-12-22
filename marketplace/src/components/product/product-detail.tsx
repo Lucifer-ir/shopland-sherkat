@@ -142,15 +142,15 @@ export function ProductDetail({ slug }: { slug: string }) {
               </div>
               <div className="relative order-1 mx-auto flex h-[308.76px] w-full max-w-[354px] items-center justify-center overflow-hidden rounded-[24px] bg-white p-6 lg:order-2 lg:mx-0 lg:h-[546px] lg:w-[626px] lg:max-w-none">
                 <Image src={assetPath(productImages[activeImage])} alt="تلویزیون LED هوشمند دوو مدل ۵۵ اینچ" fill priority sizes="(max-width: 1024px) 354px, 626px" className="object-contain p-6" />
-                <div className="pointer-events-none absolute inset-x-0 bottom-0 z-[1] h-[64px] bg-gradient-to-b from-[#BDBDBD]/90 via-[#777777]/90 to-[#292929]/95" />
+                <div className="pointer-events-none absolute inset-x-0 bottom-0 z-[1] h-[88px] bg-[linear-gradient(to_bottom,transparent_0%,rgba(0,0,0,0.08)_24%,rgba(0,0,0,0.38)_62%,rgba(0,0,0,0.78)_100%)]" />
                 <div className="absolute left-4 top-4 z-10 flex items-center gap-2" dir="ltr">
                   <button type="button" onClick={() => setFavorite(!favorite)} aria-label="افزودن به علاقه‌مندی‌ها" className="flex h-8 w-8 items-center justify-center rounded-full bg-white/90 text-[#687783] shadow-sm backdrop-blur"><Heart size={15} fill={favorite ? "currentColor" : "none"} /></button>
                   <button type="button" aria-label="جست‌وجو" className="flex h-8 w-8 items-center justify-center rounded-full bg-white/90 text-[#687783] shadow-sm backdrop-blur"><Search size={15} /></button>
                   <button type="button" aria-label="اشتراک‌گذاری" className="flex h-8 w-8 items-center justify-center rounded-full bg-white/90 text-[#687783] shadow-sm backdrop-blur"><Share2 size={15} /></button>
                 </div>
-                <div className="absolute inset-x-0 bottom-0 z-10 flex h-[64px] items-center justify-between px-8 text-white lg:px-12" dir="ltr">
-                  <button type="button" onClick={() => setActiveImage((value) => (value + productImages.length - 1) % productImages.length)} aria-label="تصویر قبلی" className="flex h-10 w-10 items-center justify-center"><ArrowLeft size={28} strokeWidth={3} /></button>
-                  <span className="text-[24px] font-semibold leading-none tracking-[0.08em] text-white" style={{ fontFamily: '"Dana", sans-serif' }}>{activeImage + 1} / {productImages.length}</span>
+                <div className="absolute bottom-5 left-1/2 z-10 flex h-5 w-[116px] -translate-x-1/2 items-center justify-between gap-6 text-white" dir="ltr">
+                  <button type="button" onClick={() => setActiveImage((value) => (value + productImages.length - 1) % productImages.length)} aria-label="تصویر قبلی" className="flex h-10 w-10 items-center justify-center"><ArrowLeft size={18} strokeWidth={2.5} /></button>
+                  <span className="whitespace-nowrap text-[14px] font-normal leading-none tracking-[0] text-right text-white" style={{ fontFamily: '"DanaFaNum", sans-serif' }}>{activeImage + 1} / {productImages.length}</span>
                   <button type="button" onClick={() => setActiveImage((value) => (value + 1) % productImages.length)} aria-label="تصویر بعدی" className="flex h-10 w-10 items-center justify-center"><ArrowLeft size={28} strokeWidth={3} className="rotate-180" /></button>
                 </div>
               </div>
