@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowLeft, Check, ChevronLeft, ChevronRight, Copy, Heart, MessageCircle, Minus, Plus, Scale, Share2, ShieldCheck, ShoppingCart, Truck, X, AlertCircle, CreditCard, Star, Trash2, LoaderCircle } from "lucide-react";
+import { ArrowLeft, Check, ChevronLeft, ChevronRight, Copy, Heart, MessageCircle, Minus, Plus, Scale, Share2, ShieldCheck, ShoppingCart, Truck, X, AlertCircle, CreditCard, Star, Trash2, LoaderCircle, ThumbsUp, ThumbsDown } from "lucide-react";
 import { SiteHeader } from "@/components/layout/header/site-header";
 import { SiteFooter } from "@/components/layout/footer/site-footer";
 import { assetPath } from "@/lib/asset-path";
@@ -241,12 +241,12 @@ export function ProductDetail({ slug }: { slug: string }) {
               </article>
 
               <article id="product-reviews" className="scroll-mt-28 rounded-[22px] bg-[#F4F6FA] p-4 sm:p-5">
-                <div className="flex items-start justify-between gap-3">
+                <div className="flex items-start justify-between gap-3" dir="rtl">
                   <div className="min-w-0 text-right">
                     <h2 className="text-[18px] font-bold leading-none text-[#202833] sm:text-[20px]" style={{fontFamily: '"KalamehFaNum", sans-serif'}}>تجربه خریدها</h2>
                     <p className="mt-3 text-[12px] font-medium leading-none text-[#687681]" style={{fontFamily: '"DanaFaNum", sans-serif'}}>نظرات برای محصول اندروید باکس <span className="mr-1 text-[#F5B544]">★</span><span className="text-[#35434F]">۴.۸</span> <span className="text-[#89949E]">از ۵ امتیاز</span></p>
-                    <button type="button" onClick={()=>setChatOpen(true)} className="mt-4 inline-flex h-9 items-center gap-2 rounded-full bg-[#1684C4] px-4 text-[11px] font-semibold text-white transition-all duration-300 hover:bg-[#0F73AF] hover:shadow-md" style={{fontFamily: '"DanaFaNum", sans-serif'}}><MessageCircle size={14}/>ثبت نظر</button>
                   </div>
+                  <button type="button" onClick={()=>setChatOpen(true)} className="inline-flex h-9 shrink-0 items-center gap-2 rounded-full bg-[#1684C4] px-4 text-[11px] font-semibold text-white transition-all duration-300 hover:bg-[#0F73AF] hover:shadow-md" style={{fontFamily: '"DanaFaNum", sans-serif'}}><MessageCircle size={14}/>ثبت نظر</button>
                 </div>
                 {[
                   ["احمد رضایی","سلام کیفیت و ارسال و همه چیز اوکیه پیگیریشونم خداروشکر خوبه سفارش بدید","۱۹ آذر ۱۴۰۵"],
@@ -270,8 +270,8 @@ export function ProductDetail({ slug }: { slug: string }) {
                   <div className="mt-3 flex items-center justify-between gap-2 text-[12px] font-normal text-[#89949E]" style={{fontFamily: '"DanaFaNum", sans-serif'}}>
                     <span>آیا این نظر برایتان مفید بود؟</span>
                     <div className="flex items-center gap-3">
-                      <button type="button" aria-label="این نظر مفید بود" className="flex h-7 w-7 items-center justify-center rounded-full bg-[#F7F9FB] transition-colors hover:bg-[#EAF4FA] hover:text-[#1684C4]">♡</button>
-                      <button type="button" aria-label="این نظر مفید نبود" className="flex h-7 w-7 items-center justify-center rounded-full bg-[#F7F9FB] transition-colors hover:bg-[#EAF4FA] hover:text-[#1684C4]">♧</button>
+                      <button type="button" aria-label="این نظر مفید بود" className="flex h-7 w-7 items-center justify-center rounded-full bg-[#F7F9FB] transition-colors hover:bg-[#EAF4FA] hover:text-[#1684C4]"><ThumbsUp size={14}/></button>
+                      <button type="button" aria-label="این نظر مفید نبود" className="flex h-7 w-7 items-center justify-center rounded-full bg-[#F7F9FB] transition-colors hover:bg-[#EAF4FA] hover:text-[#1684C4]"><ThumbsDown size={14}/></button>
                     </div>
                   </div>
                 </div>)}
