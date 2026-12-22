@@ -31,7 +31,7 @@ export function CategoryArchive({ slug }: { slug: string }) {
   const loadMoreRef = useRef<HTMLDivElement | null>(null);
   const [expanded, setExpanded] = useState({ price: true, brand: true, color: false, category: false, seller: false });
 
-  const categoryTitles: Record<string, string> = { digital: "کالای دیجیتال", "audio-visual": "صوتی و تصویری", mobile: "موبایل و تبلت", laptops: "لپ‌تاپ", gaming: "بازی و سرگرمی", fashion: "مد و پوشاک", home: "خانه و آشپزخانه", beauty: "زیبایی و سلامت", sports: "ورزش و سفر", supermarket: "کالاهای سوپرمارکتی" };
+  const categoryTitles: Record<string, string> = { digital: "کالای دیجیتال", "audio-visual": "صوتی و تصویری", mobile: "موبایل و تبلت", laptops: "لپ‌تاپ", gaming: "بازی و سرگرمی", fashion: "مد و پوشاک", home: "خانه و آشپزخانه", beauty: "زیبایی و سلامت", sports: "ورزش و سفر", supermarket: "کالاهای سوپرمارکتی", shop: "فروشگاه" };
   const categoryTitle = categoryTitles[slug] ?? "محصولات";
   const filteredProducts = useMemo(() => products.filter((product) => {
     const brandMatch = selectedBrands.length === 0 || selectedBrands.some((brand) =>
@@ -74,7 +74,7 @@ export function CategoryArchive({ slug }: { slug: string }) {
 
   const Filters = () => (
     <aside className="rounded-[22px] bg-[#F4F6FA] p-5" dir="rtl">
-      <div className="mb-6 flex items-center justify-between"><h2 className="text-[18px] font-bold text-[#202833]" style={{fontFamily:"KalamehFaNum,sans-serif"}}>فیلترها</h2><button type="button" onClick={() => setExpanded((current) => ({...current, price: !current.price, brand: !current.brand}))} aria-label="جمع کردن فیلترها"><ChevronUp size={17}/></button></div>
+      <div className="mb-6 flex items-center justify-start"><h2 className="text-[18px] font-bold text-[#202833]" style={{fontFamily:"KalamehFaNum,sans-serif"}}>فیلترها</h2></div>
       <div className="border-b border-[#E5E9EE] pb-5">
         <button type="button" onClick={()=>toggleSection("price")} className="flex w-full flex-row-reverse items-center justify-between text-[13px] font-bold text-[#303B46]"><span>محدوده قیمت</span>{expanded.price?<ChevronUp size={15}/>:<ChevronDown size={15}/>}</button>
         {expanded.price && <div className="mt-4 space-y-3">
