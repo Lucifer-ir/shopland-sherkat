@@ -195,7 +195,7 @@ export function BestSellingMobile() {
       <div className="relative z-20 mb-4 flex flex-col gap-3 sm:mb-5 sm:flex-row sm:items-end sm:justify-between">
         <div className="min-w-0 text-right">
           <h2 id="best-selling-mobile-title" className="text-right text-[20px] font-bold leading-[1] text-[#202833] lg:text-white" style={{ fontFamily: '"KalamehFaNum", sans-serif', fontWeight: 700 }}>پرفروش‌ترین‌های موبایل</h2>
-          <p className="mt-[5px] mb-[10px] text-right text-[16px] font-medium leading-[1] text-[#9299A1] lg:text-white/85" style={{ fontFamily: '"DanaFaNum", sans-serif', fontWeight: 500 }}>برترین‌ها را با بهترین قیمت بخرید</p>
+          <p className="mt-[15px] mb-[10px] text-right text-[16px] font-medium leading-[1] text-[#9299A1] lg:text-white/85" style={{ fontFamily: '"DanaFaNum", sans-serif', fontWeight: 500 }}>برترین‌ها را با بهترین قیمت بخرید</p>
         </div>
         <div role="tablist" aria-label="دسته‌بندی پرفروش‌ها" className="flex h-[50px] w-full items-center gap-0 overflow-x-auto rounded-[22px] border border-[#E8EAED] bg-[#F5F6F8] p-[4px] sm:h-auto sm:w-auto sm:gap-1 sm:rounded-full sm:border-0 sm:bg-[#F4F6F8] sm:p-1">
           {filters.map((filter) => {
