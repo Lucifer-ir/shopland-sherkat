@@ -241,12 +241,12 @@ export function ProductDetail({ slug }: { slug: string }) {
               </article>
 
               <article id="product-reviews" className="scroll-mt-28 rounded-[22px] bg-[#F4F6FA] p-4 sm:p-5">
-                <div className="flex items-start justify-between gap-3" dir="rtl">
-                  <div className="min-w-0 text-right">
+                <div className="flex flex-col items-stretch gap-3">
+                  <div className="w-full text-right" dir="rtl">
                     <h2 className="text-[18px] font-bold leading-none text-[#202833] sm:text-[20px]" style={{fontFamily: '"KalamehFaNum", sans-serif'}}>تجربه خریدها</h2>
                     <p className="mt-3 text-[12px] font-medium leading-none text-[#687681]" style={{fontFamily: '"DanaFaNum", sans-serif'}}>نظرات برای محصول اندروید باکس <span className="mr-1 text-[#F5B544]">★</span><span className="text-[#35434F]">۴.۸</span> <span className="text-[#89949E]">از ۵ امتیاز</span></p>
                   </div>
-                  <button type="button" onClick={()=>setChatOpen(true)} className="inline-flex h-9 shrink-0 items-center gap-2 rounded-full bg-[#1684C4] px-4 text-[11px] font-semibold text-white transition-all duration-300 hover:bg-[#0F73AF] hover:shadow-md" style={{fontFamily: '"DanaFaNum", sans-serif'}}><MessageCircle size={14}/>ثبت نظر</button>
+                  <button type="button" onClick={()=>setChatOpen(true)} className="inline-flex h-9 w-fit shrink-0 items-center gap-2 self-start rounded-full bg-[#1684C4] px-4 text-[11px] font-semibold text-white transition-all duration-300 hover:bg-[#0F73AF] hover:shadow-md" style={{fontFamily: '"DanaFaNum", sans-serif'}}><MessageCircle size={14}/>ثبت نظر</button>
                 </div>
                 {[
                   ["احمد رضایی","سلام کیفیت و ارسال و همه چیز اوکیه پیگیریشونم خداروشکر خوبه سفارش بدید","۱۹ آذر ۱۴۰۵"],
