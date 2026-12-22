@@ -194,15 +194,15 @@ export function BestSellingMobile() {
     >
       <div className="relative z-20 mb-4 flex flex-col gap-3 sm:mb-5 sm:flex-row sm:items-end sm:justify-between">
         <div className="min-w-0 text-right">
-          <h2 id="best-selling-mobile-title" className="text-[17px] font-extrabold leading-7 text-[#202833] lg:text-white sm:text-[20px]">پرفروش‌ترین‌های موبایل</h2>
-          <p className="mt-1 text-[10px] leading-5 text-[#9299A1] lg:text-white/85 sm:text-[11px]">برترین‌ها را با بهترین قیمت بخرید</p>
+          <h2 id="best-selling-mobile-title" className="text-right text-[20px] font-bold leading-[1] text-[#202833] lg:text-white" style={{ fontFamily: '"KalamehFaNum", sans-serif', fontWeight: 700 }}>پرفروش‌ترین‌های موبایل</h2>
+          <p className="mt-2 text-right text-[16px] font-medium leading-[1] text-[#9299A1] lg:text-white/85" style={{ fontFamily: '"DanaFaNum", sans-serif', fontWeight: 500 }}>برترین‌ها را با بهترین قیمت بخرید</p>
         </div>
-        <div role="tablist" aria-label="دسته‌بندی پرفروش‌ها" className="flex w-fit max-w-full items-center gap-1 overflow-x-auto rounded-full bg-[#F3F5F7] p-1">
+        <div role="tablist" aria-label="دسته‌بندی پرفروش‌ها" className="flex h-[50px] w-full items-center gap-0 overflow-x-auto rounded-[22px] border border-[#E8EAED] bg-[#F5F6F8] p-[4px] sm:h-auto sm:w-auto sm:gap-1 sm:rounded-full sm:border-0 sm:bg-[#F4F6F8] sm:p-1">
           {filters.map((filter) => {
             const active = activeFilter === filter.id;
             return (
               <button key={filter.id} type="button" role="tab" aria-selected={active} onClick={() => setActiveFilter(filter.id)}
-                className={`shrink-0 rounded-full px-4 py-2.5 text-[10px] font-medium transition-all duration-300 sm:px-5 sm:text-[11px] ${active ? "bg-white text-[#398BC5] shadow-[0_1px_4px_rgba(30,55,75,0.10)]" : "text-[#737D87] hover:text-[#263746]"}`}>
+                className={`flex h-full flex-1 shrink-0 items-center justify-center rounded-[17px] px-2 py-1 text-[14px] font-semibold leading-5 transition-all duration-300 sm:h-auto sm:flex-none sm:rounded-full sm:px-4 sm:py-2 ${active ? "bg-white text-[#398BC5] shadow-sm" : "text-[#737D87] hover:text-[#263746]"}`}>
                 {filter.label}
               </button>
             );
