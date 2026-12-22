@@ -18,7 +18,7 @@ const categoryOptions = ["تلویزیون", "لپ‌تاپ", "کنسول باز
 
 export function CategoryArchive({ slug }: { slug: string }) {
   const [favoriteIds, setFavoriteIds] = useState<string[]>([]);
-  const [selectedBrands, setSelectedBrands] = useState<string[]>(["شیائومی"]);
+  const [selectedBrands, setSelectedBrands] = useState<string[]>([]);
   const [selectedCategories, setSelectedCategories] = useState<string[]>([]);
   const [minPrice, setMinPrice] = useState("");
   const [maxPrice, setMaxPrice] = useState("");
@@ -97,10 +97,11 @@ export function CategoryArchive({ slug }: { slug: string }) {
           <h1 className="text-[18px] font-bold text-[#202833]" style={{fontFamily:'"KalamehFaNum",sans-serif'}}>{categoryTitle}</h1>
           <button type="button" onClick={()=>setFiltersOpen(true)} className="inline-flex h-10 items-center gap-2 rounded-full border border-[#E2E7EC] px-4 text-[12px]"><SlidersHorizontal size={15}/>فیلترها</button>
         </div>
-        <div className="grid grid-cols-1 items-start gap-5 lg:grid-cols-[minmax(0,1fr)_320px]">
-          <section className="min-w-0">
+        <div className="grid grid-cols-1 items-start gap-5 lg:grid-cols-[320px_minmax(0,1fr)]">
+          <div className="hidden lg:col-start-1 lg:row-start-1 lg:block"><Filters/></div>
+          <section className="order-2 min-w-0 lg:order-none lg:col-start-2 lg:row-start-1">
             <div className="hidden lg:flex items-center justify-between pb-4"><h1 className="text-[20px] font-bold text-[#202833]" style={{fontFamily:'"KalamehFaNum",sans-serif'}}>{categoryTitle}</h1><span className="text-[11px] text-[#89949E]">{filteredProducts.length} کالا</span></div>
-            <div className="grid grid-cols-1 justify-items-center gap-4 sm:grid-cols-2 xl:grid-cols-3 xl:justify-items-start">
+            <div className="grid grid-cols-1 justify-items-center gap-4 sm:grid-cols-2 2xl:grid-cols-3 2xl:justify-items-start">
               {filteredProducts.map((product,index)=><ProductCard key={product.id} product={product} isFavorite={favoriteIds.includes(product.id)} onToggleFavorite={()=>setFavoriteIds(current=>current.includes(product.id)?current.filter(id=>id!==product.id):[...current,product.id])} onQuickView={()=>{window.location.href=product.href;}}/>)}
             </div>
             {filteredProducts.length===0 && <div className="rounded-2xl bg-[#F4F6FA] p-10 text-center text-[13px] text-[#89949E]">محصولی با این فیلترها پیدا نشد.</div>}
