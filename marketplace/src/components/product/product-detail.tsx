@@ -140,7 +140,6 @@ export function ProductDetail({ slug }: { slug: string }) {
                 <button type="button" onClick={()=>setSellerOpen(true)} className="mt-1 flex w-full items-center justify-center gap-1 py-2 text-[10px] font-semibold text-[#1684C4] transition hover:gap-2">مشاهده همه فروشندگان <ChevronLeft size={13}/></button>
               </section>
             </div>
-          </section>
 
             <aside className="order-2 min-w-0 space-y-4 lg:order-2 lg:self-start">
               <article id="product-description" className="scroll-mt-28 rounded-[22px] bg-[#F4F6FA] p-4 sm:p-5">
