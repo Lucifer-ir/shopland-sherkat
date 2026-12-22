@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowLeft, Check, ChevronLeft, Heart, MessageCircle, Minus, Plus, Share2, ShieldCheck, ShoppingCart, Truck } from "lucide-react";
+import { ArrowLeft, Check, ChevronLeft, Heart, MessageCircle, Minus, Plus, Search, Share2, ShieldCheck, ShoppingCart, Truck } from "lucide-react";
 import { SiteHeader } from "@/components/layout/header/site-header";
 import { SiteFooter } from "@/components/layout/footer/site-footer";
 import { assetPath } from "@/lib/asset-path";
@@ -140,8 +140,14 @@ export function ProductDetail({ slug }: { slug: string }) {
                 ))}
                 <div className="flex aspect-square w-[72px] min-w-[72px] items-center justify-center rounded-[12px] bg-white text-[10px] text-[#929BA5] lg:w-full lg:min-w-0 lg:rounded-[16px]">+۲۰ تصویر</div>
               </div>
-              <div className="relative order-1 flex min-h-[300px] items-center justify-center overflow-hidden rounded-[16px] bg-[#F4F6FA] sm:min-h-[360px] lg:order-2 lg:min-h-[560px] lg:rounded-[20px] lg:bg-white">
+              <div className="relative order-1 flex min-h-[300px] items-center justify-center overflow-hidden rounded-[16px] bg-white sm:min-h-[360px] lg:order-2 lg:min-h-[560px] lg:rounded-[20px]">
                 <Image src={assetPath(productImages[activeImage])} alt="تلویزیون LED هوشمند دوو مدل ۵۵ اینچ" fill priority sizes="(max-width: 1024px) 100vw, 760px" className="object-contain p-5 sm:p-7 lg:p-12" />
+                <div className="pointer-events-none absolute inset-x-0 bottom-0 z-[1] h-20 bg-gradient-to-t from-[#202833]/55 via-[#202833]/15 to-transparent" />
+                <div className="absolute left-4 top-4 z-10 flex items-center gap-2" dir="ltr">
+                  <button type="button" onClick={() => setFavorite(!favorite)} aria-label="افزودن به علاقه‌مندی‌ها" className="flex h-8 w-8 items-center justify-center rounded-full bg-white/90 text-[#687783] shadow-sm backdrop-blur"><Heart size={15} fill={favorite ? "currentColor" : "none"} /></button>
+                  <button type="button" aria-label="جست‌وجو" className="flex h-8 w-8 items-center justify-center rounded-full bg-white/90 text-[#687783] shadow-sm backdrop-blur"><Search size={15} /></button>
+                  <button type="button" aria-label="اشتراک‌گذاری" className="flex h-8 w-8 items-center justify-center rounded-full bg-white/90 text-[#687783] shadow-sm backdrop-blur"><Share2 size={15} /></button>
+                </div>
                 <div className="absolute bottom-4 left-1/2 flex -translate-x-1/2 items-center gap-5 rounded-full bg-[#202833]/65 px-4 py-2 text-[10px] text-white backdrop-blur">
                   <button type="button" onClick={() => setActiveImage((value) => (value + productImages.length - 1) % productImages.length)} aria-label="تصویر قبلی"><ArrowLeft size={14} /></button>
                   <span>{activeImage + 1} / {productImages.length}</span>
