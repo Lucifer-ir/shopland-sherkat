@@ -124,8 +124,18 @@ export function HomeAppliancesShowcase() {
             strokeWidth={1.5}
           />
           <span className="absolute right-4 top-4 z-10 flex max-w-[72%] flex-col text-right sm:right-6 sm:top-6">
-            <span className="text-[13px] font-extrabold leading-6 sm:text-[17px] sm:leading-7">پرفروش‌ترین‌های لوازم خانه</span>
-            <span className="mt-1 text-[9px] leading-5 text-white/90 sm:text-[11px]">انتخاب‌های محبوب برای خانه‌ای زیباتر</span>
+            <span
+              className="text-[20px] font-bold leading-none tracking-[0] sm:text-[24px]"
+              style={{ fontFamily: '"KalamehFaNum", sans-serif' }}
+            >
+              پرفروش‌ترین‌های لوازم خانه
+            </span>
+            <span
+              className="mt-2 text-center text-[14px] font-normal leading-none tracking-[0]"
+              style={{ fontFamily: '"DanaFaNum", sans-serif' }}
+            >
+              انتخاب‌های محبوب برای خانه‌ای زیباتر
+            </span>
           </span>
         </Link>
       </div>
