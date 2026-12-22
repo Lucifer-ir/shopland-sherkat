@@ -134,11 +134,14 @@ export function ProductDetail({ slug }: { slug: string }) {
             <div className="order-1 flex min-w-0 flex-col gap-[10px] lg:order-1 lg:grid lg:grid-cols-[108px_626px] lg:items-start lg:gap-3">
               <div className="order-2 flex w-full flex-row gap-[10px] overflow-x-auto lg:order-1 lg:h-[546px] lg:w-[108px] lg:flex-col lg:justify-between lg:gap-0 lg:overflow-visible">
                 {productImages.map((src, index) => (
-                  <button key={index} type="button" onClick={() => setActiveImage(index)} aria-label={`تصویر شماره ${index + 1}`} className={`relative h-[73.64px] w-[82.5px] min-w-[82.5px] overflow-hidden rounded-[24px] border bg-white p-[10px] transition lg:h-[96.4px] lg:w-[108px] lg:min-w-[108px] lg:px-6 lg:py-[10px] ${activeImage === index ? "border-[#398BC5]" : "border-[#E8EBEF] hover:border-[#C7D7E3]"}`}>
+                  <button key={index} type="button" onClick={() => setActiveImage(index)} aria-label={`تصویر شماره ${index + 1}`} className={`relative h-[73.64px] w-[82.5px] min-w-[82.5px] overflow-hidden rounded-[24px] border bg-white p-[10px] transition lg:h-[96.4px] lg:w-[108px] lg:min-w-[108px] lg:px-6 lg:py-[10px] ${index === 3 ? "hidden lg:block" : "block"} ${activeImage === index ? "border-[#398BC5]" : "border-[#E8EBEF] hover:border-[#C7D7E3]"}`}>
                     <Image src={assetPath(src)} alt="" fill sizes="(max-width: 1024px) 82px, 108px" className="object-contain p-[10px] lg:px-6 lg:py-[10px]" />
                   </button>
                 ))}
-                <div className="flex h-[73.64px] w-[82.5px] min-w-[82.5px] items-center justify-center rounded-[24px] bg-white text-[10px] text-[#929BA5] lg:h-[96.4px] lg:w-[108px] lg:min-w-[108px]">+۲۰ تصویر</div>
+                <div className="relative flex h-[73.64px] w-[82.5px] min-w-[82.5px] flex-col items-center overflow-hidden rounded-[24px] bg-white pt-3 text-center lg:h-[96.4px] lg:w-[108px] lg:min-w-[108px] lg:pt-3">
+                  <span className="z-10 whitespace-nowrap text-[10px] font-bold leading-none text-[#929BA5] lg:text-[16px]" style={{ fontFamily: '"DanaFaNum", sans-serif' }}>مشاهده بیشتر</span>
+                  <span className="absolute left-1/2 top-[38px] -translate-x-1/2 whitespace-nowrap text-[39.55px] font-extrabold leading-none text-[#C7C9CC] lg:top-[48px] lg:text-[52.61px]" style={{ fontFamily: '"DanaFaNum", sans-serif' }}>+۲۰</span>
+                </div>
               </div>
               <div className="relative order-1 mx-auto flex h-[308.76px] w-full max-w-[354px] items-center justify-center overflow-hidden rounded-[24px] bg-white p-6 lg:order-2 lg:mx-0 lg:h-[546px] lg:w-[626px] lg:max-w-none">
                 <Image src={assetPath(productImages[activeImage])} alt="تلویزیون LED هوشمند دوو مدل ۵۵ اینچ" fill priority sizes="(max-width: 1024px) 354px, 626px" className="object-contain p-6" />
