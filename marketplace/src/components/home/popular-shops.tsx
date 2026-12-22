@@ -152,7 +152,7 @@ export function PopularShops() {
       <div dir="ltr" className="mt-6 flex flex-col items-stretch gap-4 sm:flex-row sm:items-center sm:justify-between">
         <Link
           href="/shops"
-          className="order-2 inline-flex items-center gap-2 self-start text-[10px] font-medium text-[#398BC5] transition-colors hover:text-[#176FA9] sm:order-1 sm:self-auto sm:text-[11px]"
+          className="order-2 inline-flex flex-row-reverse items-center gap-2 self-start text-[10px] font-medium text-[#398BC5] transition-colors hover:text-[#176FA9] sm:order-1 sm:self-auto sm:text-[11px]"
         >
           مشاهده همه فروشگاه‌ها
           <ArrowLeft size={14} />
