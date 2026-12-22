@@ -26,18 +26,18 @@ export function ProductDetail({ slug }: { slug: string }) {
       <SiteHeader />
       <main dir="rtl" data-product-slug={slug} className="min-h-screen bg-white pb-12">
         <div className="mx-auto w-full max-w-[1580px] px-4 pt-5 sm:px-6 lg:px-8">
-          <nav aria-label="مسیر صفحه" className="mb-4 flex items-center gap-2 overflow-hidden whitespace-nowrap text-[12px] text-[#929BA5]" style={{ fontFamily: '"Dana", sans-serif' }}>
+          <nav aria-label="مسیر صفحه" className="mb-4 flex items-center gap-3 overflow-hidden whitespace-nowrap text-[12px] text-[#929BA5]" style={{ fontFamily: '"Dana", sans-serif' }}>
             <Link href="/" className="transition-colors hover:text-[#398BC5]">خانه</Link>
-            <ChevronLeft size={13} />
+            <span aria-hidden="true" className="h-3.5 w-px shrink-0 bg-[#D8DDE3]" />
             <Link href="/categories/digital" className="transition-colors hover:text-[#398BC5]">کالای دیجیتال</Link>
-            <ChevronLeft size={13} />
+            <span aria-hidden="true" className="h-3.5 w-px shrink-0 bg-[#D8DDE3]" />
             <Link href="/categories/digital" className="transition-colors hover:text-[#398BC5]">صوتی و تصویری</Link>
-            <ChevronLeft size={13} />
+            <span aria-hidden="true" className="h-3.5 w-px shrink-0 bg-[#D8DDE3]" />
             <span className="truncate font-semibold text-[#303B46]">تلویزیون هوشمند دوو مدل ۵۵ اینچ</span>
           </nav>
 
-          <section className="grid grid-cols-1 gap-5 rounded-[24px] bg-[#F4F6FA] p-4 lg:grid-cols-[minmax(0,0.82fr)_minmax(0,1.45fr)] lg:gap-6 lg:p-5 xl:p-6">
-            <div className="order-2 min-w-0 lg:order-1">
+          <section className="grid grid-cols-1 gap-5 rounded-[24px] bg-[#F4F6FA] p-4 lg:grid-cols-[minmax(0,1.45fr)_minmax(0,0.82fr)] lg:gap-6 lg:p-5 xl:p-6">
+            <div className="order-1 min-w-0 lg:order-2">
               <div className="flex flex-wrap items-center gap-2">
                 <span className="inline-flex items-center gap-1 rounded-lg bg-[#E7F2FA] px-3 py-1.5 text-[11px] font-semibold text-[#287FB5]">
                   <Check size={13} /> پیشنهاد ویژه فروشگاه
@@ -131,7 +131,7 @@ export function ProductDetail({ slug }: { slug: string }) {
               </div>
             </div>
 
-            <div className="order-1 grid min-w-0 grid-cols-[76px_minmax(0,1fr)] gap-3 lg:order-2 lg:grid-cols-[76px_minmax(0,1fr)]">
+            <div className="order-2 grid min-w-0 grid-cols-[76px_minmax(0,1fr)] gap-3 lg:order-1 lg:grid-cols-[76px_minmax(0,1fr)]">
               <div className="flex flex-col gap-3">
                 {productImages.map((src, index) => (
                   <button key={index} type="button" onClick={() => setActiveImage(index)} aria-label={`تصویر شماره ${index + 1}`} className={`relative aspect-square w-full overflow-hidden rounded-[16px] border bg-white transition ${activeImage === index ? "border-[#398BC5] ring-1 ring-[#398BC5]" : "border-transparent hover:border-[#C7D7E3]"}`}>
