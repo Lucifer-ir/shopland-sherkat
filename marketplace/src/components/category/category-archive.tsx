@@ -117,8 +117,7 @@ export function CategoryArchive({ slug }: { slug: string }) {
           <span className="truncate font-semibold text-[#303B46]">{categoryTitle}</span>
         </nav>
         <div className="mb-4 lg:hidden">
-          <h1 className="mb-3 text-[18px] font-bold text-[#202833]" style={{fontFamily:'"KalamehFaNum",sans-serif'}}>{categoryTitle}</h1>
-          <button type="button" onClick={()=>setFiltersOpen(true)} className="flex h-11 w-full items-center justify-center gap-2 rounded-full bg-[#1684C4] text-[13px] font-semibold text-white"><SlidersHorizontal size={16}/>فیلترها</button>
+          <button type="button" onClick={()=>setFiltersOpen(true)} className="flex h-10 w-full items-center justify-between rounded-[16px] bg-[#F4F6FA] px-4 text-right text-[13px] font-bold text-[#202833] transition-colors active:bg-[#EAF0F5]"><span>فیلترها</span><SlidersHorizontal size={15} className="text-[#303B46]"/></button>
         </div>
         <div className="mt-8 grid grid-cols-1 items-start gap-6 lg:grid-cols-[312px_944px] lg:justify-center">
           <div className="hidden lg:sticky lg:top-28 lg:col-start-1 lg:row-start-1 lg:block lg:self-start">{renderFilters()}</div>
@@ -133,8 +132,8 @@ export function CategoryArchive({ slug }: { slug: string }) {
           </section>
         </div>
       </div>
-      {filtersOpen && <div className="fixed inset-0 z-[100] bg-white" onClick={()=>setFiltersOpen(false)}>
-        <div className="flex h-[100dvh] w-full flex-col overflow-hidden bg-white" onClick={e=>e.stopPropagation()}>
+      {filtersOpen && <div className="fixed inset-0 z-[9999] bg-white" role="dialog" aria-modal="true" aria-label="فیلترها" onClick={()=>setFiltersOpen(false)}>
+        <div className="flex h-[100dvh] w-full flex-col overflow-hidden bg-white pt-[env(safe-area-inset-top)]" onClick={e=>e.stopPropagation()}>
           <div className="flex shrink-0 items-center justify-between border-b border-[#E9EDF1] px-5 py-4"><h2 className="font-bold">فیلترها</h2><button onClick={()=>setFiltersOpen(false)} aria-label="بستن" className="rounded-full p-2 transition hover:bg-[#F3F5F7]"><X size={20}/></button></div>
           <div className="min-h-0 flex-1 overflow-y-auto p-4">{renderFilters()}</div>
           <div className="shrink-0 border-t border-[#E9EDF1] bg-white p-4"><button type="button" onClick={()=>setFiltersOpen(false)} className="h-11 w-full rounded-full bg-[#1684C4] text-white">نمایش محصولات</button></div>
