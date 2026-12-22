@@ -148,15 +148,22 @@ export function ProductDetail({ slug }: { slug: string }) {
                   <span className="absolute left-1/2 top-[38px] -translate-x-1/2 whitespace-nowrap text-[39.55px] font-extrabold leading-none text-[#D7EAF5] transition-transform duration-500 group-hover:-translate-y-2 lg:top-[48px] lg:text-[52.61px]" style={{ fontFamily: '"DanaFaNum", sans-serif' }}>+۲۰</span>
                 </button>
               </div>
-              <div className="relative order-1 mx-auto flex h-[308.76px] w-full max-w-[354px] items-center justify-center overflow-hidden rounded-[24px] bg-white p-6 lg:order-2 lg:mx-0 lg:h-[546px] lg:w-[626px] lg:max-w-none">
-                <Image src={assetPath(productImages[activeImage])} alt="تلویزیون LED هوشمند دوو مدل ۵۵ اینچ" fill priority sizes="(max-width: 1024px) 354px, 626px" className="object-contain p-6" />
+              <div className="group relative order-1 mx-auto flex h-[308.76px] w-full max-w-[354px] items-center justify-center overflow-hidden rounded-[24px] bg-white p-6 lg:order-2 lg:mx-0 lg:h-[546px] lg:w-[626px] lg:max-w-none">
+                <Image src={assetPath(productImages[activeImage])} alt="تلویزیون LED هوشمند دوو مدل ۵۵ اینچ" fill priority sizes="(max-width: 1024px) 354px, 626px" className="object-contain p-6 transition-transform duration-500 ease-out group-hover:scale-[1.015]" />
                 <div className="pointer-events-none absolute inset-x-0 bottom-0 z-[1] h-[88px] bg-[linear-gradient(to_bottom,transparent_0%,rgba(0,0,0,0.08)_24%,rgba(0,0,0,0.38)_62%,rgba(0,0,0,0.78)_100%)]" />
                 <div className="absolute left-4 top-4 z-10 flex items-center gap-2" dir="ltr">
                   <button type="button" onClick={() => setFavorite(!favorite)} aria-label="افزودن به علاقه‌مندی‌ها" className="flex h-8 w-8 items-center justify-center rounded-full bg-white/90 text-[#687783] shadow-sm backdrop-blur"><Heart size={15} fill={favorite ? "currentColor" : "none"} /></button>
                   <button type="button" onClick={() => setCompare((value) => !value)} aria-pressed={compare} aria-label="مقایسه محصول" className="flex h-8 w-8 items-center justify-center rounded-full bg-white/90 text-[#687783] shadow-sm backdrop-blur transition-all duration-300 hover:-translate-y-0.5"><Scale size={15} /></button>
                   <button type="button" onClick={() => setShareOpen((value) => !value)} aria-expanded={shareOpen} aria-label="اشتراک‌گذاری" className="flex h-8 w-8 items-center justify-center rounded-full bg-white/90 text-[#687783] shadow-sm backdrop-blur transition-all duration-300 hover:-translate-y-0.5"><Share2 size={15} /></button>
                 </div>
-                {shareOpen && (\n                  <div dir="rtl" className="absolute left-4 top-14 z-30 w-[220px] rounded-2xl border border-[#E8EDF1] bg-white p-3 text-right shadow-[0_14px_40px_rgba(25,42,58,0.18)]">\n                    <p className="mb-2 text-[12px] font-bold text-[#263746]">اشتراک‌گذاری محصول</p>\n                    <button type="button" onClick={async () => { try { await navigator.clipboard.writeText(window.location.href); setCopied(true); window.setTimeout(() => setCopied(false), 1800); } catch {} }} className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#1684C4] px-3 py-2.5 text-[11px] font-semibold text-white transition hover:bg-[#0F73AF]">{copied ? <Check size={14} /> : <Copy size={14} />}{copied ? "لینک کپی شد" : "کپی لینک محصول"}</button>\n                    <button type="button" onClick={async () => { if (navigator.share) await navigator.share({ title: "تلویزیون LED هوشمند دوو مدل ۵۵ اینچ", url: window.location.href }); else { await navigator.clipboard.writeText(window.location.href); setCopied(true); } setShareOpen(false); }} className="mt-2 w-full rounded-xl bg-[#F2F5F7] px-3 py-2.5 text-[11px] font-semibold text-[#53616D] transition hover:bg-[#E8EDF1]">اشتراک‌گذاری با برنامه‌ها</button>\n                  </div>\n                )}\n                <div className="absolute bottom-5 left-1/2 z-10 flex h-5 w-[116px] -translate-x-1/2 items-center justify-between gap-6 text-white" dir="ltr">
+                {shareOpen && (
+                  <div dir="rtl" className="absolute left-4 top-14 z-30 w-[220px] rounded-2xl border border-[#E8EDF1] bg-white p-3 text-right shadow-[0_14px_40px_rgba(25,42,58,0.18)]">
+                    <p className="mb-2 text-[12px] font-bold text-[#263746]">اشتراک‌گذاری محصول</p>
+                    <button type="button" onClick={async () => { try { await navigator.clipboard.writeText(window.location.href); setCopied(true); window.setTimeout(() => setCopied(false), 1800); } catch {} }} className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#1684C4] px-3 py-2.5 text-[11px] font-semibold text-white transition hover:bg-[#0F73AF]">{copied ? <Check size={14} /> : <Copy size={14} />}{copied ? "لینک کپی شد" : "کپی لینک محصول"}</button>
+                    <button type="button" onClick={async () => { if (navigator.share) await navigator.share({ title: "تلویزیون LED هوشمند دوو مدل ۵۵ اینچ", url: window.location.href }); else { await navigator.clipboard.writeText(window.location.href); setCopied(true); } setShareOpen(false); }} className="mt-2 w-full rounded-xl bg-[#F2F5F7] px-3 py-2.5 text-[11px] font-semibold text-[#53616D] transition hover:bg-[#E8EDF1]">اشتراک‌گذاری با برنامه‌ها</button>
+                  </div>
+                )}
+                <div className="absolute bottom-5 left-1/2 z-10 flex h-5 w-[116px] -translate-x-1/2 items-center justify-between gap-6 text-white" dir="ltr">
                   <button type="button" onClick={() => setActiveImage((value) => (value + productImages.length - 1) % productImages.length)} aria-label="تصویر قبلی" className="flex h-10 w-10 items-center justify-center"><ChevronLeft size={18} strokeWidth={2.5} /></button>
                   <span className="whitespace-nowrap text-[14px] font-normal leading-none tracking-[0] text-right text-white" style={{ fontFamily: '"DanaFaNum", sans-serif' }}>{activeImage + 1} / {productImages.length}</span>
                   <button type="button" onClick={() => setActiveImage((value) => (value + 1) % productImages.length)} aria-label="تصویر بعدی" className="flex h-10 w-10 items-center justify-center"><ChevronLeft size={18} strokeWidth={2.5} className="rotate-180" /></button>
@@ -165,8 +172,8 @@ export function ProductDetail({ slug }: { slug: string }) {
             </div>
           </section>
           {galleryOpen && (
-            <div className="fixed inset-0 z-[500] flex items-center justify-center bg-[#111827]/80 p-4" role="dialog" aria-modal="true" aria-label="گالری تصاویر محصول" onClick={() => setGalleryOpen(false)}>
-              <div className="w-full max-w-[900px] rounded-[24px] bg-white p-5" onClick={(event) => event.stopPropagation()}>
+            <div className="fixed inset-0 z-[500] flex items-center justify-center bg-[#111827]/80 p-4 animate-in fade-in duration-200" role="dialog" aria-modal="true" aria-label="گالری تصاویر محصول" onClick={() => setGalleryOpen(false)}>
+              <div className="w-full max-w-[900px] rounded-[24px] bg-white p-5 shadow-2xl animate-in zoom-in-95 slide-in-from-bottom-2 duration-300" onClick={(event) => event.stopPropagation()}>
                 <div className="mb-4 flex items-center justify-between">
                   <h2 className="text-[16px] font-bold text-[#263746]">تصاویر محصول</h2>
                   <button type="button" onClick={() => setGalleryOpen(false)} className="rounded-full bg-[#F1F4F6] px-3 py-2 text-[12px]">بستن</button>
@@ -182,7 +189,7 @@ export function ProductDetail({ slug }: { slug: string }) {
             </div>
           )}
           {zoomOpen && (
-            <div className="fixed inset-0 z-[510] flex items-center justify-center bg-[#111827]/90 p-5" role="dialog" aria-modal="true" aria-label="بزرگ‌نمایی تصویر محصول" onClick={() => setZoomOpen(false)}>
+            <div className="fixed inset-0 z-[510] flex items-center justify-center bg-[#111827]/90 p-5 animate-in fade-in duration-200" role="dialog" aria-modal="true" aria-label="بزرگ‌نمایی تصویر محصول" onClick={() => setZoomOpen(false)}>
               <button type="button" onClick={() => setZoomOpen(false)} className="absolute right-5 top-5 rounded-full bg-white px-4 py-2 text-[12px] text-[#263746]">بستن</button>
               <div className="relative h-[80vh] w-full max-w-[1100px]" onClick={(event) => event.stopPropagation()}>
                 <Image src={assetPath(productImages[activeImage])} alt="نمای بزرگ محصول" fill sizes="90vw" className="object-contain" />
