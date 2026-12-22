@@ -147,35 +147,35 @@ export function ProductDetail({ slug }: { slug: string }) {
             <div className="order-1 min-w-0 lg:order-1 lg:sticky lg:top-28 lg:self-start">
               <section id="product-sellers" className="scroll-mt-28 rounded-[22px] bg-[#F4F6FA] p-3 sm:p-5">
                 <div dir="rtl" className="mb-4 flex flex-col items-start gap-2 text-right"><h2 className="text-right text-[18px] font-bold leading-none text-[#202833] sm:text-xl" style={{fontFamily: '"KalamehFaNum", sans-serif'}}>فروشندگان این کالا</h2><span className="text-right text-[12px] font-bold leading-none text-[#89949E]" style={{fontFamily: '"DanaFaNum", sans-serif'}}>از ۱۵ فروشنده معتبر</span><p className="text-right text-[10px] font-normal leading-[1.8] text-[#89949E]" style={{fontFamily: '"DanaFaNum", sans-serif'}}>دسترسی به محصولات متنوع از فروشگاه‌های مختلف.</p></div>
-                {sellerOptions.map((seller,index)=><article key={seller.id} className={`mb-3 flex h-[250px] flex-col rounded-[17px] border bg-white px-3 py-3 shadow-[0_2px_10px_rgba(30,55,75,0.035)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_8px_22px_rgba(30,55,75,0.08)] sm:h-[220px] sm:px-4 sm:py-3.5 ${selectedSellerId===seller.id?"border-[#D7EAF5]":"border-transparent"}`}>
-                  <div className="flex flex-col items-start gap-2 sm:flex-row sm:items-start sm:justify-between sm:gap-2" dir="rtl">
-                    <div className="flex shrink-0 items-center gap-1.5 text-right text-[16px] font-medium leading-none text-[#35434F]" style={{fontFamily: '"DanaFaNum", sans-serif'}}>
-                      <img src={assetPath("/images/logo-brand/xiaomi.svg")} alt="شیائومی" width={23} height={23} className="h-[23px] w-[23px] object-contain"/>
-                      <div className="flex flex-col items-start gap-1">
-                        <span>{seller.name}</span>
+                {sellerOptions.map((seller,index)=><article key={seller.id} className={`mb-3 flex h-[250px] w-full min-w-0 max-w-full flex-col overflow-hidden rounded-[4px] border bg-white px-2.5 py-3 shadow-[0_2px_10px_rgba(30,55,75,0.035)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_8px_22px_rgba(30,55,75,0.08)] sm:h-[220px] sm:rounded-[17px] sm:px-4 sm:py-3.5 ${selectedSellerId===seller.id?"border-[#D7EAF5]":"border-transparent"}`}>
+                  <div className="flex min-w-0 flex-col items-start gap-2 sm:flex-row sm:items-start sm:justify-between sm:gap-2" dir="rtl">
+                    <div className="flex min-w-0 shrink-0 items-center gap-1.5 text-right text-[16px] font-medium leading-none text-[#35434F]" style={{fontFamily: '"DanaFaNum", sans-serif'}}>
+                      <img src={assetPath("/images/logo-brand/xiaomi.svg")} alt="شیائومی" width={23} height={23} className="h-6 w-6 shrink-0 object-contain"/>
+                      <div className="flex min-w-0 flex-col items-start gap-1">
+                        <span className="whitespace-nowrap">{seller.name}</span>
                         <span className="text-[12px] font-normal leading-none text-[#89949E]">تهران</span>
                       </div>
                     </div>
-                    <div className="flex w-full flex-wrap items-center justify-start gap-1 sm:w-auto sm:justify-end">
-                      {seller.tags.map((tag,i)=><span key={tag} className={`inline-flex items-center justify-center rounded-[8px] p-2 text-[12px] font-semibold leading-none text-white ${i===0&&seller.best?"bg-[#6B35C8]":"bg-[#087A91]"}`} style={{fontFamily: '"DanaFaNum", sans-serif'}}>{tag}</span>)}
+                    <div className="flex w-full min-w-0 flex-nowrap items-center justify-between gap-1 sm:w-auto sm:justify-end">
+                      {seller.tags.filter((tag)=>!tag.includes("ضمانت")).map((tag,i)=><span key={tag} className={`inline-flex min-w-0 flex-1 items-center justify-center whitespace-nowrap rounded-[4px] px-1.5 py-2 text-[10px] font-semibold leading-none text-white sm:flex-none sm:rounded-[8px] sm:px-2 sm:text-[12px]${tag.includes("محبوب")?" bg-[#6B35C8]":" bg-[#087A91]"}`} style={{fontFamily: '"DanaFaNum", sans-serif'}}>{tag}</span>)}
+                      <span className="inline-flex min-w-0 flex-1 items-center justify-center whitespace-nowrap rounded-[4px] bg-[#087A91] px-1.5 py-2 text-[10px] font-semibold leading-none text-white sm:flex-none sm:rounded-[8px] sm:px-2 sm:text-[12px]" style={{fontFamily: '"DanaFaNum", sans-serif'}}>ضمانت از طرف فروشگاه</span>
                     </div>
-                    <span className="inline-flex items-center justify-center rounded-[8px] bg-[#477C27] p-2 text-[12px] font-semibold leading-none text-white sm:hidden" style={{fontFamily: '"DanaFaNum", sans-serif'}}>{seller.warranty}</span>
                   </div>
-                  <p className="mt-4 text-right text-[16px] font-bold leading-[1.45] text-[#202833]" dir="rtl" style={{fontFamily: '"DanaFaNum", sans-serif'}}>اندروید باکس شیائومی مدل TV Box S 3rd Gen global version</p>
-                  <div className="mt-2 flex flex-row items-center justify-between gap-3" dir="rtl">
-                    <span className="flex items-center gap-1 text-right text-[10px] text-[#89949E]"><Truck size={12} className="shrink-0 text-[#1684C4]"/>{seller.delivery}</span>
-                    <p dir="rtl" className="shrink-0 text-right text-[16px] font-bold tabular-nums text-[#263746]" style={{fontFamily: '"Dana", sans-serif'}}>{seller.price}<span className="mr-1 text-[10px] font-normal text-[#89949E]">تومان</span></p>
+                  <p className="mt-3 min-w-0 break-words text-right text-[15px] font-bold leading-[1.5] text-[#202833] sm:mt-4 sm:text-[16px]" dir="rtl" style={{fontFamily: '"DanaFaNum", sans-serif'}}>اندروید باکس شیائومی مدل TV Box S 3rd Gen global version</p>
+                  <div className="mt-2 flex min-w-0 flex-row items-center justify-between gap-2" dir="rtl">
+                    <span className="flex min-w-0 items-center gap-1 text-right text-[10px] text-[#89949E]"><Truck size={12} className="shrink-0 text-[#1684C4]"/>{seller.delivery}</span>
+                    <p dir="rtl" className="shrink-0 text-right text-[15px] font-bold tabular-nums text-[#263746] sm:text-[16px]" style={{fontFamily: '"Dana", sans-serif'}}>{seller.price}<span className="mr-1 text-[10px] font-normal text-[#89949E]">تومان</span></p>
                   </div>
-                  <div className="mt-auto pt-5 flex flex-row items-center justify-start gap-3" dir="rtl">
-                    <button type="button" onClick={()=>setChatOpen(true)} aria-label="گفت‌وگو با فروشنده" className="flex h-12 w-[68px] shrink-0 items-center justify-center rounded-full bg-[#F3F6F8] text-[#263746] transition-all duration-300 hover:bg-[#E5F2FA] hover:text-[#1684C4] sm:h-8 sm:w-9"><MessageCircle size={14}/></button>
+                  <div className="mt-auto flex min-w-0 flex-row items-center justify-start gap-2 pt-4" dir="rtl">
+                    <button type="button" onClick={()=>setChatOpen(true)} aria-label="گفت‌وگو با فروشنده" className="flex h-11 w-12 shrink-0 sm:h-8 sm:w-9 items-center justify-center rounded-full bg-[#F3F6F8] text-[#263746] transition-all duration-300 hover:bg-[#E5F2FA] hover:text-[#1684C4] sm:h-8 sm:w-9"><MessageCircle size={14}/></button>
                     {((sellerCartQuantities[seller.id] ?? 0) > 0) ? (
-                      <div className="flex h-12 flex-1 items-center justify-between overflow-hidden rounded-full border border-[#1684C4] bg-white text-[#1684C4] shadow-[0_3px_12px_rgba(22,132,196,0.08)] sm:h-8 sm:max-w-[180px]">
+                      <div className="flex h-11 min-w-0 flex-1 items-center justify-between overflow-hidden rounded-full border border-[#1684C4] bg-white text-[#1684C4] shadow-[0_3px_12px_rgba(22,132,196,0.08)] sm:h-8 sm:max-w-[180px]">
                         <button type="button" onClick={()=>updateSellerCart(seller,(sellerCartQuantities[seller.id] ?? 1)+1)} aria-label="افزایش تعداد" className="flex h-full w-12 items-center justify-center transition-colors hover:bg-[#EAF5FB] sm:w-9"><Plus size={18}/></button>
                         <span className="min-w-[32px] text-center text-[15px] font-bold tabular-nums" style={{fontFamily: '"DanaFaNum",sans-serif'}}>{sellerCartQuantities[seller.id]}</span>
                         <button type="button" onClick={()=>updateSellerCart(seller,Math.max(0,(sellerCartQuantities[seller.id] ?? 1)-1))} aria-label={(sellerCartQuantities[seller.id] ?? 0)===1?"حذف از سبد خرید":"کاهش تعداد"} className="flex h-full w-12 items-center justify-center transition-colors hover:bg-[#FCEEEE] hover:text-[#D64A4A] sm:w-9">{sellerCartQuantities[seller.id]===1?<Trash2 size={16}/>:<Minus size={18}/>}</button>
                       </div>
                     ) : (
-                      <button type="button" onClick={()=>updateSellerCart(seller,1)} className="flex h-12 flex-1 items-center justify-center gap-2 rounded-full bg-[#1684C4] px-5 text-[14px] font-semibold text-white transition-all duration-300 hover:bg-[#0F73AF] active:scale-[0.98] sm:h-8 sm:flex-none sm:min-w-[142px] sm:text-[10px]">افزودن به سبد خرید <ShoppingCart size={13}/></button>
+                      <button type="button" onClick={()=>updateSellerCart(seller,1)} className="flex h-11 min-w-0 flex-1 items-center justify-center gap-1 rounded-full bg-[#1684C4] px-2 text-[12px] sm:h-8 sm:gap-2 sm:px-5 sm:text-[14px] font-semibold text-white transition-all duration-300 hover:bg-[#0F73AF] active:scale-[0.98] sm:h-8 sm:flex-none sm:min-w-[142px] sm:text-[10px]">افزودن به سبد خرید <ShoppingCart size={13}/></button>
                     )}
                   </div>
                 </article>)}
