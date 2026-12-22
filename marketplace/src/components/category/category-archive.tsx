@@ -72,15 +72,15 @@ export function CategoryArchive({ slug }: { slug: string }) {
   const toggleCategory = (category: string) => setSelectedCategories((current) => current.includes(category) ? current.filter((item) => item !== category) : [...current, category]);
   const toggleSection = (key: keyof typeof expanded) => setExpanded((current) => ({ ...current, [key]: !current[key] }));
 
-  const Filters = () => (
+  const renderFilters = () => (
     <aside className="rounded-[22px] bg-[#F4F6FA] p-5" dir="rtl">
       <div className="mb-6 flex items-center justify-start"><h2 className="text-[18px] font-bold text-[#202833]" style={{fontFamily:"KalamehFaNum,sans-serif"}}>فیلترها</h2></div>
       <div className="border-b border-[#E5E9EE] pb-5">
-        <button type="button" onClick={()=>toggleSection("price")} className="flex w-full flex-row-reverse items-center justify-between text-[13px] font-bold text-[#303B46]"><span>محدوده قیمت</span>{expanded.price?<ChevronUp size={15}/>:<ChevronDown size={15}/>}</button>
+        <button type="button" onClick={()=>toggleSection("price")} className="flex w-full items-center justify-between text-right text-[13px] font-bold text-[#303B46]"><span>محدوده قیمت</span>{expanded.price?<ChevronUp size={15}/>:<ChevronDown size={15}/>}</button>
         {expanded.price && <div className="archive-reveal mt-4 space-y-3">
-          <label className="flex items-center gap-2 text-[11px] text-[#687681]"><span className="w-7">از</span><input value={minPrice} onChange={e=>setMinPrice(e.target.value)} inputMode="numeric" placeholder="حداقل قیمت" className="h-10 min-w-0 flex-1 rounded-full border border-[#E2E7EC] bg-white px-3 text-right outline-none focus:border-[#1684C4]"/><span>تومان</span></label>
+          <label dir="rtl" className="flex items-center gap-2 text-right text-[11px] text-[#687681]"><span className="w-7">از</span><input value={minPrice} onChange={e=>setMinPrice(e.target.value)} inputMode="numeric" placeholder="حداقل قیمت" className="h-10 min-w-0 flex-1 rounded-full border border-[#E2E7EC] bg-white px-3 text-right outline-none focus:border-[#1684C4]"/><span>تومان</span></label>
           <label className="flex items-center gap-2 text-[11px] text-[#687681]"><span className="w-7">تا</span><input value={maxPrice} onChange={e=>setMaxPrice(e.target.value)} inputMode="numeric" placeholder="حداکثر قیمت" className="h-10 min-w-0 flex-1 rounded-full border border-[#E2E7EC] bg-white px-3 text-right outline-none focus:border-[#1684C4]"/><span>تومان</span></label>
-          <div className="flex gap-2 pt-1"><button type="button" onClick={() => {setMinPrice("");setMaxPrice("");}} className="h-10 w-[30%] rounded-full border border-[#303B46] text-[12px] font-semibold">حذف</button><button type="button" className="h-10 flex-1 rounded-full bg-[#1684C4] text-[12px] font-semibold text-white">اعمال فیلتر</button></div>
+          <div className="flex flex-row-reverse gap-2 pt-1"><button type="button" onClick={() => {setMinPrice("");setMaxPrice("");}} className="h-10 w-[30%] rounded-full border border-[#303B46] text-[12px] font-semibold">حذف</button><button type="button" className="h-10 flex-1 rounded-full bg-[#1684C4] text-[12px] font-semibold text-white">اعمال فیلتر</button></div>
         </div>}
       </div>
       <div className="border-b border-[#E5E9EE] py-5">
@@ -91,7 +91,7 @@ export function CategoryArchive({ slug }: { slug: string }) {
       </div>
       {(["color","category","seller"] as const).map((key,index)=><div key={key} className="border-b border-[#E5E9EE] py-4 last:border-0">
         <button type="button" onClick={()=>toggleSection(key)} className="flex w-full items-center justify-between text-[13px] font-bold text-[#303B46]"><span>{["رنگ","دسته‌بندی","فروشنده"][index]}</span>{expanded[key]?<ChevronUp size={15}/>:<ChevronDown size={15}/>}</button>
-        {key==="category" && expanded.category && <div className="archive-reveal mt-3 space-y-3">{categoryOptions.map(item=><label key={item} className="flex flex-row-reverse items-center justify-between text-[12px] text-[#303B46]"><span>{item}</span><input type="checkbox" checked={selectedCategories.includes(item)} onChange={()=>toggleCategory(item)} className="h-4 w-4 accent-[#1684C4]"/></label>)}</div>}
+        {key==="category" && expanded.category && <div className="archive-reveal mt-3 space-y-3">{categoryOptions.map(item=><label key={item} className="flex items-center justify-between text-right text-[12px] text-[#303B46]"><span>{item}</span><input type="checkbox" checked={selectedCategories.includes(item)} onChange={()=>toggleCategory(item)} className="h-4 w-4 accent-[#1684C4]"/></label>)}</div>}
         {key==="color" && expanded.color && <div className="archive-reveal mt-3 flex gap-2"><button aria-label="مشکی" className="h-6 w-6 rounded-full border border-gray-300 bg-black"/><button aria-label="سفید" className="h-6 w-6 rounded-full border border-gray-300 bg-white"/><button aria-label="نقره‌ای" className="h-6 w-6 rounded-full border border-gray-300 bg-gray-300"/></div>}
         {key==="seller" && expanded.seller && <p className="archive-reveal mt-3 text-[11px] text-[#89949E]">فروشندگان معتبر و منتخب</p>}
       </div>)}
@@ -114,13 +114,13 @@ export function CategoryArchive({ slug }: { slug: string }) {
           <button type="button" onClick={()=>setFiltersOpen(true)} className="inline-flex h-10 items-center gap-2 rounded-full border border-[#E2E7EC] px-4 text-[12px]"><SlidersHorizontal size={15}/>فیلترها</button>
         </div>
         <div className="mt-8 grid grid-cols-1 items-start gap-5 lg:grid-cols-[320px_944px] lg:justify-center">
-          <div className="hidden lg:sticky lg:top-28 lg:col-start-1 lg:row-start-1 lg:block lg:self-start"><Filters/></div>
+          <div className="hidden lg:sticky lg:top-28 lg:col-start-1 lg:row-start-1 lg:block lg:self-start">{renderFilters()}</div>
           <section className="order-2 min-w-0 lg:order-none lg:col-start-2 lg:row-start-1">
             <div className="hidden lg:flex items-center justify-between pb-4"><h1 className="text-[20px] font-bold text-[#202833]" style={{fontFamily:'"KalamehFaNum",sans-serif'}}>{categoryTitle}</h1><span className="text-[11px] text-[#89949E]">{filteredProducts.length} کالا</span></div>
             <div className="grid grid-cols-1 justify-items-center gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:justify-items-start">
-              {filteredProducts.slice(0, visibleCount).map((product,index)=><div key={product.id} className="archive-product-enter" style={{animationDelay: (index % 9) * 45 + "ms"}}><ProductCard product={product} archiveCard isFavorite={favoriteIds.includes(product.id)} onToggleFavorite={()=>setFavoriteIds(current=>current.includes(product.id)?current.filter(id=>id!==product.id):[...current,product.id])} onQuickView={()=>{window.location.href=product.href;}}/></div>)}
+              {filteredProducts.slice(0, visibleCount).map((product,index)=><div key={product.id + "-" + JSON.stringify([selectedBrands,selectedCategories,query,minPrice,maxPrice,discountOnly,availableOnly])} className="archive-product-enter" style={{animationDelay: (index % 9) * 45 + "ms"}}><ProductCard product={product} archiveCard isFavorite={favoriteIds.includes(product.id)} onToggleFavorite={()=>setFavoriteIds(current=>current.includes(product.id)?current.filter(id=>id!==product.id):[...current,product.id])} onQuickView={()=>{window.location.href=product.href;}}/></div>)}
             </div>
-            {visibleCount < filteredProducts.length && <div ref={loadMoreRef} className="flex min-h-16 items-center justify-center py-5 text-[#1684C4]" aria-live="polite">{loadingMore ? <LoaderCircle size={22} className="animate-spin"/> : <span className="h-2 w-2 animate-pulse rounded-full bg-[#1684C4]"/>}</div>}
+            {visibleCount < filteredProducts.length && <div ref={loadMoreRef} className="flex min-h-16 items-center justify-center py-5 text-[#1684C4]" aria-live="polite">{loadingMore ? <span className="flex items-center gap-1.5" aria-label="در حال بارگذاری"><i className="h-2 w-2 animate-bounce rounded-full bg-[#1684C4]" style={{animationDelay:"0ms"}}/><i className="h-2 w-2 animate-bounce rounded-full bg-[#1684C4]" style={{animationDelay:"140ms"}}/><i className="h-2 w-2 animate-bounce rounded-full bg-[#1684C4]" style={{animationDelay:"280ms"}}/></span> : <span className="flex items-center gap-1"><i className="h-1.5 w-1.5 rounded-full bg-[#1684C4]"/><i className="h-1.5 w-1.5 rounded-full bg-[#1684C4]"/><i className="h-1.5 w-1.5 rounded-full bg-[#1684C4]"/></span>}</div>}
             {filteredProducts.length > 0 && visibleCount >= filteredProducts.length && <p className="py-5 text-center text-[11px] text-[#9AA4AD]">همه محصولات نمایش داده شدند</p>}
             {filteredProducts.length===0 && <div className="rounded-2xl bg-[#F4F6FA] p-10 text-center text-[13px] text-[#89949E]">محصولی با این فیلترها پیدا نشد.</div>}
           </section>
