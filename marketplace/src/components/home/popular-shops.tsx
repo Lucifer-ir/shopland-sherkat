@@ -149,16 +149,16 @@ export function PopularShops() {
         ))}
       </div>
 
-      <div dir="ltr" className="mt-6 flex items-center justify-between gap-4">
+      <div dir="ltr" className="mt-6 flex flex-col items-stretch gap-4 sm:flex-row sm:items-center sm:justify-between">
         <Link
           href="/shops"
-          className="order-1 inline-flex items-center gap-2 text-[10px] font-medium text-[#398BC5] transition-colors hover:text-[#176FA9] sm:text-[11px]"
+          className="order-2 inline-flex items-center gap-2 self-start text-[10px] font-medium text-[#398BC5] transition-colors hover:text-[#176FA9] sm:order-1 sm:self-auto sm:text-[11px]"
         >
           مشاهده همه فروشگاه‌ها
           <ArrowLeft size={14} />
         </Link>
 
-        <div className="order-2 flex items-center gap-3" dir="rtl">
+        <div className="order-1 flex items-center gap-3 sm:order-2" dir="rtl">
           <div className="flex -space-x-3 [direction:rtl]">
             <span className="flex h-8 w-8 items-center justify-center rounded-full border-2 border-white bg-[#17191F] text-[13px] font-bold text-white shadow-sm">✦</span>
             <span className="flex h-8 w-8 items-center justify-center rounded-full border-2 border-white bg-[#D52B8A] text-[13px] font-bold text-white shadow-sm">◆</span>
@@ -167,8 +167,8 @@ export function PopularShops() {
             <span className="flex h-9 min-w-9 items-center justify-center rounded-full border-2 border-white bg-white px-1 text-[10px] font-extrabold text-[#252B33] shadow-md">+۱۰</span>
           </div>
           <div className="text-right">
-            <p className="text-[11px] font-extrabold text-[#252B33] sm:text-xs">از ۱۵ فروشنده معتبر</p>
-            <p className="mt-0.5 text-[9px] text-[#9299A1]">دسترسی به محصولات متنوع از فروشگاه‌های مختلف</p>
+            <p className="text-[12px] font-bold leading-[1] text-right text-[#252B33]" style={{ fontFamily: '"DanaFaNum", sans-serif', fontWeight: 700 }}>از ۱۵ فروشنده معتبر</p>
+            <p className="mt-1 text-[10px] font-normal leading-6 text-right text-[#9299A1]" style={{ fontFamily: '"DanaFaNum", sans-serif', fontWeight: 400 }}>دسترسی به محصولات متنوع از فروشگاه‌های مختلف</p>
           </div>
         </div>
       </div>
