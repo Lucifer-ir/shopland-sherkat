@@ -241,21 +241,41 @@ export function ProductDetail({ slug }: { slug: string }) {
               </article>
 
               <article id="product-reviews" className="scroll-mt-28 rounded-[22px] bg-[#F4F6FA] p-4 sm:p-5">
-                <div className="flex items-center justify-between gap-2"><h2 className="text-[15px] font-bold text-[#202833]">نظرات کاربران</h2><span className="text-[10px] text-[#89949E]">۴ دیدگاه</span></div>
-                <div className="mt-3 flex items-center justify-between rounded-xl bg-white p-3">
-                  <div><p className="text-[22px] font-bold text-[#263746]">۴.۸ <span className="text-[11px] font-normal text-[#89949E]">از ۵</span></p><p className="mt-1 text-[9px] text-[#89949E]">بر اساس دیدگاه خریداران</p></div>
-                  <div className="text-left"><div className="text-[15px] tracking-[2px] text-[#F5B544]">★★★★★</div><p className="mt-1 text-[9px] text-[#89949E]">۹۲٪ رضایت کاربران</p></div>
+                <div className="flex items-start justify-between gap-3">
+                  <div className="min-w-0 text-right">
+                    <h2 className="text-[18px] font-bold leading-none text-[#202833] sm:text-[20px]" style={{fontFamily: '"KalamehFaNum", sans-serif'}}>تجربه خریدها</h2>
+                    <p className="mt-3 text-[12px] font-medium leading-none text-[#687681]" style={{fontFamily: '"DanaFaNum", sans-serif'}}>نظرات برای محصول اندروید باکس <span className="mr-1 text-[#F5B544]">★</span><span className="text-[#35434F]">۴.۸</span> <span className="text-[#89949E]">از ۵ امتیاز</span></p>
+                    <button type="button" onClick={()=>setChatOpen(true)} className="mt-4 inline-flex h-9 items-center gap-2 rounded-full bg-[#1684C4] px-4 text-[11px] font-semibold text-white transition-all duration-300 hover:bg-[#0F73AF] hover:shadow-md" style={{fontFamily: '"DanaFaNum", sans-serif'}}><MessageCircle size={14}/>ثبت نظر</button>
+                  </div>
                 </div>
                 {[
-                  ["علی رضایی","خریدار محصول","کیفیت تصویر خیلی خوبه و راه‌اندازی دستگاه هم ساده بود. برای استفاده روزمره کاملاً راضی هستم.","۲ روز پیش"],
-                  ["مهدی احمدی","خریدار محصول","سرعت رابط کاربری خوبه و برنامه‌ها روان اجرا می‌شن. بسته‌بندی هم سالم به دستم رسید.","۵ روز پیش"],
-                  ["سارا محمدی","خریدار محصول","برای تلویزیون قدیمی‌ام تهیه کردم و خیلی راحت هوشمند شد. پیشنهادش می‌کنم.","۱ هفته پیش"]
-                ].map(([name,role,body,date],index)=><div key={name} className="mt-3 rounded-xl bg-white p-3 transition-shadow duration-300 hover:shadow-md">
-                  <div className="flex items-center justify-between gap-2"><div className="flex items-center gap-2"><span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#EAF3F9] text-[11px] font-bold text-[#1684C4]">{name.slice(0,1)}</span><div><p className="text-[10px] font-bold text-[#35434F]">{name}</p><p className="mt-0.5 text-[9px] text-[#A0A9B1]">{role}</p></div></div><span className="text-[9px] text-[#A0A9B1]">{date}</span></div>
-                  <div className="mt-2 text-[11px] tracking-[1px] text-[#F5B544]">★★★★★</div><p className="mt-1 text-justify text-[10px] leading-[2] text-[#77838D]">{body}</p>
-                  <div className="mt-2 flex items-center gap-4 text-[9px] text-[#89949E]"><button type="button" className="transition hover:text-[#1684C4]">مفید بود؟ <span className="mr-1">♡</span></button><button type="button" className="transition hover:text-[#1684C4]">پاسخ</button></div>
+                  ["احمد رضایی","سلام کیفیت و ارسال و همه چیز اوکیه پیگیریشونم خداروشکر خوبه سفارش بدید","۱۹ آذر ۱۴۰۵"],
+                  ["احمد رضایی","اول که به دستم رسید بسیار تمیز و به‌دقت همه چیز بسته‌بندی شده بود. کیفیت تصویر و عملکرد دستگاه هم عالیه.","۱۷ آذر ۱۴۰۵"],
+                  ["احمد رضایی","برای تلویزیون قدیمی‌ام تهیه کردم و خیلی راحت هوشمند شد. از خریدم راضی‌ام.","۱۵ آذر ۱۴۰۵"]
+                ].map(([name,body,date])=><div key={date} className="mt-3 rounded-[18px] bg-white p-4 transition-all duration-300 hover:shadow-[0_8px_22px_rgba(30,55,75,0.07)]">
+                  <div className="flex items-start justify-between gap-3">
+                    <div className="flex min-w-0 items-start gap-2.5">
+                      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#EAF3F9] text-[13px] font-bold text-[#1684C4]">{name.slice(0,1)}</span>
+                      <div className="min-w-0 text-right">
+                        <p className="text-[14px] font-bold leading-none text-[#35434F] sm:text-[16px]" style={{fontFamily: '"DanaFaNum", sans-serif'}}>{name}</p>
+                        <p className="mt-1.5 text-[10px] font-medium text-[#89949E]" style={{fontFamily: '"DanaFaNum", sans-serif'}}>★ ۵.۰ امتیاز</p>
+                      </div>
+                    </div>
+                    <div className="shrink-0 text-left">
+                      <div className="flex items-center gap-1 text-[10px] font-medium text-[#35434F]" style={{fontFamily: '"DanaFaNum", sans-serif'}}><img src={assetPath("/images/logo-brand/xiaomi.svg")} alt="شیائومی" width={14} height={14} className="h-3.5 w-3.5"/>شیائومی برند</div>
+                      <span className="mt-1 block text-[9px] text-[#A0A9B1]" style={{fontFamily: '"DanaFaNum", sans-serif'}}>{date}</span>
+                    </div>
+                  </div>
+                  <p className="mt-3 text-right text-[12px] font-normal leading-[1.9] text-[#687681]" style={{fontFamily: '"DanaFaNum", sans-serif'}}>{body}</p>
+                  <div className="mt-3 flex items-center justify-between gap-2 text-[12px] font-normal text-[#89949E]" style={{fontFamily: '"DanaFaNum", sans-serif'}}>
+                    <span>آیا این نظر برایتان مفید بود؟</span>
+                    <div className="flex items-center gap-3">
+                      <button type="button" aria-label="این نظر مفید بود" className="flex h-7 w-7 items-center justify-center rounded-full bg-[#F7F9FB] transition-colors hover:bg-[#EAF4FA] hover:text-[#1684C4]">♡</button>
+                      <button type="button" aria-label="این نظر مفید نبود" className="flex h-7 w-7 items-center justify-center rounded-full bg-[#F7F9FB] transition-colors hover:bg-[#EAF4FA] hover:text-[#1684C4]">♧</button>
+                    </div>
+                  </div>
                 </div>)}
-                <button type="button" onClick={()=>setChatOpen(true)} className="mt-3 w-full rounded-full bg-[#1684C4] px-4 py-2.5 text-[10px] font-semibold text-white transition hover:bg-[#0F73AF]">ثبت نظر و پرسش</button>
+                <button type="button" onClick={()=>setChatOpen(true)} className="mt-4 inline-flex items-center gap-2 text-[11px] font-medium text-[#1684C4] transition-all duration-300 hover:gap-3" style={{fontFamily: '"DanaFaNum", sans-serif'}}><ArrowLeft size={14}/>مشاهده همه نظرات</button>
               </article>
               <a href="#recommended-products" className="block overflow-hidden rounded-[22px] bg-[#172333] text-white transition-transform duration-300 hover:-translate-y-1">
                 <div className="relative min-h-[260px] overflow-hidden p-5 sm:min-h-[310px]">
