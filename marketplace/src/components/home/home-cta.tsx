@@ -24,12 +24,12 @@ export function HomeCta() {
           </p>
         </div>
 
-        <div className="pointer-events-none absolute left-[-2%] top-[-24%] z-10 h-[124%] w-[58%] sm:left-0 sm:top-[-27%] sm:h-[127%] sm:w-[57%] md:top-[-30%] md:h-[130%]">
+        <div className="pointer-events-none absolute left-0 top-1/2 z-10 h-[111px] w-[334px] max-w-[58%] -translate-y-1/2 sm:left-[57px] sm:top-[8px] sm:h-[222px] sm:w-[664px] sm:max-w-[58%] sm:translate-y-0 md:top-[8px] md:left-[57px] md:h-[222px] md:w-[664px] md:max-w-none">
           <Image
             src={assetPath("/images/home/cta/cta.png")}
             alt=""
             fill
-            sizes="(max-width: 640px) 56vw, 55vw"
+            sizes="(max-width: 640px) 334px, 664px"
             className="object-contain object-left mix-blend-multiply transition-transform duration-700 ease-out group-hover:scale-[1.025]"
           />
         </div>
