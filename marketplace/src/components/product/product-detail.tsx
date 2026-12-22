@@ -118,7 +118,7 @@ export function ProductDetail({ slug }: { slug: string }) {
 
 
           <section dir="rtl" className="mt-5 grid grid-cols-1 items-start gap-4 lg:grid-cols-[minmax(0,1.22fr)_minmax(0,0.78fr)] lg:gap-5 xl:gap-6">
-            <div className="order-1 min-w-0 lg:order-1 lg:sticky lg:top-28 lg:max-h-[calc(100vh-8rem)] lg:self-start lg:overflow-y-auto lg:overscroll-contain lg:[scrollbar-width:thin]">
+            <div className="order-1 min-w-0 lg:order-1 lg:sticky lg:top-28 lg:self-start">
               <section id="product-sellers" className="scroll-mt-28 rounded-[22px] bg-[#F4F6FA] p-3 sm:p-5">
                 <div className="mb-4 flex items-center justify-between gap-3"><h2 className="text-[15px] font-bold text-[#202833]">فروشندگان این کالا</h2><span className="text-[10px] text-[#89949E]">۱۲ فروشنده</span></div>
                 <div className="mb-3 rounded-xl bg-white px-3 py-2.5 text-[10px] leading-[1.9] text-[#89949E]">قیمت و شرایط ارسال فروشندگان را مقایسه کنید و مناسب‌ترین پیشنهاد را انتخاب کنید.</div>
@@ -142,7 +142,7 @@ export function ProductDetail({ slug }: { slug: string }) {
             </div>
           </section>
 
-            <aside className="order-2 min-w-0 space-y-4 lg:order-2 lg:sticky lg:top-28 lg:self-start">
+            <aside className="order-2 min-w-0 space-y-4 lg:order-2 lg:self-start">
               <article id="product-description" className="scroll-mt-28 rounded-[22px] bg-[#F4F6FA] p-4 sm:p-5">
                 <h2 className="text-right text-[15px] font-bold text-[#202833]">معرفی محصول</h2>
                 <p className="mt-3 text-justify text-[11px] leading-[2.15] text-[#77838D]">اندروید باکس شیائومی TV Box S 3rd Gen یک پخش‌کننده هوشمند چندرسانه‌ای با سیستم‌عامل Google TV است که امکان دسترسی به سرویس‌های پخش آنلاین، نصب برنامه‌ها و تماشای محتوای باکیفیت را فراهم می‌کند. طراحی جمع‌وجور، رابط کاربری ساده و پشتیبانی از وضوح تصویر 4K، آن را به گزینه‌ای کاربردی برای هوشمند کردن تلویزیون تبدیل می‌کند.</p>
@@ -183,6 +183,7 @@ export function ProductDetail({ slug }: { slug: string }) {
                 </div>
               </a>
             </aside>
+          </section>
 
           <section id="recommended-products" className="mt-12 scroll-mt-28">
             <div className="mb-5 flex items-center justify-between gap-3"><div><h2 className="text-[17px] font-bold text-[#202833]">پیشنهادهای مشابه</h2><p className="mt-1 text-[10px] text-[#89949E]">محصولاتی که ممکن است بپسندید</p></div><div className="flex items-center gap-1 text-[10px] text-[#89949E]"><span>انتخاب هوشمند</span><span className="text-[#F5B544]">✦</span></div></div>
