@@ -117,8 +117,32 @@ export function ProductDetail({ slug }: { slug: string }) {
           </section>
 
 
-          <section className="mt-5 grid grid-cols-1 items-start gap-4 lg:grid-cols-[minmax(0,0.78fr)_minmax(0,1.22fr)] lg:gap-5 xl:gap-6">
-            <aside className="order-2 min-w-0 space-y-4 lg:order-1 lg:sticky lg:top-28 lg:self-start">
+          <section className="mt-5 grid grid-cols-1 items-start gap-4 lg:grid-cols-[minmax(0,1.22fr)_minmax(0,0.78fr)] lg:gap-5 xl:gap-6">
+            <div className="order-1 min-w-0 lg:order-1 lg:sticky lg:top-28 lg:self-start">
+              <section id="product-sellers" className="scroll-mt-28 rounded-[22px] bg-[#F4F6FA] p-3 sm:p-5">
+                <div className="mb-4 flex items-center justify-between gap-3"><h2 className="text-[15px] font-bold text-[#202833]">فروشندگان این کالا</h2><span className="text-[10px] text-[#89949E]">۱۲ فروشنده</span></div>
+                <div className="mb-3 rounded-xl bg-white px-3 py-2.5 text-[10px] leading-[1.9] text-[#89949E]">قیمت و شرایط ارسال فروشندگان را مقایسه کنید و مناسب‌ترین پیشنهاد را انتخاب کنید.</div>
+                {[
+                  {name:"دیجیتال پلاس",price:"۲٬۰۵۰٬۰۰۰",tags:["محبوب کاربران","ارسال سریع","ضمانت فروشگاه"],best:true},
+                  {name:"تک‌لند",price:"۲٬۰۸۰٬۰۰۰",tags:["ضمانت اصالت"],best:false},
+                  {name:"موبایل سنتر",price:"۲٬۱۲۰٬۰۰۰",tags:["ارسال سریع"],best:false},
+                  {name:"ایران دیجیتال",price:"۲٬۱۵۰٬۰۰۰",tags:["ضمانت فروشگاه","ارسال سریع"],best:false},
+                  {name:"اسمارت‌شاپ",price:"۲٬۱۸۰٬۰۰۰",tags:["ضمانت اصالت"],best:false}
+                ].map((seller,index)=><article key={seller.name} className="mb-3 rounded-[16px] bg-white p-3 shadow-[0_2px_10px_rgba(30,55,75,0.035)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_8px_22px_rgba(30,55,75,0.08)] sm:p-4">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <div className="flex flex-wrap items-center gap-1">{seller.tags.map((tag,i)=><span key={tag} className={"rounded-md px-2 py-1 text-[8px] font-semibold text-white "+(i===0&&seller.best?"bg-[#6B35C8]":tag.includes("ارسال")?"bg-[#087A91]":"bg-[#477C27]")}>{tag}</span>)}</div>
+                    <div className="flex items-center gap-2 text-[10px] font-semibold text-[#35434F]"><span className="flex h-5 w-5 items-center justify-center rounded-md bg-[#F28A24] text-[9px] font-black text-white">mi</span>{seller.name}</div>
+                  </div>
+                  <p className="mt-3 text-right text-[11px] font-semibold leading-[1.8] text-[#35434F]">اندروید باکس شیائومی مدل TV Box S 3rd Gen global version</p>
+                  <div className="mt-2 flex items-center justify-between gap-3"><span className="flex items-center gap-1 text-[9px] text-[#89949E]"><Truck size={12} className="text-[#1684C4]"/> ارسال از فروشنده</span><p className="text-left text-[15px] font-bold text-[#263746]">{seller.price}<span className="mr-1 text-[9px] font-normal text-[#89949E]">تومان</span></p></div>
+                  <div className="mt-3 flex items-center gap-2"><button type="button" onClick={()=>setChatOpen(true)} className="flex h-8 w-10 items-center justify-center rounded-full bg-[#F3F6F8] text-[#53616D] transition hover:bg-[#E5F2FA] hover:text-[#1684C4]"><MessageCircle size={14}/></button><button type="button" onClick={addToCart} className="flex h-8 flex-1 items-center justify-center gap-2 rounded-full bg-[#1684C4] px-3 text-[10px] font-semibold text-white transition hover:bg-[#0F73AF]">{addedToCart?"به سبد خرید اضافه شد":"افزودن به سبد خرید"} <ShoppingCart size={13}/></button></div>
+                </article>)}
+                <button type="button" onClick={()=>setSellerOpen(true)} className="mt-1 flex w-full items-center justify-center gap-1 py-2 text-[10px] font-semibold text-[#1684C4] transition hover:gap-2">مشاهده همه فروشندگان <ChevronLeft size={13}/></button>
+              </section>
+            </div>
+          </section>
+
+            <aside className="order-2 min-w-0 space-y-4 lg:order-2 lg:sticky lg:top-28 lg:self-start">
               <article id="product-description" className="scroll-mt-28 rounded-[22px] bg-[#F4F6FA] p-4 sm:p-5">
                 <h2 className="text-right text-[15px] font-bold text-[#202833]">معرفی محصول</h2>
                 <p className="mt-3 text-justify text-[11px] leading-[2.15] text-[#77838D]">اندروید باکس شیائومی TV Box S 3rd Gen یک پخش‌کننده هوشمند چندرسانه‌ای با سیستم‌عامل Google TV است که امکان دسترسی به سرویس‌های پخش آنلاین، نصب برنامه‌ها و تماشای محتوای باکیفیت را فراهم می‌کند. طراحی جمع‌وجور، رابط کاربری ساده و پشتیبانی از وضوح تصویر 4K، آن را به گزینه‌ای کاربردی برای هوشمند کردن تلویزیون تبدیل می‌کند.</p>
@@ -153,36 +177,12 @@ export function ProductDetail({ slug }: { slug: string }) {
                 <div className="relative min-h-[260px] overflow-hidden p-5 sm:min-h-[310px]">
                   <div className="absolute inset-0 bg-[radial-gradient(circle_at_25%_75%,rgba(79,119,164,0.45),transparent_48%),linear-gradient(145deg,#27384D,#101722)]"/>
                   <div className="relative z-10 max-w-[230px]"><p className="text-[17px] font-bold leading-[1.8]">خرید به‌روزترین گوشی‌ها</p><p className="mt-2 text-[10px] leading-[2] text-white/70">جدیدترین محصولات دیجیتال را با بهترین قیمت و ضمانت اصالت از فروشگاه انتخاب کنید.</p></div>
-                  <div className="absolute -bottom-8 left-[-18px] h-[190px] w-[220px] rotate-[-13deg] rounded-[30px] border border-white/20 bg-gradient-to-br from-[#697C94] via-[#26364B] to-[#111A26] shadow-2xl">
-                    <div className="absolute left-5 top-5 grid h-[82px] w-[82px] grid-cols-2 gap-2 rounded-2xl border border-white/20 bg-[#1A2636] p-2"><i className="rounded-full border-[5px] border-[#8393A7] bg-[#0D1520]"/><i className="rounded-full border-[5px] border-[#8393A7] bg-[#0D1520]"/><i className="rounded-full border-[5px] border-[#8393A7] bg-[#0D1520]"/></div>
+                  <div className="absolute -bottom-5 left-[-18px] h-[230px] w-[245px] sm:h-[270px] sm:w-[285px]">
+                    <Image src={assetPath("/images/home/herro/iphone_18.png")} alt="گوشی آیفون ۱۸" fill sizes="285px" className="object-contain object-bottom"/>
                   </div>
                 </div>
               </a>
             </aside>
-
-            <div className="order-1 min-w-0 lg:order-2">
-              <section id="product-sellers" className="scroll-mt-28 rounded-[22px] bg-[#F4F6FA] p-3 sm:p-5">
-                <div className="mb-4 flex items-center justify-between gap-3"><h2 className="text-[15px] font-bold text-[#202833]">فروشندگان این کالا</h2><span className="text-[10px] text-[#89949E]">۱۲ فروشنده</span></div>
-                <div className="mb-3 rounded-xl bg-white px-3 py-2.5 text-[10px] leading-[1.9] text-[#89949E]">قیمت و شرایط ارسال فروشندگان را مقایسه کنید و مناسب‌ترین پیشنهاد را انتخاب کنید.</div>
-                {[
-                  {name:"دیجیتال پلاس",price:"۲٬۰۵۰٬۰۰۰",tags:["محبوب کاربران","ارسال سریع","ضمانت فروشگاه"],best:true},
-                  {name:"تک‌لند",price:"۲٬۰۸۰٬۰۰۰",tags:["ضمانت اصالت"],best:false},
-                  {name:"موبایل سنتر",price:"۲٬۱۲۰٬۰۰۰",tags:["ارسال سریع"],best:false},
-                  {name:"ایران دیجیتال",price:"۲٬۱۵۰٬۰۰۰",tags:["ضمانت فروشگاه","ارسال سریع"],best:false},
-                  {name:"اسمارت‌شاپ",price:"۲٬۱۸۰٬۰۰۰",tags:["ضمانت اصالت"],best:false}
-                ].map((seller,index)=><article key={seller.name} className="mb-3 rounded-[16px] bg-white p-3 shadow-[0_2px_10px_rgba(30,55,75,0.035)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_8px_22px_rgba(30,55,75,0.08)] sm:p-4">
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <div className="flex flex-wrap items-center gap-1">{seller.tags.map((tag,i)=><span key={tag} className={"rounded-md px-2 py-1 text-[8px] font-semibold text-white "+(i===0&&seller.best?"bg-[#6B35C8]":tag.includes("ارسال")?"bg-[#087A91]":"bg-[#477C27]")}>{tag}</span>)}</div>
-                    <div className="flex items-center gap-2 text-[10px] font-semibold text-[#35434F]"><span className="flex h-5 w-5 items-center justify-center rounded-md bg-[#F28A24] text-[9px] font-black text-white">mi</span>{seller.name}</div>
-                  </div>
-                  <p className="mt-3 text-right text-[11px] font-semibold leading-[1.8] text-[#35434F]">اندروید باکس شیائومی مدل TV Box S 3rd Gen global version</p>
-                  <div className="mt-2 flex items-center justify-between gap-3"><span className="flex items-center gap-1 text-[9px] text-[#89949E]"><Truck size={12} className="text-[#1684C4]"/> ارسال از فروشنده</span><p className="text-left text-[15px] font-bold text-[#263746]">{seller.price}<span className="mr-1 text-[9px] font-normal text-[#89949E]">تومان</span></p></div>
-                  <div className="mt-3 flex items-center gap-2"><button type="button" onClick={()=>setChatOpen(true)} className="flex h-8 w-10 items-center justify-center rounded-full bg-[#F3F6F8] text-[#53616D] transition hover:bg-[#E5F2FA] hover:text-[#1684C4]"><MessageCircle size={14}/></button><button type="button" onClick={addToCart} className="flex h-8 flex-1 items-center justify-center gap-2 rounded-full bg-[#1684C4] px-3 text-[10px] font-semibold text-white transition hover:bg-[#0F73AF]">{addedToCart?"به سبد خرید اضافه شد":"افزودن به سبد خرید"} <ShoppingCart size={13}/></button></div>
-                </article>)}
-                <button type="button" onClick={()=>setSellerOpen(true)} className="mt-1 flex w-full items-center justify-center gap-1 py-2 text-[10px] font-semibold text-[#1684C4] transition hover:gap-2">مشاهده همه فروشندگان <ChevronLeft size={13}/></button>
-              </section>
-            </div>
-          </section>
 
           <section id="recommended-products" className="mt-12 scroll-mt-28">
             <div className="mb-5 flex items-center justify-between gap-3"><div><h2 className="text-[17px] font-bold text-[#202833]">پیشنهادهای مشابه</h2><p className="mt-1 text-[10px] text-[#89949E]">محصولاتی که ممکن است بپسندید</p></div><div className="flex items-center gap-1 text-[10px] text-[#89949E]"><span>انتخاب هوشمند</span><span className="text-[#F5B544]">✦</span></div></div>
