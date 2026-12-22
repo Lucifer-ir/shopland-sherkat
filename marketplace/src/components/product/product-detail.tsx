@@ -117,8 +117,8 @@ export function ProductDetail({ slug }: { slug: string }) {
           </section>
 
 
-          <section className="mt-5 grid grid-cols-1 items-start gap-4 lg:grid-cols-[minmax(0,1.22fr)_minmax(0,0.78fr)] lg:gap-5 xl:gap-6">
-            <div className="order-1 min-w-0 lg:order-1 lg:sticky lg:top-28 lg:self-start">
+          <section dir="rtl" className="mt-5 grid grid-cols-1 items-start gap-4 lg:grid-cols-[minmax(0,1.22fr)_minmax(0,0.78fr)] lg:gap-5 xl:gap-6">
+            <div className="order-1 min-w-0 lg:order-1 lg:sticky lg:top-28 lg:max-h-[calc(100vh-8rem)] lg:self-start lg:overflow-y-auto lg:overscroll-contain lg:[scrollbar-width:thin]">
               <section id="product-sellers" className="scroll-mt-28 rounded-[22px] bg-[#F4F6FA] p-3 sm:p-5">
                 <div className="mb-4 flex items-center justify-between gap-3"><h2 className="text-[15px] font-bold text-[#202833]">فروشندگان این کالا</h2><span className="text-[10px] text-[#89949E]">۱۲ فروشنده</span></div>
                 <div className="mb-3 rounded-xl bg-white px-3 py-2.5 text-[10px] leading-[1.9] text-[#89949E]">قیمت و شرایط ارسال فروشندگان را مقایسه کنید و مناسب‌ترین پیشنهاد را انتخاب کنید.</div>
@@ -178,7 +178,7 @@ export function ProductDetail({ slug }: { slug: string }) {
                   <div className="absolute inset-0 bg-[radial-gradient(circle_at_25%_75%,rgba(79,119,164,0.45),transparent_48%),linear-gradient(145deg,#27384D,#101722)]"/>
                   <div className="relative z-10 max-w-[230px]"><p className="text-[17px] font-bold leading-[1.8]">خرید به‌روزترین گوشی‌ها</p><p className="mt-2 text-[10px] leading-[2] text-white/70">جدیدترین محصولات دیجیتال را با بهترین قیمت و ضمانت اصالت از فروشگاه انتخاب کنید.</p></div>
                   <div className="absolute -bottom-5 left-[-18px] h-[230px] w-[245px] sm:h-[270px] sm:w-[285px]">
-                    <Image src={assetPath("/images/home/herro/iphone_18.png")} alt="گوشی آیفون ۱۸" fill sizes="285px" className="object-contain object-bottom"/>
+                    <Image src={assetPath("/images/home/herro/iphone_18.png")} alt="گوشی آیفون ۱۸" fill sizes="(max-width: 640px) 70vw, 285px" className="object-contain object-bottom"/>
                   </div>
                 </div>
               </a>
