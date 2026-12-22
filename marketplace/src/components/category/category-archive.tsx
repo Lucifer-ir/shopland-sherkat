@@ -73,7 +73,7 @@ export function CategoryArchive({ slug }: { slug: string }) {
   const toggleSection = (key: keyof typeof expanded) => setExpanded((current) => ({ ...current, [key]: !current[key] }));
 
   const renderFilters = () => (
-    <aside className="rounded-[22px] bg-[#F4F6FA] p-5" dir="rtl">
+    <aside className="rounded-[22px] bg-[#F4F6FA] p-5 lg:rounded-[24px] lg:p-6" dir="rtl">
       <div className="mb-6 flex items-center justify-start"><h2 className="text-[18px] font-bold text-[#202833]" style={{fontFamily:"KalamehFaNum,sans-serif"}}>فیلترها</h2></div>
       <div className="border-b border-[#E5E9EE] pb-5">
         <button type="button" onClick={()=>toggleSection("price")} className="flex w-full items-center justify-between text-right text-[13px] font-bold text-[#303B46]"><span>محدوده قیمت</span>{expanded.price?<ChevronUp size={15}/>:<ChevronDown size={15}/>}</button>
@@ -113,7 +113,7 @@ export function CategoryArchive({ slug }: { slug: string }) {
           <h1 className="text-[18px] font-bold text-[#202833]" style={{fontFamily:'"KalamehFaNum",sans-serif'}}>{categoryTitle}</h1>
           <button type="button" onClick={()=>setFiltersOpen(true)} className="inline-flex h-10 items-center gap-2 rounded-full border border-[#E2E7EC] px-4 text-[12px]"><SlidersHorizontal size={15}/>فیلترها</button>
         </div>
-        <div className="mt-8 grid grid-cols-1 items-start gap-5 lg:grid-cols-[320px_944px] lg:justify-center">
+        <div className="mt-8 grid grid-cols-1 items-start gap-6 lg:grid-cols-[312px_944px] lg:justify-center">
           <div className="hidden lg:sticky lg:top-28 lg:col-start-1 lg:row-start-1 lg:block lg:self-start">{renderFilters()}</div>
           <section className="order-2 min-w-0 lg:order-none lg:col-start-2 lg:row-start-1">
             <div className="hidden lg:flex items-center justify-between pb-4"><h1 className="text-[20px] font-bold text-[#202833]" style={{fontFamily:'"KalamehFaNum",sans-serif'}}>{categoryTitle}</h1><span className="text-[11px] text-[#89949E]">{filteredProducts.length} کالا</span></div>
