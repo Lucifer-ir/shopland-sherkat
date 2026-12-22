@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowLeft, Check, ChevronLeft, ChevronRight, Copy, Heart, MessageCircle, Minus, Plus, Scale, Share2, ShieldCheck, ShoppingCart, Truck, X, AlertCircle, CreditCard } from "lucide-react";
+import { ArrowLeft, Check, ChevronLeft, ChevronRight, Copy, Heart, MessageCircle, Minus, Plus, Scale, Share2, ShieldCheck, ShoppingCart, Truck, X, AlertCircle, CreditCard, Star } from "lucide-react";
 import { SiteHeader } from "@/components/layout/header/site-header";
 import { SiteFooter } from "@/components/layout/footer/site-footer";
 import { assetPath } from "@/lib/asset-path";
@@ -132,7 +132,7 @@ export function ProductDetail({ slug }: { slug: string }) {
               <section id="product-sellers" className="scroll-mt-28 rounded-[22px] bg-[#F4F6FA] p-3 sm:p-5">
                 <div dir="rtl" className="mb-4 flex flex-col items-start gap-2 text-right"><h2 className="text-right text-[18px] font-bold leading-none text-[#202833] sm:text-xl" style={{fontFamily: '"KalamehFaNum", sans-serif'}}>فروشندگان این کالا</h2><span className="text-right text-[12px] font-bold leading-none text-[#89949E]" style={{fontFamily: '"DanaFaNum", sans-serif'}}>از ۱۵ فروشنده معتبر</span><p className="text-right text-[10px] font-normal leading-[1.8] text-[#89949E]" style={{fontFamily: '"DanaFaNum", sans-serif'}}>دسترسی به محصولات متنوع از فروشگاه‌های مختلف.</p></div>
                 {sellerOptions.map((seller,index)=><article key={seller.id} className={`mb-3 rounded-[17px] border bg-white px-3 py-3 shadow-[0_2px_10px_rgba(30,55,75,0.035)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_8px_22px_rgba(30,55,75,0.08)] sm:px-4 sm:py-3.5 ${selectedSellerId===seller.id?"border-[#D7EAF5]":"border-transparent"}`}>
-                  <div className="flex flex-row items-start justify-between gap-2" dir="rtl">
+                  <div className="flex flex-col items-start gap-2 sm:flex-row sm:items-start sm:justify-between sm:gap-2" dir="rtl">
                     <div className="flex shrink-0 items-center gap-1.5 text-right text-[16px] font-medium leading-none text-[#35434F]" style={{fontFamily: '"DanaFaNum", sans-serif'}}>
                       <img src={assetPath("/images/logo-brand/xiaomi.svg")} alt="شیائومی" width={23} height={23} className="h-[23px] w-[23px] object-contain"/>
                       <div className="flex flex-col items-start gap-1">
@@ -140,9 +140,10 @@ export function ProductDetail({ slug }: { slug: string }) {
                         <span className="text-[12px] font-normal leading-none text-[#89949E]">تهران</span>
                       </div>
                     </div>
-                    <div className="flex flex-wrap items-center justify-end gap-1">
-                      {seller.tags.map((tag,i)=><span key={tag} className={`rounded-md px-2 py-1 text-[12px] font-semibold leading-none text-white ${i===0&&seller.best?"bg-[#6B35C8]":tag.includes("ارسال")?"bg-[#087A91]":"bg-[#477C27]"}`}>{tag}</span>)}
+                    <div className="flex w-full flex-wrap items-center justify-start gap-1 sm:w-auto sm:justify-end">
+                      {seller.tags.map((tag,i)=><span key={tag} className={`inline-flex items-center gap-1 rounded-md px-2 py-1 text-[12px] font-semibold leading-none text-white ${i===0&&seller.best?"bg-[#6B35C8]":tag.includes("ارسال")?"bg-[#087A91]":"bg-[#087A91]"}`}>{i===0&&seller.best&&<Star size={12} fill="currentColor"/>}{tag}</span>)}
                     </div>
+                    <span className="inline-flex items-center gap-1 rounded-lg bg-[#477C27] px-3 py-1.5 text-[11px] font-semibold text-white sm:hidden"><ShieldCheck size={12}/> {seller.warranty}</span>
                   </div>
                   <p className="mt-4 text-right text-[16px] font-bold leading-none text-[#202833]" dir="rtl" style={{fontFamily: '"DanaFaNum", sans-serif'}}>اندروید باکس شیائومی مدل TV Box S 3rd Gen global version</p>
                   <div className="mt-2 flex flex-row items-center justify-between gap-3" dir="rtl">
