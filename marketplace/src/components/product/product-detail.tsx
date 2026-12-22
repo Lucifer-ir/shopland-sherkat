@@ -36,8 +36,8 @@ export function ProductDetail({ slug }: { slug: string }) {
             <span className="truncate font-semibold text-[#303B46]">تلویزیون هوشمند دوو مدل ۵۵ اینچ</span>
           </nav>
 
-          <section className="grid grid-cols-1 gap-5 rounded-[24px] bg-[#F4F6FA] p-4 lg:grid-cols-[minmax(0,1.45fr)_minmax(0,0.82fr)] lg:gap-6 lg:p-5 xl:p-6">
-            <div className="order-1 min-w-0 lg:order-2">
+          <section className="grid grid-cols-1 gap-4 bg-white p-0 lg:gap-6 lg:rounded-[24px] lg:bg-[#F4F6FA] lg:grid-cols-[minmax(0,1.45fr)_minmax(0,0.82fr)] lg:p-5 xl:p-6">
+            <div className="order-2 min-w-0 lg:order-2">
               <div className="flex flex-wrap items-center gap-2">
                 <span className="inline-flex items-center gap-1 rounded-lg bg-[#E7F2FA] px-3 py-1.5 text-[11px] font-semibold text-[#287FB5]">
                   <Check size={13} /> پیشنهاد ویژه فروشگاه
@@ -131,17 +131,17 @@ export function ProductDetail({ slug }: { slug: string }) {
               </div>
             </div>
 
-            <div className="order-2 grid min-w-0 grid-cols-[76px_minmax(0,1fr)] gap-3 lg:order-1 lg:grid-cols-[76px_minmax(0,1fr)]">
-              <div className="flex flex-col gap-3">
+            <div className="order-1 flex min-w-0 flex-col gap-3 lg:order-1 lg:grid lg:grid-cols-[76px_minmax(0,1fr)]">
+              <div className="order-2 flex flex-row gap-2 overflow-x-auto lg:order-1 lg:flex-col lg:gap-3 lg:overflow-visible">
                 {productImages.map((src, index) => (
-                  <button key={index} type="button" onClick={() => setActiveImage(index)} aria-label={`تصویر شماره ${index + 1}`} className={`relative aspect-square w-full overflow-hidden rounded-[16px] border bg-white transition ${activeImage === index ? "border-[#398BC5] ring-1 ring-[#398BC5]" : "border-transparent hover:border-[#C7D7E3]"}`}>
+                  <button key={index} type="button" onClick={() => setActiveImage(index)} aria-label={`تصویر شماره ${index + 1}`} className={`relative aspect-square w-[72px] min-w-[72px] overflow-hidden rounded-[12px] border bg-white transition lg:w-full lg:min-w-0 lg:rounded-[16px] ${activeImage === index ? "border-[#398BC5] ring-1 ring-[#398BC5]" : "border-transparent hover:border-[#C7D7E3]"}`}>
                     <Image src={assetPath(src)} alt="" fill sizes="76px" className="object-contain p-1" />
                   </button>
                 ))}
-                <div className="flex aspect-square items-center justify-center rounded-[16px] bg-white text-[10px] text-[#929BA5]">+۲۰ تصویر</div>
+                <div className="flex aspect-square w-[72px] min-w-[72px] items-center justify-center rounded-[12px] bg-white text-[10px] text-[#929BA5] lg:w-full lg:min-w-0 lg:rounded-[16px]">+۲۰ تصویر</div>
               </div>
-              <div className="relative flex min-h-[430px] items-center justify-center overflow-hidden rounded-[20px] bg-white lg:min-h-[560px]">
-                <Image src={assetPath(productImages[activeImage])} alt="تلویزیون LED هوشمند دوو مدل ۵۵ اینچ" fill priority sizes="(max-width: 1024px) 100vw, 760px" className="object-contain p-8 lg:p-12" />
+              <div className="relative order-1 flex min-h-[300px] items-center justify-center overflow-hidden rounded-[16px] bg-[#F4F6FA] sm:min-h-[360px] lg:order-2 lg:min-h-[560px] lg:rounded-[20px] lg:bg-white">
+                <Image src={assetPath(productImages[activeImage])} alt="تلویزیون LED هوشمند دوو مدل ۵۵ اینچ" fill priority sizes="(max-width: 1024px) 100vw, 760px" className="object-contain p-5 sm:p-7 lg:p-12" />
                 <div className="absolute bottom-4 left-1/2 flex -translate-x-1/2 items-center gap-5 rounded-full bg-[#202833]/65 px-4 py-2 text-[10px] text-white backdrop-blur">
                   <button type="button" onClick={() => setActiveImage((value) => (value + productImages.length - 1) % productImages.length)} aria-label="تصویر قبلی"><ArrowLeft size={14} /></button>
                   <span>{activeImage + 1} / {productImages.length}</span>
