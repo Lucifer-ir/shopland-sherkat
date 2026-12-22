@@ -24,7 +24,7 @@ export function ProductDetail({ slug }: { slug: string }) {
   return (
     <>
       <SiteHeader />
-      <main dir="rtl" className="min-h-screen bg-white pb-12">
+      <main dir="rtl" data-product-slug={slug} className="min-h-screen bg-white pb-12">
         <div className="mx-auto w-full max-w-[1580px] px-4 pt-5 sm:px-6 lg:px-8">
           <nav aria-label="مسیر صفحه" className="mb-4 flex items-center gap-2 overflow-hidden whitespace-nowrap text-[12px] text-[#929BA5]" style={{ fontFamily: '"Dana", sans-serif' }}>
             <Link href="/" className="transition-colors hover:text-[#398BC5]">خانه</Link>
