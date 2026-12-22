@@ -24,7 +24,7 @@ export function HomeCta() {
           </p>
         </div>
 
-        <div className="pointer-events-none absolute left-0 top-1/2 z-10 h-[111px] w-[334px] max-w-[58%] -translate-y-1/2 sm:left-[57px] sm:top-[8px] sm:h-[222px] sm:w-[664px] sm:max-w-[58%] sm:translate-y-0 md:top-[8px] md:left-[57px] md:h-[222px] md:w-[664px] md:max-w-none">
+        <div className="pointer-events-none absolute left-0 top-1/2 z-10 h-[111px] w-[334px] max-w-[58%] -translate-y-1/2 sm:left-[57px] sm:top-[-24px] sm:h-[222px] sm:w-[664px] sm:max-w-[58%] sm:translate-y-0 md:top-[-24px] md:left-[57px] md:h-[222px] md:w-[664px] md:max-w-none">
           <Image
             src={assetPath("/images/home/cta/cta.png")}
             alt=""
