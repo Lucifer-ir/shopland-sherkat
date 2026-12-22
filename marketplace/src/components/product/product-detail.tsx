@@ -275,7 +275,7 @@ export function ProductDetail({ slug }: { slug: string }) {
                     </div>
                   </div>
                 </div>)}
-                <button type="button" onClick={()=>setChatOpen(true)} className="mt-4 inline-flex items-center gap-2 text-[11px] font-medium text-[#1684C4] transition-all duration-300 hover:gap-3" style={{fontFamily: '"DanaFaNum", sans-serif'}}><ArrowLeft size={14}/>مشاهده همه نظرات</button>
+                <button type="button" dir="rtl" onClick={()=>setChatOpen(true)} className="mt-4 flex w-full items-center justify-end gap-2 text-left text-[11px] font-medium text-[#1684C4] transition-all duration-300 hover:gap-3" style={{fontFamily: '"DanaFaNum", sans-serif'}}>مشاهده همه نظرات <ArrowLeft size={14} className="shrink-0"/></button>
               </article>
               <a href="#recommended-products" className="block overflow-hidden rounded-[22px] bg-[#172333] text-white transition-transform duration-300 hover:-translate-y-1">
                 <div className="relative min-h-[260px] overflow-hidden p-5 sm:min-h-[310px]">
