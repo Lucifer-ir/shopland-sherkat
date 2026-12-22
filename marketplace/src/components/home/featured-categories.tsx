@@ -64,10 +64,10 @@ export function FeaturedCategories() {
             <Link
               key={item.id}
               href={item.href}
-              className="group relative isolate flex h-[258px] w-[82%] min-w-[82%] shrink-0 snap-start flex-col overflow-hidden rounded-[18px] bg-[#F4F6F9] px-4 pt-4 transition duration-500 hover:-translate-y-1 hover:shadow-[0_14px_32px_rgba(27,48,68,0.10)] sm:h-auto sm:w-auto sm:min-w-0 sm:aspect-[308/362] sm:rounded-[20px] sm:px-5 sm:pt-5"
+              className="group relative isolate flex h-[280px] w-[82%] min-w-[82%] shrink-0 snap-start flex-col overflow-hidden rounded-[18px] bg-[#F4F6F9] px-4 pt-4 transition duration-500 hover:-translate-y-1 hover:shadow-[0_14px_32px_rgba(27,48,68,0.10)] sm:h-auto sm:w-auto sm:min-w-0 sm:aspect-[308/362] sm:rounded-[20px] sm:px-5 sm:pt-5"
             >
               {/* متن بالای کارت */}
-              <div className="relative z-20 flex h-[123px] w-full max-w-[386px] box-border flex-col gap-6 p-3 text-right">
+              <div className="relative z-20 flex h-[123px] w-full max-w-[386px] box-border flex-col gap-6 p-1.5 text-right sm:p-3">
                 <div className="flex items-center justify-between gap-2">
                   <h3 className="min-w-0 text-[20px] font-bold leading-[1] text-[#20252D]" style={{ fontFamily: '"KalamehFaNum", sans-serif', fontWeight: 700 }}>
                     {item.title}
