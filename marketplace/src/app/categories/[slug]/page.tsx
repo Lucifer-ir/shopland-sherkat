@@ -1,6 +1,6 @@
 import { CategoryArchive } from "@/components/category/category-archive";
 
-const categorySlugs = ["digital", "audio-visual", "mobile", "laptops", "gaming"];
+const categorySlugs = ["digital", "audio-visual", "mobile", "laptops", "gaming", "fashion", "home", "beauty", "sports", "supermarket"];
 
 export function generateStaticParams() {
   return categorySlugs.map((slug) => ({ slug }));
