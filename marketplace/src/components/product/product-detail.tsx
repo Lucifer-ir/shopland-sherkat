@@ -161,6 +161,31 @@ export function ProductDetail({ slug }: { slug: string }) {
               </div>
             </div>
           </section>
+          {galleryOpen && (
+            <div className="fixed inset-0 z-[500] flex items-center justify-center bg-[#111827]/80 p-4" role="dialog" aria-modal="true" aria-label="گالری تصاویر محصول" onClick={() => setGalleryOpen(false)}>
+              <div className="w-full max-w-[900px] rounded-[24px] bg-white p-5" onClick={(event) => event.stopPropagation()}>
+                <div className="mb-4 flex items-center justify-between">
+                  <h2 className="text-[16px] font-bold text-[#263746]">تصاویر محصول</h2>
+                  <button type="button" onClick={() => setGalleryOpen(false)} className="rounded-full bg-[#F1F4F6] px-3 py-2 text-[12px]">بستن</button>
+                </div>
+                <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+                  {productImages.map((src, index) => (
+                    <button key={index} type="button" onClick={() => { setActiveImage(index); setGalleryOpen(false); }} className="relative aspect-square overflow-hidden rounded-xl border border-[#E8EBEF] bg-white">
+                      <Image src={assetPath(src)} alt={"تصویر محصول " + (index + 1)} fill sizes="(max-width: 640px) 45vw, 200px" className="object-contain p-3" />
+                    </button>
+                  ))}
+                </div>
+              </div>
+            </div>
+          )}
+          {zoomOpen && (
+            <div className="fixed inset-0 z-[510] flex items-center justify-center bg-[#111827]/90 p-5" role="dialog" aria-modal="true" aria-label="بزرگ‌نمایی تصویر محصول" onClick={() => setZoomOpen(false)}>
+              <button type="button" onClick={() => setZoomOpen(false)} className="absolute right-5 top-5 rounded-full bg-white px-4 py-2 text-[12px] text-[#263746]">بستن</button>
+              <div className="relative h-[80vh] w-full max-w-[1100px]" onClick={(event) => event.stopPropagation()}>
+                <Image src={assetPath(productImages[activeImage])} alt="نمای بزرگ محصول" fill sizes="90vw" className="object-contain" />
+              </div>
+            </div>
+          )}
         </div>
       </main>
       <SiteFooter />
