@@ -224,7 +224,7 @@ export function ProductDetail({ slug }: { slug: string }) {
                 </button>
                 <div id="product-specifications" className="mt-6 scroll-mt-28">
                   <h3 className="mb-4 text-right text-[18px] font-bold leading-none text-[#263746] sm:text-[20px]" style={{fontFamily: '"KalamehFaNum", sans-serif'}}>مشخصات محصول</h3>
-                  <div className="grid grid-cols-2 items-stretch gap-2 sm:gap-2.5" style={{fontFamily: '"DanaFaNum", sans-serif'}}>
+                  <div className="grid grid-cols-1 items-stretch gap-2 sm:gap-2.5" style={{fontFamily: '"DanaFaNum", sans-serif'}}>
                     {[
                       ["ابعاد","سانتی‌متر ۹.۵ × ۹.۵ × ۱.۷"],
                       ["ظرفیت حافظه داخلی","۳۲ گیگابایت"],
