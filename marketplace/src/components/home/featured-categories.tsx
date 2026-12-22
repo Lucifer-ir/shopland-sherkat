@@ -38,8 +38,8 @@ const categoryCards = [
   },
   {
     id: "television",
-    title: "تلویزیون",
-    description: "تجربه تماشای هوشمند با انتخابی متناسب با خانه تو.",
+    title: "دنیای دیجیتال",
+    description: "جدیدترین محصولات دیجیتال برای تجربه‌ای هوشمندتر و متفاوت‌تر.",
     tag: "تکنولوژی",
     image: "/images/home/top-category/Television.png",
     href: "/categories/television",
@@ -69,14 +69,14 @@ export function FeaturedCategories() {
               {/* متن بالای کارت */}
               <div className="relative z-20 text-right">
                 <div className="flex items-center justify-between gap-2">
-                  <h3 className="min-w-0 text-[14px] font-extrabold leading-6 text-[#20252D] sm:text-[18px] sm:leading-7">
+                  <h3 className={`min-w-0 leading-[1] text-[#20252D] ${item.id === "television" ? "text-[20px] font-bold" : "text-[14px] font-extrabold sm:text-[18px] sm:leading-7"}`} style={item.id === "television" ? { fontFamily: '"KalamehFaNum", sans-serif', fontWeight: 700 } : undefined}>
                     {item.title}
                   </h3>
-                  <span className="shrink-0 rounded-full bg-white px-2.5 py-1 text-[9px] font-medium text-[#7D858E] shadow-[0_2px_8px_rgba(30,45,60,0.04)] sm:px-3 sm:py-1.5 sm:text-[10px]">
+                  <span className={`shrink-0 rounded-full bg-white px-2.5 py-1 text-[#7D858E] shadow-[0_2px_8px_rgba(30,45,60,0.04)] sm:px-3 sm:py-1.5 ${item.id === "television" ? "text-[12px] font-medium leading-[1]" : "text-[9px] font-medium sm:text-[10px]"}`} style={item.id === "television" ? { fontFamily: '"DanaFaNum", sans-serif', fontWeight: 500 } : undefined}>
                     {item.tag}
                   </span>
                 </div>
-                <p className="mt-1.5 text-[9px] leading-[1.8] text-[#747D87] sm:mt-2 sm:text-[11px] sm:leading-[1.9]">
+                <p className={`mt-1.5 text-[#747D87] sm:mt-2 ${item.id === "television" ? "text-[12px] font-medium leading-[1]" : "text-[9px] leading-[1.8] sm:text-[11px] sm:leading-[1.9]"}`} style={item.id === "television" ? { fontFamily: '"DanaFaNum", sans-serif', fontWeight: 500 } : undefined}>
                   {item.description}
                 </p>
               </div>
@@ -101,7 +101,7 @@ export function FeaturedCategories() {
               </div>
 
               {/* دکمه روی تصویر */}
-              <span className="absolute bottom-3 left-3 z-30 inline-flex items-center gap-2 rounded-[11px] bg-[#1688C8] px-3 py-2.5 text-[9px] font-semibold text-white shadow-[0_5px_14px_rgba(22,136,200,0.18)] transition-all duration-300 group-hover:gap-3 group-hover:bg-[#0878B8] sm:bottom-4 sm:left-4 sm:rounded-[13px] sm:px-4 sm:py-3 sm:text-[10px]">
+              <span className={`absolute bottom-3 left-3 z-30 inline-flex items-center gap-2 rounded-[11px] bg-[#1688C8] px-3 py-2.5 text-white shadow-[0_5px_14px_rgba(22,136,200,0.18)] transition-all duration-300 group-hover:gap-3 group-hover:bg-[#0878B8] sm:bottom-4 sm:left-4 sm:rounded-[13px] sm:px-4 sm:py-3 ${item.id === "television" ? "text-[14px] font-medium leading-[1]" : "text-[9px] font-semibold sm:text-[10px]"}`} style={item.id === "television" ? { fontFamily: '"DanaFaNum", sans-serif', fontWeight: 500 } : undefined}>
                 مشاهده فروشنده‌ها
                 <ArrowLeft size={13} />
               </span>
