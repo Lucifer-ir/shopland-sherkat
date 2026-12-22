@@ -7,7 +7,7 @@ export function HomeCta() {
     <section
       aria-label="خرید راحت، زندگی خوشمزه‌تر"
       dir="rtl"
-      className="mx-auto w-full max-w-[1344px] px-4 pb-9 pt-8 sm:px-6 sm:pb-11 sm:pt-10 lg:px-8 lg:pt-[70px]"
+      className="mx-auto w-full max-w-[1580px] px-4 pb-9 pt-8 sm:px-6 sm:pb-11 sm:pt-10 lg:px-8 lg:pt-[70px]"
     >
       <Link
         href="/shops"
