@@ -135,10 +135,11 @@ export function FashionShowcase() {
               <span className="block">مـــد و پـــوشـــاک</span>
             </span>
             <span
-              className="mt-2 text-right text-[14px] font-normal leading-none tracking-[0]"
+              className="mt-2 inline-flex items-center gap-1 text-right text-[14px] font-normal leading-none tracking-[0]"
               style={{ fontFamily: '"DanaFaNum", sans-serif' }}
             >
-              مشاهده و خرید
+              مشاهده بیشتر
+              <ArrowLeft size={14} aria-hidden="true" />
             </span>
           </span>
         </Link>
