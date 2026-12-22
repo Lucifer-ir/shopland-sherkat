@@ -152,7 +152,7 @@ export function ProductDetail({ slug }: { slug: string }) {
             <div className="order-1 min-w-0 lg:order-1 lg:sticky lg:top-28 lg:self-start">
               <section id="product-sellers" className="scroll-mt-28 rounded-[22px] bg-[#F4F6FA] p-3 sm:p-5">
                 <div dir="rtl" className="mb-4 flex flex-col items-start gap-2 text-right"><h2 className="text-right text-[18px] font-bold leading-none text-[#202833] sm:text-xl" style={{fontFamily: '"KalamehFaNum", sans-serif'}}>فروشندگان این کالا</h2><span className="text-right text-[12px] font-bold leading-none text-[#89949E]" style={{fontFamily: '"DanaFaNum", sans-serif'}}>از ۱۵ فروشنده معتبر</span><p className="text-right text-[10px] font-normal leading-[1.8] text-[#89949E]" style={{fontFamily: '"DanaFaNum", sans-serif'}}>دسترسی به محصولات متنوع از فروشگاه‌های مختلف.</p></div>
-                {sellerOptions.map((seller,index)=><article key={seller.id} className={`mb-3 flex min-h-[390px] w-full min-w-0 max-w-full flex-col overflow-hidden rounded-[4px] border border-transparent bg-white px-4 py-4 shadow-[0_2px_10px_rgba(30,55,75,0.035)] transition-all duration-300 hover:shadow-[0_8px_22px_rgba(30,55,75,0.08)] sm:min-h-0 sm:h-[172px] sm:rounded-[17px] sm:px-4 sm:py-3.5 ${selectedSellerId===seller.id?"border-[#D7EAF5]":""}`}>
+                {sellerOptions.map((seller,index)=><article key={seller.id} className={`mb-3 flex h-auto min-h-0 w-full min-w-0 max-w-full flex-col overflow-visible rounded-[4px] border border-transparent bg-white px-4 py-4 shadow-[0_2px_10px_rgba(30,55,75,0.035)] transition-all duration-300 hover:shadow-[0_8px_22px_rgba(30,55,75,0.08)] sm:rounded-[17px] sm:px-4 sm:py-3.5 ${selectedSellerId===seller.id?"border-[#D7EAF5]":""}`}>
                   <div className="flex min-w-0 flex-col items-start gap-3 sm:flex-row sm:items-start sm:justify-between sm:gap-3" dir="rtl">
                     <div className="flex min-w-0 shrink-0 items-center gap-2 text-right text-[16px] font-medium leading-none text-[#202833]" style={{fontFamily: '"DanaFaNum", sans-serif'}}>
                       <img src={assetPath("/images/logo-brand/xiaomi.svg")} alt="شیائومی" width={24} height={24} className="h-6 w-6 shrink-0 object-contain"/>
@@ -161,14 +161,12 @@ export function ProductDetail({ slug }: { slug: string }) {
                         <span className="text-[12px] font-normal leading-none text-[#202833]">تهران</span>
                       </div>
                     </div>
-                    <div className="flex w-fit max-w-full flex-nowrap items-center justify-start gap-2 sm:ml-auto sm:gap-2">
+                    <div className="flex w-fit max-w-full flex-wrap items-center justify-start gap-2 sm:ml-auto sm:max-w-[70%] sm:flex-nowrap sm:gap-2" dir="rtl">
                       {seller.tags.filter((tag)=>!tag.includes("ضمانت")&&!tag.includes("ارسال")).map((tag)=><span key={tag} className={`inline-flex w-fit flex-none items-center justify-center whitespace-nowrap rounded-[8px] px-2 py-2 text-[12px] font-semibold leading-none text-white ${tag.includes("محبوب")?"bg-[#6B35C8]":"bg-[#087A91]"}`} style={{fontFamily: '"DanaFaNum", sans-serif'}}>{tag}</span>)}
                       <span className="inline-flex w-fit flex-none items-center justify-center whitespace-nowrap rounded-[8px] bg-[#087A91] px-2 py-2 text-[12px] font-semibold leading-none text-white" style={{fontFamily: '"DanaFaNum", sans-serif'}}>ضمانت از طرف فروشگاه</span>
-                      {seller.best&&<span className="inline-flex w-fit flex-none items-center justify-center whitespace-nowrap rounded-[8px] bg-[#477C27] px-2 py-2 text-[12px] font-semibold leading-none text-white sm:hidden" style={{fontFamily: '"DanaFaNum", sans-serif'}}>۵ سال عضویت</span>}
+                      {seller.best&&<span className="inline-flex w-fit flex-none items-center justify-center whitespace-nowrap rounded-[8px] bg-[#477C27] px-2 py-2 text-[12px] font-semibold leading-none text-white" style={{fontFamily: '"DanaFaNum", sans-serif'}}>۵ سال عضویت</span>}
                     </div>
-                    {seller.best&&<span className="hidden rounded-[8px] bg-[#477C27] px-2 py-2 text-[12px] font-semibold leading-none text-white sm:inline-flex" style={{fontFamily: '"DanaFaNum", sans-serif'}}>۵ سال عضویت</span>}
                   </div>
-                  {seller.best&&<span className="mt-2 inline-flex w-fit rounded-[8px] bg-[#477C27] px-2 py-2 text-[12px] font-semibold leading-none text-white sm:hidden" style={{fontFamily: '"DanaFaNum", sans-serif'}}>۵ سال عضویت</span>}
                   <p className="mt-4 min-w-0 break-words text-right text-[16px] font-bold leading-[1.35] text-[#202833] sm:mt-3" dir="rtl" style={{fontFamily: '"DanaFaNum", sans-serif'}}>اندرویدباکس شیائومی مدل TV Box S 3rd Gen global version</p>
                   <div className="mt-4 flex min-w-0 items-start justify-start gap-2 text-right text-[12px] leading-[1.5] text-[#35434F] sm:mt-4 sm:items-center" dir="rtl" style={{fontFamily: '"DanaFaNum", sans-serif'}}>
                     <Truck size={16} className="mt-0.5 shrink-0 text-[#1684C4] sm:mt-0"/>
