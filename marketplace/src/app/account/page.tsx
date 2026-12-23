@@ -38,7 +38,7 @@ export default function AccountDashboardPage(){
   const [activePage,setActivePage]=useState("داشبورد");
   return <main dir="rtl" className="account-page min-h-screen bg-white text-[#252D35]">
     <SiteHeader/>
-    <div className="mx-auto grid w-full max-w-[1440px] gap-3 px-3 py-4 sm:px-5 lg:grid-cols-[minmax(0,1fr)_250px] lg:gap-5 lg:px-7 lg:py-6">
+    <div className="mx-auto grid w-full max-w-[1440px] gap-3 px-3 py-4 sm:px-5 lg:grid-cols-[250px_minmax(0,1fr)] lg:gap-5 lg:px-7 lg:py-6">
       <section className="account-main min-w-0 space-y-3 text-[12px] sm:space-y-4">
         <div className="account-in rounded-[17px] bg-[#F5F6F9] px-4 py-4 sm:px-6 sm:py-5">
           <div className="flex items-center justify-between gap-3">
