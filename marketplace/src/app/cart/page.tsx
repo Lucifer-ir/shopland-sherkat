@@ -72,23 +72,23 @@ export default function CartPage() {
             <h1 className="text-[22px] font-bold sm:text-[25px]" style={{fontFamily:'"KalamehFaNum",sans-serif'}}>سبد خرید شما</h1>
             <p className="mt-1 text-[12px] text-[#9299A1]">{money(stores.length)} فروشگاه · {money(items.reduce((n, item) => n + item.quantity, 0))} محصول</p>
           </div>
-          <button type="button" onClick={() => runLoadingAction("clear", () => setItems([]), 450)} disabled={!items.length || Boolean(pendingAction)} className="inline-flex items-center gap-2 text-[11px] text-[#89939D] transition hover:text-red-500 disabled:opacity-40">{pendingAction === "clear" ? <LoaderCircle size={14} className="animate-spin"/> : <Trash2 size={14}/>} حذف کل سبد خرید</button>
+          
         </div>
 
         {items.length ? (
           <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_312px]">
-            <section className="min-w-0 space-y-7">
+            <section className="min-w-0 space-y-7">\n              <div className="flex justify-start cart-enter" style={{ animationDelay: "80ms" }}>{clearBtn}</div>
               {stores.map((store) => {
                 const storeItems = items.filter((item) => item.store === store);
                 return (
-                  <section key={store} className="space-y-3">
+                  <section key={store} className="space-y-3 cart-enter" style={{ animationDelay: `${stores.indexOf(store) * 110 + 140}ms` }}>
                     <div className="flex items-center justify-between">
                       <h2 className="text-[16px] font-bold sm:text-[18px]">{store}</h2>
                       <span className="text-[10px] text-[#9299A1]">{money(storeItems.length)} محصول</span>
                     </div>
                     <div className="space-y-3">
                       {storeItems.map((item) => (
-                        <article key={item.id} dir="rtl" className="group relative flex min-h-[112px] flex-row items-center gap-4 rounded-[18px] bg-[#F5F6F9] p-3 text-right transition-all duration-300 hover:bg-[#F1F4F7] sm:min-h-[110px] sm:gap-5 sm:px-4 sm:py-3">
+                        <article key={item.id} dir="rtl" style={{ animationDelay: `${storeItems.findIndex((entry) => entry.id === item.id) * 90 + 220}ms` }} className="cart-enter group relative flex min-h-[112px] flex-row items-center gap-4 rounded-[18px] bg-[#F5F6F9] p-3 text-right transition-all duration-300 hover:bg-[#F1F4F7] sm:min-h-[110px] sm:gap-5 sm:px-4 sm:py-3">
                           <div className="flex h-[84px] w-[84px] shrink-0 items-center justify-center overflow-hidden rounded-[12px] bg-white sm:h-[82px] sm:w-[82px]">
                             <Image src={assetPath(item.image)} alt={item.title} width={100} height={110} className="h-full w-full object-contain p-1.5" />
                           </div>
@@ -126,7 +126,7 @@ export default function CartPage() {
               })}
             </section>
 
-            <aside className="rounded-[22px] bg-[#F5F6F9] p-5 lg:sticky lg:top-28 ">
+            <aside className="cart-enter rounded-[22px] bg-[#F5F6F9] p-5 lg:sticky lg:top-28" style={{ animationDelay: "100ms" }}>
               <h2 className="mb-5 text-[16px] font-bold">خلاصه سبد خرید</h2>
               <div className="space-y-4 text-[12px]">
                 <div className="flex items-center justify-between gap-2"><span className="text-[#75808A]">قیمت محصولات</span><strong>{toman(subtotal)}</strong></div>
@@ -149,7 +149,7 @@ export default function CartPage() {
           <div className="flex min-h-[300px] flex-col items-center justify-center rounded-[24px] bg-[#F5F6F9] text-center"><ShoppingBag size={36} className="text-[#AAB4BD]"/><h2 className="mt-4 text-[17px] font-bold">سبد خرید شما خالی است</h2><p className="mt-2 text-[12px] text-[#89939D]">برای شروع، محصولات مورد علاقه‌تان را انتخاب کنید.</p><Link href="/shop" className="mt-5 rounded-full bg-[#1684C4] px-6 py-3 text-[11px] font-semibold text-white">مشاهده محصولات</Link></div>
         )}
       </div>
-      <SiteFooter />
+      <style>{`@keyframes cartFadeUp { from { opacity: 0; transform: translate3d(0, 14px, 0); } to { opacity: 1; transform: translate3d(0, 0, 0); } } .cart-enter { animation: cartFadeUp .58s cubic-bezier(.2,.75,.25,1) both; } @media (prefers-reduced-motion: reduce) { .cart-enter { animation: none; } }`}</style>\n      <SiteFooter />
     </main>
   );
 }
