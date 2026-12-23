@@ -14,9 +14,9 @@ const toman = (value: number) => `${money(value)} تومان`;
 type Address = { id: number; title: string; recipient: string; phone: string; detail: string; postal: string; selected: boolean; lat?: number; lon?: number };
 
 const products = [
-  { id: 1, title: "یخچال فریزر سامسونگ RT62", image: "/images/home/top-category/Refrigerator.png", price: 78500000 },
-  { id: 2, title: "یخچال فریزر سامسونگ RT62", image: "/images/home/top-category/Refrigerator.png", price: 78500000 },
-  { id: 3, title: "یخچال فریزر سامسونگ RT62", image: "/images/home/top-category/Refrigerator.png", price: 78500000 },
+  { id: 1, title: "یخچال فریزر سامسونگ RT62", image: "/images/home/top-category/Refrigerator.png", price: 78500000, shippingLabel: "ارسال فروشنده", shippingPrice: 450000 },
+  { id: 2, title: "یخچال فریزر سامسونگ RT62", image: "/images/home/top-category/Refrigerator.png", price: 78500000, shippingLabel: "ارسال رایگان", shippingPrice: 0 },
+  { id: 3, title: "یخچال فریزر سامسونگ RT62", image: "/images/home/top-category/Refrigerator.png", price: 78500000, shippingLabel: "ارسال باربری", shippingPrice: 750000 },
 ];
 
 
