@@ -6,7 +6,7 @@ import Link from "next/link";
 import { SiteHeader } from "@/components/layout/header/site-header";
 import { SiteFooter } from "@/components/layout/footer/site-footer";
 import { assetPath } from "@/lib/asset-path";
-import { Minus, Plus, ShoppingBag, Trash2, ShieldCheck, Truck } from "lucide-react";
+import { Minus, Plus, ShoppingBag, Trash2, ShieldCheck, Truck, LoaderCircle, Check } from "lucide-react";
 
 type CartProduct = {
   id: number;
@@ -36,10 +36,10 @@ const toman = (value: number) => `${money(value)} تومان`;
 export default function CartPage() {
   const [items, setItems] = useState(initialProducts);
   const [coupon, setCoupon] = useState("");
-  const [couponApplied, setCouponApplied] = useState(false);
+  const [couponApplied, setCouponApplied] = useState(false);\n  const [pendingAction, setPendingAction] = useState<string | null>(null);\n  const [checkoutNotice, setCheckoutNotice] = useState(false);
   const subtotal = useMemo(() => items.reduce((sum, item) => sum + item.price * item.quantity, 0), [items]);
   const discount = useMemo(() => items.reduce((sum, item) => sum + Math.max(0, item.oldPrice - item.price) * item.quantity, 0), [items]);
-  const total = subtotal;
+  const tax = Math.round(subtotal * 0.1);\n  const total = subtotal + tax;
   const stores = [...new Set(items.map((item) => item.store))];
 
   const updateItem = (id: number, patch: Partial<CartProduct>) =>
@@ -60,7 +60,7 @@ export default function CartPage() {
             <h1 className="text-[22px] font-bold sm:text-[25px]" style={{fontFamily:'"KalamehFaNum",sans-serif'}}>سبد خرید شما</h1>
             <p className="mt-1 text-[12px] text-[#9299A1]">{money(stores.length)} فروشگاه · {money(items.reduce((n, item) => n + item.quantity, 0))} محصول</p>
           </div>
-          <button type="button" onClick={() => setItems([])} disabled={!items.length} className="inline-flex items-center gap-2 text-[11px] text-[#89939D] transition hover:text-red-500 disabled:opacity-40"><Trash2 size={14}/> حذف کل سبد خرید</button>
+          <button type="button" onClick={() => runLoadingAction("clear", () => setItems([]), 450)} disabled={!items.length || Boolean(pendingAction)} className="inline-flex items-center gap-2 text-[11px] text-[#89939D] transition hover:text-red-500 disabled:opacity-40">{pendingAction === "clear" ? <LoaderCircle size={14} className="animate-spin"/> : <Trash2 size={14}/>} حذف کل سبد خرید</button>
         </div>
 
         {items.length ? (
@@ -83,35 +83,22 @@ export default function CartPage() {
                           <div className="min-w-0 flex-1">
                             <div className="flex flex-wrap items-start justify-between gap-2">
                               <h3 className="text-[13px] font-semibold leading-6 sm:text-[14px]">{item.title}</h3>
-                              <button type="button" onClick={() => setItems((current) => current.filter((product) => product.id !== item.id))} className="inline-flex shrink-0 items-center gap-1 rounded-full bg-white px-3 py-1.5 text-[10px] text-[#7D8791] transition hover:text-red-500"><Trash2 size={12}/> حذف محصول</button>
+                              <button type="button" disabled={Boolean(pendingAction)} onClick={() => runLoadingAction(`remove-${item.id}`, () => setItems((current) => current.filter((product) => product.id !== item.id)))} className="inline-flex shrink-0 items-center gap-1 rounded-full bg-white px-3 py-1.5 text-[10px] text-[#7D8791] transition hover:text-red-500">{pendingAction === `remove-${item.id}` ? <LoaderCircle size={12} className="animate-spin"/> : <Trash2 size={12}/>} حذف محصول</button>
                             </div>
-                            <div className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-3">
-                              <div className="flex flex-wrap items-center gap-2" role="group" aria-label={item.variantLabel}>
-                                <span className="text-[10px] font-medium text-[#9299A1]">{item.variantLabel}</span>
-                                {item.variants.map((variant) => (
-                                  <button key={variant} type="button" onClick={() => updateItem(item.id, { selected: variant })} aria-pressed={item.selected === variant} className={`rounded-full border px-3 py-1.5 text-[10px] font-semibold transition-all duration-200 ${item.selected === variant ? "border-[#1684C4] bg-[#E8F4FB] text-[#117CB8] shadow-[0_2px_8px_rgba(22,132,196,.10)]" : "border-[#E5EAF0] bg-white text-[#78838D] hover:border-[#9BCBE5] hover:text-[#1684C4]"}`}>
-                                    {variant}
-                                  </button>
-                                ))}
-                              </div>
-                              <div className="flex flex-wrap items-center gap-2" role="group" aria-label={item.colorLabel}>
-                                <span className="text-[10px] font-medium text-[#9299A1]">{item.colorLabel}</span>
-                                {item.colors.map((color) => {
-                                  const swatch = color === "مشکی" ? "#24282D" : color === "سفید" ? "#FFFFFF" : color === "نقره‌ای" ? "#C9CED4" : color === "خاکستری" ? "#7B8490" : "#D7E0E8";
-                                  return (
-                                    <button key={color} type="button" onClick={() => updateItem(item.id, { color })} aria-label={color} aria-pressed={item.color === color} title={color} className={`flex h-7 items-center gap-1.5 rounded-full border px-1.5 transition-all duration-200 ${item.color === color ? "border-[#1684C4] bg-[#E8F4FB] pr-2.5" : "border-[#E5EAF0] bg-white hover:border-[#9BCBE5]"}`}>
-                                      <span className={`h-4 w-4 rounded-full border border-black/10 shadow-inner ${item.color === color ? "ring-2 ring-[#1684C4] ring-offset-1" : ""}`} style={{ backgroundColor: swatch }} />
-                                      {item.color === color && <span className="text-[9px] font-semibold text-[#117CB8]">{color}</span>}
-                                    </button>
-                                  );
-                                })}
-                              </div>
+                            <div className="mt-3 flex flex-wrap items-center gap-3 text-[10px]">
+                              <span className="rounded-full border border-[#E5EAF0] bg-white px-3 py-1.5 text-[#78838D]">
+                                {item.variantLabel}: <strong className="font-semibold text-[#303943]">{item.selected}</strong>
+                              </span>
+                              <span className="inline-flex items-center gap-2 rounded-full border border-[#E5EAF0] bg-white px-3 py-1.5 text-[#78838D]">
+                                {item.colorLabel}: <strong className="font-semibold text-[#303943]">{item.color}</strong>
+                                <span className="h-3.5 w-3.5 rounded-full border border-black/10" style={{ backgroundColor: item.color === "مشکی" ? "#24282D" : item.color === "سفید" ? "#FFFFFF" : item.color === "نقره‌ای" ? "#C9CED4" : "#7B8490" }} />
+                              </span>
                             </div>
                             <div className="mt-2 flex flex-wrap items-center justify-between gap-3 border-t border-[#E5EAF0] pt-2">
                               <div className="flex h-9 items-center rounded-full bg-white px-1">
-                                <button type="button" aria-label="افزایش تعداد" onClick={() => updateItem(item.id,{quantity:item.quantity+1})} className="flex h-8 w-8 items-center justify-center text-[#64717D] transition hover:text-[#1684C4]"><Plus size={14}/></button>
+                                <button type="button" aria-label="افزایش تعداد" disabled={Boolean(pendingAction)} onClick={() => runLoadingAction(`qty-${item.id}`, () => updateItem(item.id,{quantity:item.quantity+1}))} className="flex h-8 w-8 items-center justify-center text-[#64717D] transition hover:text-[#1684C4]">{pendingAction === `qty-${item.id}` ? <LoaderCircle size={14} className="animate-spin"/> : <Plus size={14}/>}</button>
                                 <span className="min-w-[24px] text-center text-[11px] font-semibold">{money(item.quantity)}</span>
-                                <button type="button" aria-label="کاهش تعداد" onClick={() => item.quantity === 1 ? setItems((current) => current.filter((p) => p.id !== item.id)) : updateItem(item.id,{quantity:item.quantity-1})} className="flex h-8 w-8 items-center justify-center text-[#64717D] transition hover:text-[#1684C4]">{item.quantity === 1 ? <Trash2 size={13}/> : <Minus size={14}/>}</button>
+                                <button type="button" aria-label="کاهش تعداد" disabled={Boolean(pendingAction)} onClick={() => runLoadingAction(`qty-${item.id}`, () => item.quantity === 1 ? setItems((current) => current.filter((p) => p.id !== item.id)) : updateItem(item.id,{quantity:item.quantity-1}))} className="flex h-8 w-8 items-center justify-center text-[#64717D] transition hover:text-[#1684C4]">{pendingAction === `qty-${item.id}` ? <LoaderCircle size={13} className="animate-spin"/> : item.quantity === 1 ? <Trash2 size={13}/> : <Minus size={14}/>}</button>
                               </div>
                               <div className="text-left">
                                 <p className="text-[9px] text-[#A3AAB1] line-through">{toman(item.oldPrice * item.quantity)}</p>
@@ -132,15 +119,15 @@ export default function CartPage() {
               <div className="space-y-4 text-[12px]">
                 <div className="flex items-center justify-between gap-2"><span className="text-[#75808A]">قیمت محصولات</span><strong>{toman(subtotal)}</strong></div>
                 <div className="flex items-center justify-between gap-2"><span className="text-[#75808A]">هزینه ارسال</span><strong>محاسبه در مرحله بعد</strong></div>
-                <div className="flex items-center justify-between gap-2 text-[#D34B4B]"><span>تخفیف محصولات</span><strong>{toman(discount)}</strong></div>
+                <div className="flex items-center justify-between gap-2 text-[#D34B4B]"><span>تخفیف محصولات</span><strong>{toman(discount)}</strong></div>\n                <div className="flex items-center justify-between gap-2"><span className="text-[#75808A]">مالیات بر ارزش افزوده (۱۰٪)</span><strong>{toman(tax)}</strong></div>
                 <div className="border-t border-[#E2E8ED] pt-4"><div className="flex items-center justify-between gap-2 text-[14px] font-bold"><span>جمع کل</span><span>{toman(total)}</span></div></div>
               </div>
-              <form onSubmit={(e) => {e.preventDefault(); setCouponApplied(Boolean(coupon.trim()));}} className="mt-5 flex gap-2">
+              <form onSubmit={(e) => {e.preventDefault(); runLoadingAction("coupon", () => setCouponApplied(Boolean(coupon.trim())));}} className="mt-5 flex gap-2">
                 <input value={coupon} onChange={(e) => {setCoupon(e.target.value);setCouponApplied(false);}} placeholder="کد تخفیف" className="h-10 min-w-0 flex-1 rounded-full border border-[#E4EAF0] bg-white px-3 text-[11px] outline-none focus:border-[#1684C4]"/>
-                <button className="h-10 rounded-full bg-white px-4 text-[10px] font-semibold text-[#1684C4] transition hover:bg-[#EAF5FB]">اعمال</button>
+                <button disabled={Boolean(pendingAction) || !coupon.trim()} className="flex h-10 min-w-[58px] items-center justify-center rounded-full bg-white px-4 text-[10px] font-semibold text-[#1684C4] transition hover:bg-[#EAF5FB] disabled:opacity-60">{pendingAction === "coupon" ? <LoaderCircle size={14} className="animate-spin"/> : "اعمال"}</button>
               </form>
               {couponApplied && <p className="mt-2 text-[10px] text-[#1684C4]">کد واردشده ثبت آزمایشی شد؛ اتصال تخفیف به سرویس فروشگاه نیاز دارد.</p>}
-              <button type="button" className="mt-4 flex h-11 w-full items-center justify-center rounded-full bg-[#1684C4] text-[12px] font-semibold text-white shadow-[0_5px_14px_rgba(22,132,196,.16)] transition hover:-translate-y-0.5 hover:bg-[#0877B8]">ادامه فرایند خرید</button>
+              <button type="button" disabled={Boolean(pendingAction)} onClick={() => runLoadingAction("checkout", () => setCheckoutNotice(true), 800)} className="mt-4 flex h-11 w-full items-center justify-center gap-2 rounded-full bg-[#1684C4] text-[12px] font-semibold text-white shadow-[0_5px_14px_rgba(22,132,196,.16)] transition hover:-translate-y-0.5 hover:bg-[#0877B8] disabled:cursor-wait disabled:opacity-80">{pendingAction === "checkout" ? <><LoaderCircle size={16} className="animate-spin"/> در حال آماده‌سازی...</> : "ادامه فرایند خرید"}</button>\n              {checkoutNotice && <p className="mt-2 text-center text-[10px] text-[#87919B]">اتصال به درگاه و ثبت سفارش پس از اتصال بک‌اند فعال می‌شود.</p>}
               <div className="mt-4 space-y-2 border-t border-[#E2E8ED] pt-4 text-[10px] text-[#87919B]"><p className="flex items-center gap-2"><ShieldCheck size={14}/> خرید امن از فروشگاه‌های معتبر</p><p className="flex items-center gap-2"><Truck size={14}/> زمان ارسال در مرحله بعد مشخص می‌شود</p></div>
             </aside>
           </div>
