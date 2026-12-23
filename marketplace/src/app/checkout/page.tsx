@@ -200,7 +200,7 @@ return <article key={groupKey} className={`overflow-hidden rounded-[15px] border
               <div className="flex items-center justify-between gap-2"><span className="text-[#75808A]">مالیات بر ارزش افزوده (۱۰٪)</span><strong>{toman(Math.round(subtotal * .1))}</strong></div>
               <div className="border-t border-[#E2E8ED] pt-4"><div className="flex items-center justify-between gap-2 text-[14px] font-bold"><span>مبلغ قابل پرداخت</span><span>{toman(total + Math.round(subtotal * .1))}</span></div></div>
             </div>
-            <button type="button" disabled={!selectedAddress} className="mt-5 flex h-11 w-full items-center justify-center gap-2 rounded-full bg-[#1684C4] text-[11px] font-semibold text-white shadow-[0_5px_14px_rgba(22,132,196,.16)] transition hover:-translate-y-0.5 hover:bg-[#0877B8] disabled:opacity-50">ثبت و ادامه سفارش <ArrowLeft size={15}/></button>
+            <Link href="/payment" aria-disabled={!selectedAddress} className={`mt-5 flex h-11 w-full items-center justify-center gap-2 rounded-full bg-[#1684C4] text-[11px] font-semibold text-white shadow-[0_5px_14px_rgba(22,132,196,.16)] transition hover:-translate-y-0.5 hover:bg-[#0877B8] ${!selectedAddress?"pointer-events-none opacity-50":""}`}>ثبت و ادامه سفارش <ArrowLeft size={15}/></Link>
             <div className="mt-4 space-y-2 border-t border-[#E2E8ED] pt-4 text-[10px] text-[#87919B]"><p className="flex items-center gap-2"><ShieldCheck size={14}/> خرید امن از فروشگاه‌های معتبر</p><p className="flex items-center gap-2"><Truck size={14}/> ارسال سفارش به آدرس انتخابی شما</p></div>
           </aside>
         </div>
