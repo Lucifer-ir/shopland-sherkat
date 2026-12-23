@@ -29,7 +29,7 @@ export default function AboutPage() {
           <Link href="/shops" className="mt-5 inline-flex h-10 items-center gap-2 rounded-full bg-[#1684C4] px-6 text-[11px] font-semibold text-white shadow-[0_5px_14px_rgba(22,132,196,.16)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#0877B8]">
             مشاهده فروشگاه‌ها <ArrowLeft size={14}/>
           </Link>
-          <div className="about-stats absolute bottom-0 left-1/2 z-[2] grid w-[min(100%-32px,440px)] -translate-x-1/2 grid-cols-3 gap-3 rounded-t-[34px] bg-white px-4 pb-4 pt-5 sm:w-[440px] sm:gap-5 sm:px-6">
+          <div className="about-stats absolute bottom-0 left-1/2 z-[2] grid w-[min(100%-32px,440px)] -translate-x-1/2 grid-cols-3 gap-3 rounded-t-[48px] bg-white px-4 pb-4 pt-5 sm:w-[440px] sm:gap-5 sm:px-6">
             {stats.map(({value,label,icon:Icon})=>(
               <div key={label} className="flex flex-col items-center justify-center gap-1.5">
                 <strong className="text-[14px] font-bold text-[#202833] sm:text-[16px]">{value}</strong>
@@ -76,7 +76,7 @@ export default function AboutPage() {
       <SiteFooter />
       <style>{`
         .about-intro { isolation: isolate; }
-        .about-stats { isolation: isolate; border-radius: 34px 34px 0 0; }
+        .about-stats { isolation: isolate; border-radius: 48px 48px 0 0; }
         .about-stats::before, .about-stats::after { content: ""; position: absolute; top: -1px; width: 40px; height: 40px; background: #F5F6F9; pointer-events: none; }
         .about-stats::before { left: -40px; border-radius: 0 40px 0 0; }
         .about-stats::after { right: -40px; border-radius: 40px 0 0 0; }
