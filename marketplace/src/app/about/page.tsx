@@ -20,7 +20,7 @@ export default function AboutPage() {
           <span className="font-semibold text-[#303943]">درباره ما</span>
         </nav>
 
-        <section className="about-intro relative flex min-h-[280px] flex-col items-center justify-start overflow-hidden rounded-[44px] bg-[#F5F6F9] px-5 pb-[108px] pt-12 text-center sm:min-h-[300px] sm:rounded-[56px] sm:px-10 sm:pt-14">
+        <section className="about-intro relative flex min-h-[280px] flex-col items-center justify-start overflow-visible rounded-[44px] bg-[#F5F6F9] px-5 pb-[132px] pt-12 text-center sm:min-h-[300px] sm:rounded-[56px] sm:px-10 sm:pt-14">
           <h1 className="text-[22px] font-bold leading-[1.5] sm:text-[26px]" style={{fontFamily:'"KalamehFaNum",sans-serif'}}>دنیایی از انتخاب، در یک مقصد</h1>
           <p className="mt-2 max-w-[680px] text-[12px] leading-[1.9] text-[#7F8790] sm:text-[14px]">
             ما بستری فراهم کرده‌ایم تا بتوانید محصولات متنوع را از فروشگاه‌های مختلف، ساده‌تر و مطمئن‌تر پیدا کنید
@@ -29,7 +29,7 @@ export default function AboutPage() {
           <Link href="/shops" className="mt-5 inline-flex h-10 items-center gap-2 rounded-full bg-[#1684C4] px-6 text-[11px] font-semibold text-white shadow-[0_5px_14px_rgba(22,132,196,.16)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#0877B8]">
             مشاهده فروشگاه‌ها <ArrowLeft size={14}/>
           </Link>
-          <div className="about-stats absolute bottom-0 left-1/2 z-[2] grid w-[min(100%-32px,440px)] -translate-x-1/2 grid-cols-3 gap-3 rounded-t-[48px] rounded-b-[28px] bg-white px-4 pb-4 pt-5 sm:w-[440px] sm:gap-5 sm:px-6">
+          <div className="about-stats absolute -bottom-6 left-1/2 z-[2] grid w-[min(100%-32px,440px)] -translate-x-1/2 grid-cols-3 gap-3 rounded-t-[48px] rounded-b-[28px] bg-white px-4 pb-4 pt-5 sm:w-[440px] sm:gap-5 sm:px-6">
             {stats.map(({value,label,icon:Icon})=>(
               <div key={label} className="flex flex-col items-center justify-center gap-1.5">
                 <strong className="text-[14px] font-bold text-[#202833] sm:text-[16px]">{value}</strong>
@@ -76,7 +76,7 @@ export default function AboutPage() {
       <SiteFooter />
       <style>{`
         .about-intro { isolation: isolate; }
-        .about-stats { isolation: isolate; border-radius: 48px 48px 28px 28px; overflow: hidden; }
+        .about-stats { isolation: isolate; border-radius: 48px 48px 32px 32px; overflow: hidden; }
         .about-stats::before, .about-stats::after { content: none; }
         .about-photo {
           background-image: url("https://images.unsplash.com/photo-1556761175-b413da4baf72?auto=format&fit=crop&w=1400&q=85");
@@ -92,8 +92,8 @@ export default function AboutPage() {
           background-size: cover; background-position: center;
         }
         @media (max-width: 639px) {
-          .about-intro { min-height: 310px; padding-top: 40px; }
-          .about-stats { width: calc(100% - 32px); }
+          .about-intro { min-height: 310px; padding-top: 40px; padding-bottom: 132px; }
+          .about-stats { width: calc(100% - 32px); border-radius: 36px 36px 24px 24px; }
           .about-stats { border-radius: 36px 36px 22px 22px; }
         }
         @media (prefers-reduced-motion: reduce) {
