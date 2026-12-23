@@ -6,7 +6,7 @@ import Link from "next/link";
 import { SiteHeader } from "@/components/layout/header/site-header";
 import { SiteFooter } from "@/components/layout/footer/site-footer";
 import { assetPath } from "@/lib/asset-path";
-import { Minus, Plus, ShoppingBag, Trash2, ShieldCheck, Truck, LoaderCircle, Check } from "lucide-react";
+import { Minus, Plus, ShoppingBag, Trash2, ShieldCheck, Truck, LoaderCircle } from "lucide-react";
 
 type CartProduct = {
   id: number;
@@ -45,6 +45,15 @@ export default function CartPage() {
   const total = subtotal + tax;
   const stores = [...new Set(items.map((item) => item.store))];
 
+  const runLoadingAction = (key: string, action: () => void, delay = 400) => {
+    if (pendingAction) return;
+    setPendingAction(key);
+    window.setTimeout(() => {
+      action();
+      setPendingAction(null);
+    }, delay);
+  };
+
   const updateItem = (id: number, patch: Partial<CartProduct>) =>
     setItems((current) => current.map((item) => item.id === id ? { ...item, ...patch } : item));
 
@@ -67,8 +76,8 @@ export default function CartPage() {
         </div>
 
         {items.length ? (
-          <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_312px]">
-            <section className="min-w-0 space-y-7">
+          <div className="grid items-start gap-6 lg:grid-cols-[312px_minmax(0,1fr)]">
+            <section className="min-w-0 space-y-7 lg:col-start-2">
               {stores.map((store) => {
                 const storeItems = items.filter((item) => item.store === store);
                 return (
@@ -117,7 +126,7 @@ export default function CartPage() {
               })}
             </section>
 
-            <aside className="rounded-[22px] bg-[#F5F6F9] p-5 lg:sticky lg:top-28">
+            <aside className="rounded-[22px] bg-[#F5F6F9] p-5 lg:sticky lg:top-28 lg:col-start-1 lg:row-start-1">
               <h2 className="mb-5 text-[16px] font-bold">خلاصه سبد خرید</h2>
               <div className="space-y-4 text-[12px]">
                 <div className="flex items-center justify-between gap-2"><span className="text-[#75808A]">قیمت محصولات</span><strong>{toman(subtotal)}</strong></div>
