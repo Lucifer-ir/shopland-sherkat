@@ -51,7 +51,7 @@ export function ShopStorefront({ slug }: { slug: string }) {
         <section className="relative isolate h-[584px] overflow-hidden rounded-[24px] bg-[#E9EDF2] sm:h-[470px] lg:h-[505px]">
           <Image src={assetPath(shop.image)} alt={shop.name} fill priority sizes="(max-width: 640px) 100vw, 100vw" className="object-cover object-center"/>
           <div className="absolute inset-0 bg-gradient-to-b from-black/10 via-transparent to-black/10"/>
-          {shop.verified && <div className="absolute right-4 top-4 z-20 inline-flex items-center gap-1.5 rounded-lg bg-[#087F98] px-3 py-2 text-[10px] font-semibold text-white shadow-sm sm:right-6 sm:top-6"><ShieldCheck size={14}/>ضمانت از طرف فروشگاه</div>}
+          {shop.verified && <div className="absolute right-4 top-4 z-20 inline-flex items-center gap-1.5 rounded-lg bg-[#087F98] px-3 py-2 text-[10px] font-semibold text-white shadow-sm transition-transform duration-300 hover:-translate-y-0.5 sm:right-6 sm:top-6"><Image src={assetPath("/images/icons/Content.svg")} alt="" width={18} height={18} className="h-[18px] w-[18px] object-contain"/>ضمانت از طرف فروشگاه</div>}
 
           {/* Mobile storefront information card */}
           <div className="absolute inset-x-3 bottom-3 z-10 rounded-[22px] bg-white px-5 pb-5 pt-6 shadow-[0_8px_35px_rgba(20,35,50,.10)] sm:hidden">
@@ -92,14 +92,14 @@ export function ShopStorefront({ slug }: { slug: string }) {
           </div>
         </section>
 
-        <div className="mb-5 flex items-center justify-between gap-3" dir="rtl">
+        <div className="mb-5 mt-8 flex items-center justify-between gap-3 sm:mt-6" dir="rtl">
           <nav className="inline-flex items-center gap-1 rounded-full bg-[#F4F6F8] p-1 text-[11px]">
-            <button type="button" onClick={()=>setActiveTab("showcase")} aria-pressed={activeTab==="showcase"} className={`rounded-full px-4 py-2 transition-colors ${activeTab==="showcase"?"bg-white font-semibold text-[#1684C4] shadow-sm":"text-[#687681] hover:bg-white hover:text-[#1684C4]"}`}>ویترین</button>
-            <button type="button" onClick={()=>setActiveTab("products")} aria-pressed={activeTab==="products"} className={`rounded-full px-4 py-2 transition-colors ${activeTab==="products"?"bg-white font-semibold text-[#1684C4] shadow-sm":"text-[#687681] hover:bg-white hover:text-[#1684C4]"}`}>محصولات</button>
+            <button type="button" onClick={()=>setActiveTab("showcase")} aria-pressed={activeTab==="showcase"} className={`rounded-full px-4 py-2 transition-all duration-300 ease-out ${activeTab==="showcase"?"bg-white font-semibold text-[#1684C4] shadow-sm":"text-[#687681] hover:bg-white hover:text-[#1684C4]"}`}>ویترین</button>
+            <button type="button" onClick={()=>setActiveTab("products")} aria-pressed={activeTab==="products"} className={`rounded-full px-4 py-2 transition-all duration-300 ease-out ${activeTab==="products"?"bg-white font-semibold text-[#1684C4] shadow-sm":"text-[#687681] hover:bg-white hover:text-[#1684C4]"}`}>محصولات</button>
           </nav>
           <button type="button" aria-label="اشتراک‌گذاری فروشگاه" onClick={async()=>{const url=window.location.href;if(typeof navigator!=="undefined"&&navigator.share){try{await navigator.share({title:shop.name,url});}catch{return;}}else if(navigator.clipboard){try{await navigator.clipboard.writeText(url);setShareCopied(true);window.setTimeout(()=>setShareCopied(false),1800);}catch{}}}} className="flex h-8 w-8 items-center justify-center rounded-full bg-[#F4F6F8] text-[#89949E] transition-colors hover:bg-[#EAF4FA] hover:text-[#1684C4]" title="اشتراک‌گذاری فروشگاه">{shareCopied?<Check size={15}/>:<Share2 size={15}/>}</button>
         </div>
-        {activeTab === "showcase" && <section id="shop-reviews" className="scroll-mt-28 rounded-[22px] bg-[#F4F6FA] p-4 sm:p-5 lg:p-6" dir="rtl">
+        {activeTab === "showcase" && <section key="showcase-panel" id="shop-reviews" className="scroll-mt-28 rounded-[22px] bg-[#F4F6FA] p-4 sm:p-5 lg:p-6" dir="rtl">
           <div className="mb-5 text-right">
             <h2 className="text-[18px] font-bold leading-none text-[#202833] sm:text-[20px]" style={{fontFamily:'"KalamehFaNum",sans-serif'}}>تجربه خریدها</h2>
             <p className="mt-3 text-[11px] font-medium leading-none text-[#687681] sm:text-[12px]" style={{fontFamily:'"DanaFaNum",sans-serif'}}>نظرات برای فروشگاه <span className="mr-1 text-[#F5B544]">★</span><strong className="text-[#35434F]">{shop.rating}</strong> <span className="text-[#89949E]">از ۵ امتیاز</span></p>
@@ -138,7 +138,7 @@ export function ShopStorefront({ slug }: { slug: string }) {
           </div>
         </section>}
 
-        {activeTab === "showcase" ? <section id="shop-products" className="scroll-mt-28 pt-10 sm:pt-12">
+        {activeTab === "showcase" ? <section key="showcase-products" id="shop-products" className="scroll-mt-28 pt-10 sm:pt-12">
           <div className="mb-5 flex items-end justify-between gap-3">
             <div><h2 className="text-[20px] font-bold text-[#202833]" style={{fontFamily:'"KalamehFaNum",sans-serif'}}>پرفروش‌ترین محصولات فروشگاه</h2><p className="mt-1 text-[11px] text-[#89949E]">انتخابی از محصولات محبوب و پرفروش {shop.name}</p></div>
             <span className="text-[11px] text-[#89949E]">{shopProducts.length.toLocaleString("fa-IR")} محصول</span>
@@ -146,10 +146,21 @@ export function ShopStorefront({ slug }: { slug: string }) {
           <div className="flex w-full min-w-0 flex-col items-stretch gap-4 sm:flex-row sm:flex-wrap sm:justify-start sm:gap-6">
             {shopProducts.map((product) => <div key={product.id} className="w-full min-w-0 sm:w-[304px] sm:min-w-[304px]"><ProductCard archiveCard product={product} isFavorite={favoriteIds.includes(product.id)} onToggleFavorite={()=>setFavoriteIds((current)=>current.includes(product.id)?current.filter((id)=>id!==product.id):[...current,product.id])} onQuickView={()=>{window.location.href=product.href;}} /></div>)}
           </div>
-        </section> : <section id="shop-products" className="scroll-mt-28 pt-2"><CategoryArchive slug="shop" embedded productIds={shopProducts.map((product)=>product.id)} /></section>}
+        </section> : <section key="products-panel" id="shop-products" className="scroll-mt-28 pt-2"><CategoryArchive slug="shop" embedded productIds={shopProducts.map((product)=>product.id)} /></section>}
 
       </div>
       <SiteFooter/>
+      <style jsx>{`
+        @keyframes shopFadeUp {
+          from { opacity: 0; transform: translateY(12px); }
+          to { opacity: 1; transform: translateY(0); }
+        }
+        #shop-reviews, #shop-products { animation: shopFadeUp .42s cubic-bezier(.2,.7,.2,1) both; }
+        @media (prefers-reduced-motion: reduce) {
+          #shop-reviews, #shop-products { animation: none; }
+        }
+      `}</style>
+
     </main>
   );
 }
