@@ -44,36 +44,29 @@ export function ShopStorefront({ slug }: { slug: string }) {
           <Link href="/" className="transition-colors hover:text-[#1684C4]">خانه</Link><span>/</span><Link href="/shops" className="transition-colors hover:text-[#1684C4]">فروشگاه‌ها</Link><span>/</span><span className="font-semibold text-[#303B46]">{shop.name}</span>
         </nav>
 
-        <section className="relative isolate min-h-[390px] overflow-hidden rounded-[24px] bg-[#E9EDF2] sm:min-h-[430px] lg:min-h-[470px]">
+        <section className="relative isolate h-[430px] overflow-hidden rounded-[24px] bg-[#E9EDF2] sm:h-[470px] lg:h-[505px]">
           <Image src={assetPath(shop.image)} alt={shop.name} fill priority sizes="100vw" className="object-cover"/>
-          <div className="absolute inset-0 bg-gradient-to-t from-[#111923]/20 via-transparent to-[#111923]/5"/>
-          {shop.verified && <div className="absolute right-4 top-4 inline-flex items-center gap-1.5 rounded-lg bg-[#087F98]/95 px-3 py-2 text-[10px] font-semibold text-white shadow-sm sm:right-6 sm:top-6"><ShieldCheck size={14}/>ضمانت از طرف فروشگاه</div>}
+          <div className="absolute inset-0 bg-gradient-to-b from-black/10 via-transparent to-black/10"/>
+          {shop.verified && <div className="absolute right-4 top-4 z-10 inline-flex items-center gap-1.5 rounded-lg bg-[#087F98] px-3 py-2 text-[10px] font-semibold text-white shadow-sm sm:right-6 sm:top-6"><ShieldCheck size={14}/>ضمانت از طرف فروشگاه</div>}
 
-          <div className="absolute inset-x-0 bottom-0 p-2 sm:p-3 lg:p-4">
-            <div className="rounded-[20px] bg-white/95 p-4 shadow-[0_8px_35px_rgba(20,35,50,.10)] backdrop-blur-md sm:rounded-[22px] sm:p-6 lg:p-7">
-              <div className="flex flex-col gap-5 lg:flex-row lg:items-start lg:justify-between">
-                <div className="order-2 min-w-0 text-right lg:order-1 lg:flex-1">
-                  <div className="flex flex-wrap items-center justify-start gap-2">
-                    <h1 className="text-[19px] font-bold leading-tight text-[#202833] sm:text-[22px]" style={{fontFamily:'"KalamehFaNum",sans-serif'}}>{shop.name} <span className="font-semibold text-[#35404B]">| {shop.english}</span></h1>
-                  </div>
-                  <p className="mt-1 text-[11px] text-[#737E88]">{shop.city}</p>
-                  <p className="mt-3 max-w-[760px] text-[11px] leading-7 text-[#89929B] sm:text-[12px]">{shop.description}</p>
-                  <div className="mt-4 flex flex-wrap items-center gap-2">
-                    <span className="inline-flex items-center gap-1 rounded-lg bg-[#4F7E2B] px-3 py-1.5 text-[10px] font-semibold text-white"><ShieldCheck size={12}/>{shop.member}</span>
-                    <span className="inline-flex items-center gap-1 rounded-lg bg-[#EAF4FA] px-3 py-1.5 text-[10px] font-semibold text-[#287FAE]"><Truck size={12}/>ارسال به سراسر کشور</span>
-                  </div>
-                </div>
-
-                <div className="order-1 flex items-start justify-between gap-3 lg:order-2 lg:min-w-[330px] lg:justify-end">
-                  <div className="grid flex-1 grid-cols-3 gap-2 lg:max-w-[360px]">
-                    <div className="rounded-2xl bg-[#F5F7FA] px-2 py-3 text-center"><Star size={15} className="mx-auto mb-1 fill-[#E7B93B] text-[#E7B93B]"/><strong className="block text-[13px] text-[#303B46]">{shop.rating}</strong><span className="mt-1 block text-[9px] text-[#929AA3]">امتیاز فروشگاه</span></div>
-                    <div className="rounded-2xl bg-[#F5F7FA] px-2 py-3 text-center"><strong className="block pt-1 text-[14px] text-[#303B46]">{shop.sales}</strong><span className="mt-2 block text-[9px] text-[#929AA3]">فروش</span></div>
-                    <div className="rounded-2xl bg-[#F5F7FA] px-2 py-3 text-center"><strong className="block pt-1 text-[14px] text-[#303B46]">{shop.products.toLocaleString("fa-IR")}</strong><span className="mt-2 block text-[9px] text-[#929AA3]">محصول</span></div>
-                  </div>
-                  <Link href="#shop-products" className="hidden items-center gap-2 rounded-full bg-[#F4F6F8] px-4 py-3 text-[11px] font-semibold text-[#303B46] transition hover:bg-[#E9F2F8] lg:inline-flex"><Store size={15}/>مشاهده محصولات</Link>
-                </div>
+          <div className="absolute inset-x-0 bottom-0 z-10 p-2 sm:p-3 lg:px-4 lg:pb-4">
+            <div className="relative min-h-[225px] rounded-[20px] bg-white px-5 py-5 shadow-[0_8px_35px_rgba(20,35,50,.10)] sm:min-h-[225px] sm:px-7 sm:py-6 lg:px-8 lg:py-7">
+              <span className="absolute left-5 top-5 inline-flex items-center gap-1 rounded-lg bg-[#4F7E2B] px-3 py-1.5 text-[10px] font-semibold text-white sm:left-7 sm:top-6"><ShieldCheck size={12}/>{shop.member}</span>
+              <div className="text-right">
+                <h1 className="pr-0 text-[18px] font-bold leading-tight text-[#202833] sm:text-[22px]" style={{fontFamily:'"KalamehFaNum",sans-serif'}}>{shop.name} <span className="font-semibold text-[#202833]">| {shop.english}</span></h1>
+                <p className="mt-1 text-[11px] text-[#737E88]">{shop.city}</p>
+                <p className="mt-5 max-w-[760px] text-[11px] leading-7 text-[#858D95] sm:text-[13px]">{shop.description}</p>
               </div>
-              <div className="mt-4 flex justify-start lg:hidden"><Link href="#shop-products" className="inline-flex items-center gap-2 rounded-full bg-[#F4F6F8] px-4 py-2.5 text-[11px] font-semibold text-[#303B46]"><Store size={14}/>مشاهده محصولات فروشگاه</Link></div>
+
+              <div className="absolute bottom-5 left-5 sm:bottom-6 sm:left-7">
+                <Link href="#shop-products" className="inline-flex items-center gap-2 rounded-full bg-[#F4F6F8] px-4 py-2.5 text-[11px] font-semibold text-[#303B46] transition-colors duration-300 hover:bg-[#E9F2F8]"><MessageCircle size={15}/>گفت و گو با فروشگاه</Link>
+              </div>
+
+              <div className="absolute bottom-5 right-5 grid w-[min(100%-10rem,372px)] grid-cols-3 gap-3 sm:bottom-6 sm:right-7 sm:w-[372px] sm:gap-4">
+                <div className="flex min-h-[80px] flex-col items-center justify-center rounded-[22px] bg-[#F5F7FA] px-2 py-3 text-center"><div className="flex items-center gap-1"><Star size={13} className="fill-[#E7B93B] text-[#E7B93B]"/><strong className="text-[13px] text-[#303B46]">{shop.rating}</strong></div><span className="mt-2 text-[9px] text-[#929AA3]">امتیاز فروشگاه</span></div>
+                <div className="flex min-h-[80px] flex-col items-center justify-center rounded-[22px] bg-[#F5F7FA] px-2 py-3 text-center"><strong className="text-[13px] text-[#303B46]">{shop.sales}</strong><span className="mt-2 text-[9px] text-[#929AA3]">فروش</span></div>
+                <div className="flex min-h-[80px] flex-col items-center justify-center rounded-[22px] bg-[#F5F7FA] px-2 py-3 text-center"><strong className="text-[13px] text-[#303B46]">{shop.products.toLocaleString("fa-IR")}</strong><span className="mt-2 text-[9px] text-[#929AA3]">محصول</span></div>
+              </div>
             </div>
           </div>
         </section>
