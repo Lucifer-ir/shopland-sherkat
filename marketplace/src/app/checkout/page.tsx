@@ -47,7 +47,10 @@ export default function CheckoutPage() {
     { id: 1, title: "خانه", recipient: "محمد بیرامی‌جم", phone: "۰۹۱۲۱۲۳۴۵۶۷", detail: "تهران، خیابان ولیعصر، خیابان ...، پلاک ۱۲، واحد ۱", postal: "۱۲۳۴۵۶۷۸۹۰", selected: true, lat: 35.7219, lon: 51.3347 },
   ]);
   const [showAddressForm, setShowAddressForm] = useState(false);
-  const [saving, setSaving] = useState(false);\n  const [mapPoint, setMapPoint] = useState({lat:35.7219,lon:51.3347});\n  const [mapZoom, setMapZoom] = useState(15);\n  const [mapPicked, setMapPicked] = useState(false);
+  const [saving, setSaving] = useState(false);
+  const [mapPoint, setMapPoint] = useState({lat:35.7219,lon:51.3347});
+  const [mapZoom, setMapZoom] = useState(15);
+  const [mapPicked, setMapPicked] = useState(false);
   const [form, setForm] = useState({ title: "خانه", recipient: "", phone: "", province: "تهران", city: "تهران", detail: "", postal: "" });
   const selectedAddress = addresses.find((address) => address.selected);
   const subtotal = products.reduce((sum, product) => sum + product.price, 0);
