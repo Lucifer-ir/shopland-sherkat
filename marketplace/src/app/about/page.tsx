@@ -20,7 +20,7 @@ export default function AboutPage() {
           <span className="font-semibold text-[#303943]">درباره ما</span>
         </nav>
 
-        <section className="about-intro relative flex min-h-[280px] flex-col items-center justify-start overflow-hidden rounded-[36px] bg-[#F5F6F9] px-5 pb-[108px] pt-12 text-center sm:min-h-[300px] sm:rounded-[42px] sm:px-10 sm:pt-14">
+        <section className="about-intro relative flex min-h-[280px] flex-col items-center justify-start overflow-hidden rounded-[44px] bg-[#F5F6F9] px-5 pb-[108px] pt-12 text-center sm:min-h-[300px] sm:rounded-[56px] sm:px-10 sm:pt-14">
           <h1 className="text-[22px] font-bold leading-[1.5] sm:text-[26px]" style={{fontFamily:'"KalamehFaNum",sans-serif'}}>دنیایی از انتخاب، در یک مقصد</h1>
           <p className="mt-2 max-w-[680px] text-[12px] leading-[1.9] text-[#7F8790] sm:text-[14px]">
             ما بستری فراهم کرده‌ایم تا بتوانید محصولات متنوع را از فروشگاه‌های مختلف، ساده‌تر و مطمئن‌تر پیدا کنید
