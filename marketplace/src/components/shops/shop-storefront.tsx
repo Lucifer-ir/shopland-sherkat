@@ -78,46 +78,43 @@ export function ShopStorefront({ slug }: { slug: string }) {
           </nav>
           <button type="button" aria-label="اشتراک‌گذاری فروشگاه" onClick={()=>{if(typeof navigator!=="undefined"&&navigator.share) void navigator.share({title:shop.name,url:window.location.href}).catch(()=>{});}} className="flex h-8 w-8 items-center justify-center rounded-full bg-[#F4F6F8] text-[#89949E] transition-colors hover:text-[#1684C4]"><Share2 size={15}/></button>
         </div>
-        <section id="shop-reviews" className="mt-8 scroll-mt-28 rounded-[22px] bg-[#F4F6FA] p-4 sm:mt-10 sm:p-5 lg:p-6" dir="rtl">
-          <div className="mb-5 flex items-start justify-between gap-3">
-            <div className="text-right">
-              <h2 className="text-[18px] font-bold leading-none text-[#202833] sm:text-[20px]" style={{fontFamily:'"KalamehFaNum",sans-serif'}}>تجربه خریدها</h2>
-              <p className="mt-3 text-[11px] font-medium text-[#687681] sm:text-[12px]" style={{fontFamily:'"DanaFaNum",sans-serif'}}>نظرات برای فروشگاه <span className="mr-1 text-[#F5B544]">★</span><strong className="text-[#35434F]">{shop.rating}</strong> <span className="text-[#89949E]">از ۵ امتیاز</span></p>
-            </div>
-            <button type="button" aria-label="اشتراک‌گذاری نظرات" onClick={()=>{if(typeof navigator!=="undefined"&&navigator.share) void navigator.share({title:"تجربه خریدها",url:window.location.href+"#shop-reviews"}).catch(()=>{});}} className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white text-[#89949E] transition-colors hover:text-[#1684C4]"><Share2 size={15}/></button>
+        <section id="shop-reviews" className="scroll-mt-28 rounded-[22px] bg-[#F4F6FA] p-4 sm:p-5 lg:p-6" dir="rtl">
+          <div className="mb-5 text-right">
+            <h2 className="text-[18px] font-bold leading-none text-[#202833] sm:text-[20px]" style={{fontFamily:'"KalamehFaNum",sans-serif'}}>تجربه خریدها</h2>
+            <p className="mt-3 text-[11px] font-medium leading-none text-[#687681] sm:text-[12px]" style={{fontFamily:'"DanaFaNum",sans-serif'}}>نظرات برای فروشگاه <span className="mr-1 text-[#F5B544]">★</span><strong className="text-[#35434F]">{shop.rating}</strong> <span className="text-[#89949E]">از ۵ امتیاز</span></p>
           </div>
           <div className="grid grid-cols-1 gap-3 lg:grid-cols-2 lg:gap-4">
             {[
-              {name:"احمد رضایی",date:"۱۹ آذر ۱۴۰۵",body:"سلام کیفیت و ارسال و همه چیز اوکیه، پیگیریشونم خداروشکر خوبه. از خریدم راضی‌ام و پیشنهاد می‌کنم."},
-              {name:"مریم محمدی",date:"۱۷ آذر ۱۴۰۵",body:"اول که به دستم رسید بسته‌بندی خیلی خوبی داشت. پاسخ‌گویی فروشگاه سریع بود و محصول دقیقاً مطابق توضیحات بود."},
-              {name:"علی کریمی",date:"۱۵ آذر ۱۴۰۵",body:"تجربه خرید خوبی داشتم. هم روند سفارش راحت بود و هم ارسال به‌موقع انجام شد. ممنون از فروشگاه."},
-              {name:"سارا احمدی",date:"۱۲ آذر ۱۴۰۵",body:"کیفیت محصول و برخورد فروشنده عالی بود. برای خریدهای بعدی هم حتماً این فروشگاه رو انتخاب می‌کنم."},
-              {name:"رضا محمدی",date:"۱۰ آذر ۱۴۰۵",body:"پشتیبانی و پیگیری سفارش خوب بود و کالا سالم به دستم رسید. تجربه رضایت‌بخشی بود."}
-            ].map((review,index)=><article key={review.date} className={"rounded-[18px] bg-white p-4 transition-shadow duration-300 hover:shadow-[0_8px_22px_rgba(30,55,75,.07)] sm:p-5 " + (index===4?"lg:col-span-2":"")}>
+              {name:"احمد رضایی",date:"۱۹ آذر ۱۴۰۵",body:"اول که به دستم رسید بیشتر از یک دقیقه هم به پای وای فای وصل نشد و مدام قطع می‌شد. سریع گرم کردم گویا خیلی‌ها این مشکل داشتن ولی با آپدیت کردن سیستم رفع میشه. ولی حتی اینطوری به نت وصل نمیشد."},
+              {name:"احمد رضایی",date:"۱۹ آذر ۱۴۰۵",body:"سلام کیفیت و ارسال و همه چیز اوکیه پیگیریشونم خداروشکر خوبه سفارش بدید."},
+              {name:"احمد رضایی",date:"۱۹ آذر ۱۴۰۵",body:"اول که به دستم رسید بیشتر از یک دقیقه هم به پای وای فای وصل نشد و مدام قطع می‌شد. سریع گرم کردم گویا خیلی‌ها این مشکل داشتن ولی با آپدیت کردن سیستم رفع میشه. ولی حتی اینطوری به نت وصل نمیشد."},
+              {name:"احمد رضایی",date:"۱۹ آذر ۱۴۰۵",body:"سلام کیفیت و ارسال و همه چیز اوکیه پیگیریشونم خداروشکر خوبه سفارش بدید."},
+              {name:"احمد رضایی",date:"۱۹ آذر ۱۴۰۵",body:"اول که به دستم رسید بیشتر از یک دقیقه هم به پای وای فای وصل نشد و مدام قطع می‌شد. سریع گرم کردم گویا خیلی‌ها این مشکل داشتن ولی با آپدیت کردن سیستم رفع میشه. ولی حتی اینطوری به نت وصل نمیشد."}
+            ].map((review,index)=><article key={index} className={"min-w-0 rounded-[18px] bg-white px-4 py-4 transition-shadow duration-300 hover:shadow-[0_8px_22px_rgba(30,55,75,.06)] sm:px-5 sm:py-4 " + (index===4?"lg:col-span-2":"")}>
               <div className="flex items-start justify-between gap-3">
                 <div className="flex min-w-0 items-center gap-2.5">
-                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#EAF3F9] text-[13px] font-bold text-[#1684C4]">{review.name.slice(0,1)}</span>
+                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#E8E6D8] text-[12px] font-bold text-[#5D624F]">ع</span>
                   <div className="min-w-0 text-right">
-                    <p className="text-[13px] font-bold leading-none text-[#35434F] sm:text-[14px]" style={{fontFamily:'"DanaFaNum",sans-serif'}}>{review.name}</p>
-                    <p className="mt-1.5 text-[10px] font-medium text-[#89949E]" style={{fontFamily:'"DanaFaNum",sans-serif'}}>★ ۵.۰ امتیاز</p>
+                    <p className="whitespace-nowrap text-[13px] font-bold leading-none text-[#35434F] sm:text-[14px]" style={{fontFamily:'"DanaFaNum",sans-serif'}}>{review.name}</p>
+                    <p className="mt-1.5 whitespace-nowrap text-[10px] font-medium text-[#89949E]" style={{fontFamily:'"DanaFaNum",sans-serif'}}>★ ۴.۵ امتیاز</p>
                   </div>
                 </div>
-                <div className="shrink-0 text-left">
-                  <span className="block text-[10px] font-medium text-[#35434F]">{shop.name}</span>
-                  <span className="mt-1 block text-[9px] text-[#A0A9B1]" style={{fontFamily:'"DanaFaNum",sans-serif'}}>{review.date}</span>
+                <div className="flex shrink-0 items-start gap-1.5 pt-0.5 text-left">
+                  <span className="flex h-3.5 w-3.5 items-center justify-center rounded-[4px] bg-[#F36B12] text-[8px] font-bold text-white">م</span>
+                  <div>
+                    <span className="block whitespace-nowrap text-[10px] font-medium text-[#35434F]">{shop.name}</span>
+                    <span className="mt-1 block text-[9px] text-[#A0A9B1]" style={{fontFamily:'"DanaFaNum",sans-serif'}}>{review.date}</span>
+                  </div>
                 </div>
               </div>
-              <p className="mt-3 text-right text-[11px] font-normal leading-[1.9] text-[#687681] sm:text-[12px]" style={{fontFamily:'"DanaFaNum",sans-serif'}}>{review.body}</p>
-              <div className="mt-3 flex items-center justify-between gap-2 text-[10px] text-[#89949E]" style={{fontFamily:'"DanaFaNum",sans-serif'}}>
+              <p className="mt-3 text-right text-[10px] font-normal leading-[1.8] text-[#687681] sm:text-[11px]" style={{fontFamily:'"DanaFaNum",sans-serif'}}>{review.body}</p>
+              <div className="mt-3 flex items-center justify-start gap-3 text-[10px] text-[#89949E]" style={{fontFamily:'"DanaFaNum",sans-serif'}}>
                 <span>آیا این نظر برایتان مفید بود؟</span>
-                <div className="flex items-center gap-2">
-                  <button type="button" aria-label="نظر مفید بود" className="flex h-7 w-7 items-center justify-center rounded-full bg-[#F7F9FB] transition-colors hover:bg-[#EAF4FA] hover:text-[#1684C4]"><ThumbsUp size={13}/></button>
-                  <button type="button" aria-label="نظر مفید نبود" className="flex h-7 w-7 items-center justify-center rounded-full bg-[#F7F9FB] transition-colors hover:bg-[#EAF4FA] hover:text-[#1684C4]"><ThumbsDown size={13}/></button>
-                </div>
+                <button type="button" aria-label="نظر مفید بود" className="flex h-6 w-6 items-center justify-center rounded-full bg-[#F7F9FB] transition-colors hover:bg-[#EAF4FA] hover:text-[#1684C4]"><ThumbsUp size={12}/></button>
+                <button type="button" aria-label="نظر مفید نبود" className="flex h-6 w-6 items-center justify-center rounded-full bg-[#F7F9FB] transition-colors hover:bg-[#EAF4FA] hover:text-[#1684C4]"><ThumbsDown size={12}/></button>
               </div>
             </article>)}
           </div>
-          <button type="button" className="mt-4 flex w-full items-center justify-end gap-2 text-[11px] font-medium text-[#1684C4] transition-all duration-300 hover:gap-3" style={{fontFamily:'"DanaFaNum",sans-serif'}}>مشاهده همه نظرات <ArrowLeft size={14}/></button>
         </section>
 
         <section id="shop-products" className="scroll-mt-28 pt-10 sm:pt-12">
