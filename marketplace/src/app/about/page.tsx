@@ -29,9 +29,9 @@ export default function AboutPage() {
           <Link href="/shops" className="mt-5 inline-flex h-10 items-center gap-2 rounded-full bg-[#1684C4] px-6 text-[11px] font-semibold text-white shadow-[0_5px_14px_rgba(22,132,196,.16)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#0877B8]">
             مشاهده فروشگاه‌ها <ArrowLeft size={14}/>
           </Link>
-          <svg aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 z-[1] h-[48px] w-full" viewBox="0 0 1000 48" preserveAspectRatio="none">
-            <path d="M0 48V48C0 21.5 21.5 0 48 0H238C264.5 0 286 21.5 286 48V48H0Z" fill="white"/>
-            <path d="M714 48V48C714 21.5 735.5 0 762 0H952C978.5 0 1000 21.5 1000 48V48H714Z" fill="white"/>
+          <svg aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 z-[1] h-[56px] w-full" viewBox="0 0 1000 56" preserveAspectRatio="none">
+            <path d="M0 56V56C0 37 15 22 34 22H238C257 22 272 37 272 56V56H0Z" fill="white"/>
+            <path d="M728 56V56C728 37 743 22 762 22H966C985 22 1000 37 1000 56V56H728Z" fill="white"/>
           </svg>
           <div className="about-stats absolute bottom-0 left-1/2 z-[2] grid w-[min(100%-32px,440px)] -translate-x-1/2 grid-cols-3 gap-3 rounded-t-[34px] bg-white px-4 pb-4 pt-5 sm:w-[440px] sm:gap-5 sm:px-6">
             {stats.map(({value,label,icon:Icon})=>(
