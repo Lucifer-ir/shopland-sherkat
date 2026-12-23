@@ -52,7 +52,8 @@ export default function CheckoutPage() {
   const [mapPoint, setMapPoint] = useState({lat:35.7219,lon:51.3347});
   const [mapZoom, setMapZoom] = useState(15);
   const [mapPicked, setMapPicked] = useState(false);
-  const [locating, setLocating] = useState(false);\n  const [regionLookup, setRegionLookup] = useState(false);
+  const [locating, setLocating] = useState(false);
+  const [regionLookup, setRegionLookup] = useState(false);
   const [addressLookup, setAddressLookup] = useState(false);
   const [mapAddress, setMapAddress] = useState("");
   const [selectedShipping, setSelectedShipping] = useState<Record<string,string>>({ "1":"courier", "2":"courier", "3":"freight" });
