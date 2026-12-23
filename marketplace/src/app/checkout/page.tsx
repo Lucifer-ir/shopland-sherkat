@@ -25,18 +25,18 @@ function MapPicker({lat,lon,zoom,onZoom,onPick}:{lat:number;lon:number;zoom:numb
   const x=(lon+180)/360*n;
   const rad=lat*Math.PI/180;
   const y=(1-Math.asinh(Math.tan(rad))/Math.PI)/2*n;
-  const tiles=useMemo(()=>[-1,0,1].flatMap(dy=>[-1,0,1].map(dx=>({x:Math.floor(x)+dx,y:Math.floor(y)+dy}))),[Math.floor(x),Math.floor(y),zoom]);
+  const tileX=Math.floor(x), tileY=Math.floor(y);\n  const tiles=useMemo(()=>[-1,0,1].flatMap(dy=>[-1,0,1].map(dx=>({x:tileX+dx,y:tileY+dy}))),[tileX,tileY]);
   const pick=(event:React.MouseEvent<HTMLDivElement>)=>{
     const rect=event.currentTarget.getBoundingClientRect();
     const px=event.clientX-rect.left-rect.width/2+256;
     const py=event.clientY-rect.top-rect.height/2+256;
-    const wx=Math.floor(x)*256+px, wy=Math.floor(y)*256+py;
+    const wx=tileX*256+px, wy=tileY*256+py;
     const lon2=wx/(256*n)*360-180;
     const merc=Math.PI*(1-2*wy/(256*n));
     onPick({lat:Math.atan(Math.sinh(merc))*180/Math.PI,lon:lon2});
   };
   return <div className="relative overflow-hidden rounded-[14px] border border-[#E4EAF0] bg-[#E8EEF0]">
-    <div onClick={pick} className="relative grid aspect-[1.55] cursor-crosshair grid-cols-3 grid-rows-3 overflow-hidden">{tiles.map((t,i)=><img key={i} draggable={false} src={`https://tile.openstreetmap.org/${zoom}/${t.x}/${t.y}.png`} alt="" className="h-full w-full select-none object-cover"/>)}<div className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-full"><MapPin size={34} fill="#1684C4" stroke="white" strokeWidth={1.8} className="drop-shadow-md"/></div><span className="pointer-events-none absolute bottom-2 right-2 rounded bg-white/90 px-2 py-1 text-[9px] text-[#53616C]">© OpenStreetMap</span></div>
+    <div onClick={pick} className="relative grid aspect-square cursor-crosshair grid-cols-3 grid-rows-3 overflow-hidden">{tiles.map((t,i)=><img key={i} draggable={false} src={`https://tile.openstreetmap.org/${zoom}/${t.x}/${t.y}.png`} alt="" className="h-full w-full select-none object-cover"/>)}<div className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-full"><MapPin size={34} fill="#1684C4" stroke="white" strokeWidth={1.8} className="drop-shadow-md"/></div><span className="pointer-events-none absolute bottom-2 right-2 rounded bg-white/90 px-2 py-1 text-[9px] text-[#53616C]">© OpenStreetMap</span></div>
     <div className="absolute left-2 top-2 flex flex-col overflow-hidden rounded-lg bg-white shadow"><button type="button" onClick={()=>onZoom(Math.min(18,zoom+1))} className="h-8 w-8 text-[18px]">+</button><span className="h-px bg-[#E5EAF0]"/><button type="button" onClick={()=>onZoom(Math.max(3,zoom-1))} className="h-8 w-8 text-[18px]">−</button></div>
   </div>;
 }
