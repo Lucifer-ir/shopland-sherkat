@@ -60,7 +60,7 @@ export default function CartPage() {
   return (
     <main dir="rtl" className="min-h-screen bg-white text-[#202833]">
       <SiteHeader />
-      <div className="mx-auto w-full max-w-[1580px] px-4 pb-20 pt-4 sm:px-6 lg:px-8">
+      <div className="mx-auto w-full max-w-[1400px] px-4 pb-20 pt-4 sm:px-5 lg:px-3">
         <nav dir="rtl" className="mb-8 flex items-center gap-3 text-right text-[11px] text-[#9299A1]">
           <Link href="/" className="transition hover:text-[#1684C4]">خانه</Link>
           <span className="h-3 w-px bg-[#D9DDE1]" />
