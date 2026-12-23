@@ -47,9 +47,9 @@ export default function ContactPage() {
           <p className="mt-2 max-w-[900px] text-[11px] leading-[2] text-[#858D95] sm:text-[14px]">اگر سوالی دارید، به راهنمایی نیاز دارید یا می‌خواهید با ما در ارتباط باشید، از راه‌های زیر با ما تماس بگیرید.</p>
         </header>
 
-        <section aria-label="راه‌های ارتباطی" dir="rtl" className="mt-5 grid grid-cols-1 gap-3 sm:mt-6 sm:grid-cols-4 sm:gap-4">
+        <section aria-label="راه‌های ارتباطی" dir="rtl" className="mt-5 grid grid-cols-1 gap-3 sm:mt-6 sm:grid-cols-2 sm:gap-4 lg:grid-cols-4">
           {contactItems.map(({ icon: Icon, title, value, detail }, index) => (
-            <article key={title} dir="rtl" className="contact-info-card flex min-h-[104px] flex-row-reverse items-center gap-3 rounded-[18px] bg-[#F5F6F9] p-4 text-right sm:min-h-[112px] sm:gap-4 sm:p-4" style={{ animationDelay: `${index * 80}ms` }}>
+            <article key={title} dir="rtl" className="contact-info-card flex min-h-[104px] items-center gap-3 rounded-[18px] bg-[#F5F6F9] p-4 text-right sm:min-h-[112px] sm:gap-4 sm:p-4" style={{ animationDelay: `${index * 80}ms` }}>
               <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white text-[#1684C4] shadow-[0_3px_12px_rgba(30,70,100,.05)]"><Icon size={16} strokeWidth={1.7} /></span>
               <div className="min-w-0 text-right">
                 <h2 className="text-[12px] font-bold sm:text-[13px]">{title}</h2>
