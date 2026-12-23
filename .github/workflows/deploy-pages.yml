@@ -32,6 +32,10 @@ jobs:
         working-directory: marketplace
         run: npm ci
 
+      - name: Install Gelatin UI Shape utility
+        working-directory: marketplace
+        run: npx --yes shadcn@latest add @gelatin-ui/shape --yes --overwrite
+
       - name: Build static site
         working-directory: marketplace
         env:
