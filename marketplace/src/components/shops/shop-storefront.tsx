@@ -8,6 +8,7 @@ import { SiteHeader } from "@/components/layout/header/site-header";
 import { SiteFooter } from "@/components/layout/footer/site-footer";
 import { ProductCard, products } from "@/components/home/amazing-products";
 import { assetPath } from "@/lib/asset-path";
+import { CategoryArchive } from "@/components/category/category-archive";
 
 export const shopDirectory = [
   { id: 1, name: "دیجیتال پلاس", english: "Digital Plus", subtitle: "همراه تو در دنیای تکنولوژی", image: "/images/home/shops/1.jpg", products: 80, rating: "۴.۵", sales: "+۶۰۰", city: "تهران", verified: true, member: "۵ سال عضویت", description: "مجموعه‌ای از بهترین محصولات دیجیتال، لوازم هوشمند و گجت‌های روز دنیا با ضمانت اصالت و ارسال سریع." },
@@ -20,6 +21,7 @@ export const shopDirectory = [
 export function ShopStorefront({ slug }: { slug: string }) {
   const shop = shopDirectory.find((item) => String(item.id) === slug);
   const [favoriteIds, setFavoriteIds] = useState<string[]>([]);
+  const [activeTab, setActiveTab] = useState<"showcase" | "products">("showcase");
   const shopProducts = useMemo(() => {
     const ids: Record<number, string[]> = {
       1: ["tv", "laptop", "ps5", "adapter"],
@@ -73,12 +75,12 @@ export function ShopStorefront({ slug }: { slug: string }) {
 
         <div className="mb-5 flex items-center justify-between gap-3" dir="rtl">
           <nav className="inline-flex items-center gap-1 rounded-full bg-[#F4F6F8] p-1 text-[11px]">
-            <a href="#shop-products" className="rounded-full bg-white px-4 py-2 font-semibold text-[#1684C4] shadow-sm transition-colors">ویترین</a>
-            <a href="#shop-products" className="rounded-full px-4 py-2 text-[#687681] transition-colors hover:bg-white hover:text-[#1684C4]">محصولات</a>
+            <button type="button" onClick={()=>setActiveTab("showcase")} aria-pressed={activeTab==="showcase"} className={`rounded-full px-4 py-2 transition-colors ${activeTab==="showcase"?"bg-white font-semibold text-[#1684C4] shadow-sm":"text-[#687681] hover:bg-white hover:text-[#1684C4]"}`}>ویترین</button>
+            <button type="button" onClick={()=>setActiveTab("products")} aria-pressed={activeTab==="products"} className={`rounded-full px-4 py-2 transition-colors ${activeTab==="products"?"bg-white font-semibold text-[#1684C4] shadow-sm":"text-[#687681] hover:bg-white hover:text-[#1684C4]"}`}>محصولات</button>
           </nav>
           <button type="button" aria-label="اشتراک‌گذاری فروشگاه" onClick={()=>{if(typeof navigator!=="undefined"&&navigator.share) void navigator.share({title:shop.name,url:window.location.href}).catch(()=>{});}} className="flex h-8 w-8 items-center justify-center rounded-full bg-[#F4F6F8] text-[#89949E] transition-colors hover:text-[#1684C4]"><Share2 size={15}/></button>
         </div>
-        <section id="shop-reviews" className="scroll-mt-28 rounded-[22px] bg-[#F4F6FA] p-4 sm:p-5 lg:p-6" dir="rtl">
+        {activeTab === "showcase" && <section id="shop-reviews" className="scroll-mt-28 rounded-[22px] bg-[#F4F6FA] p-4 sm:p-5 lg:p-6" dir="rtl">
           <div className="mb-5 text-right">
             <h2 className="text-[18px] font-bold leading-none text-[#202833] sm:text-[20px]" style={{fontFamily:'"KalamehFaNum",sans-serif'}}>تجربه خریدها</h2>
             <p className="mt-3 text-[11px] font-medium leading-none text-[#687681] sm:text-[12px]" style={{fontFamily:'"DanaFaNum",sans-serif'}}>نظرات برای فروشگاه <span className="mr-1 text-[#F5B544]">★</span><strong className="text-[#35434F]">{shop.rating}</strong> <span className="text-[#89949E]">از ۵ امتیاز</span></p>
@@ -115,9 +117,9 @@ export function ShopStorefront({ slug }: { slug: string }) {
               </div>
             </article>)}
           </div>
-        </section>
+        </section>}
 
-        <section id="shop-products" className="scroll-mt-28 pt-10 sm:pt-12">
+        {activeTab === "showcase" ? <section id="shop-products" className="scroll-mt-28 pt-10 sm:pt-12">
           <div className="mb-5 flex items-end justify-between gap-3">
             <div><h2 className="text-[20px] font-bold text-[#202833]" style={{fontFamily:'"KalamehFaNum",sans-serif'}}>پرفروش‌ترین محصولات فروشگاه</h2><p className="mt-1 text-[11px] text-[#89949E]">انتخابی از محصولات محبوب و پرفروش {shop.name}</p></div>
             <span className="text-[11px] text-[#89949E]">{shopProducts.length.toLocaleString("fa-IR")} محصول</span>
@@ -125,9 +127,7 @@ export function ShopStorefront({ slug }: { slug: string }) {
           <div className="grid w-full min-w-0 grid-cols-1 items-stretch gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3 xl:grid-cols-3">
             {shopProducts.map((product) => <div key={product.id} className="min-w-0 w-full"><ProductCard archiveCard product={product} isFavorite={favoriteIds.includes(product.id)} onToggleFavorite={()=>setFavoriteIds((current)=>current.includes(product.id)?current.filter((id)=>id!==product.id):[...current,product.id])} onQuickView={()=>{}} /></div>)}
           </div>
-
-        </section>
-
+        </section> : <section id="shop-products" className="scroll-mt-28 pt-2"><CategoryArchive slug="shop" embedded productIds={shopProducts.map((product)=>product.id)} /></section>}
 
       </div>
       <SiteFooter/>
