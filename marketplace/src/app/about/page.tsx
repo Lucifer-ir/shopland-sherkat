@@ -76,10 +76,10 @@ export default function AboutPage() {
       <SiteFooter />
       <style>{`
         .about-intro { isolation: isolate; }
-        .about-stats { isolation: isolate; box-shadow: 0 -2px 0 rgba(255,255,255,.3); border-radius: 34px 34px 0 0; }
-        .about-stats::before, .about-stats::after { content: ""; position: absolute; top: 0; width: 52px; height: 52px; background: transparent; pointer-events: none; }
-        .about-stats::before { left: -52px; border-radius: 0 0 34px 0; box-shadow: 17px 17px 0 0 #fff; }
-        .about-stats::after { right: -52px; border-radius: 0 0 0 34px; box-shadow: -17px 17px 0 0 #fff; }
+        .about-stats { isolation: isolate; border-radius: 34px 34px 0 0; }
+        .about-stats::before, .about-stats::after { content: ""; position: absolute; z-index: 3; top: 0; width: 72px; height: 72px; border-radius: 50%; background: #F5F6F9; pointer-events: none; }
+        .about-stats::before { left: -36px; }
+        .about-stats::after { right: -36px; }
         .about-photo {
           background-image: url("https://images.unsplash.com/photo-1556761175-b413da4baf72?auto=format&fit=crop&w=1400&q=85");
           background-size: cover;
@@ -97,9 +97,9 @@ export default function AboutPage() {
           .about-intro { min-height: 310px; padding-top: 40px; }
 
           .about-stats { width: calc(100% - 32px); }
-          .about-stats::before, .about-stats::after { width: 34px; height: 34px; }
-          .about-stats::before { left: -34px; box-shadow: 12px 12px 0 0 #fff; }
-          .about-stats::after { right: -34px; box-shadow: -12px 12px 0 0 #fff; }
+          .about-stats::before, .about-stats::after { width: 44px; height: 44px; }
+          .about-stats::before { left: -22px; }
+          .about-stats::after { right: -22px; }
         }
         @media (prefers-reduced-motion: reduce) {
           * { scroll-behavior: auto !important; }
