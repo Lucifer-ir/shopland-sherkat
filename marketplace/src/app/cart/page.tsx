@@ -5,7 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { SiteHeader } from "@/components/layout/header/site-header";
 import { SiteFooter } from "@/components/layout/footer/site-footer";
-import { ChevronDown, Minus, Plus, ShoppingBag, Trash2, Tag, ShieldCheck, Truck } from "lucide-react";
+import { Minus, Plus, ShoppingBag, Trash2, ShieldCheck, Truck } from "lucide-react";
 
 type CartProduct = {
   id: number;
@@ -24,10 +24,9 @@ type CartProduct = {
 };
 
 const initialProducts: CartProduct[] = [
-  { id: 1, store: "فروشگاه خانه مدرن", title: "یخچال فریزر سامسونگ مدل RT62", image: "/images/home/amazing_product/tv.png", price: 78500000, oldPrice: 89000000, quantity: 1, variantLabel: "ظرفیت", variants: ["۶۲۰ لیتر", "۵۰۰ لیتر", "۴۸۰ لیتر"], selected: "۶۲۰ لیتر", colorLabel: "رنگ", colors: ["نقره‌ای", "سفید", "مشکی"], color: "نقره‌ای" },
-  { id: 2, store: "فروشگاه خانه مدرن", title: "یخچال فریزر سامسونگ مدل RT62", image: "/images/home/amazing_product/tv.png", price: 78500000, oldPrice: 89000000, quantity: 1, variantLabel: "ظرفیت", variants: ["۶۲۰ لیتر", "۵۰۰ لیتر", "۴۸۰ لیتر"], selected: "۵۰۰ لیتر", colorLabel: "رنگ", colors: ["نقره‌ای", "سفید", "مشکی"], color: "مشکی" },
-  { id: 3, store: "فروشگاه دیجیتال پلاس", title: "تلویزیون هوشمند LED دوو مدل ۵۵ اینچ", image: "/images/home/amazing_product/tv.png", price: 200949000, oldPrice: 220000000, quantity: 1, variantLabel: "اندازه صفحه", variants: ["۵۵ اینچ", "۶۵ اینچ", "۷۵ اینچ"], selected: "۵۵ اینچ", colorLabel: "رنگ قاب", colors: ["مشکی", "نقره‌ای"], color: "مشکی" },
-  { id: 4, store: "فروشگاه دیجیتال پلاس", title: "کنسول بازی سونی PlayStation 5 Pro", image: "/images/home/amazing_product/ps5.png", price: 68900000, oldPrice: 74900000, quantity: 1, variantLabel: "نوع دستگاه", variants: ["دیجیتال", "دیسک‌خور"], selected: "دیسک‌خور", colorLabel: "رنگ", colors: ["سفید", "مشکی"], color: "سفید" },
+  { id: 1, store: "فروشگاه خانه مدرن", title: "تلویزیون LED هوشمند دوو مدل ۵۵ اینچ", image: "/images/home/amazing_product/tv.png", price: 200949000, oldPrice: 220000000, quantity: 1, variantLabel: "اندازه صفحه", variants: ["۵۵ اینچ", "۶۵ اینچ", "۷۵ اینچ"], selected: "۵۵ اینچ", colorLabel: "رنگ قاب", colors: ["مشکی", "نقره‌ای"], color: "مشکی" },
+  { id: 2, store: "فروشگاه خانه مدرن", title: "تلویزیون LED هوشمند دوو مدل ۵۵ اینچ", image: "/images/home/amazing_product/tv.png", price: 200949000, oldPrice: 220000000, quantity: 1, variantLabel: "اندازه صفحه", variants: ["۵۵ اینچ", "۶۵ اینچ", "۷۵ اینچ"], selected: "۶۵ اینچ", colorLabel: "رنگ قاب", colors: ["مشکی", "نقره‌ای"], color: "نقره‌ای" },
+  { id: 3, store: "فروشگاه دیجیتال پلاس", title: "کنسول بازی سونی مدل PlayStation 5 Pro", image: "/images/home/amazing_product/ps5.png", price: 68900000, oldPrice: 74900000, quantity: 1, variantLabel: "نوع دستگاه", variants: ["دیجیتال", "دیسک‌خور"], selected: "دیسک‌خور", colorLabel: "رنگ بدنه", colors: ["سفید", "مشکی"], color: "سفید" },
 ];
 
 const money = (value: number) => new Intl.NumberFormat("fa-IR").format(value);
@@ -76,26 +75,20 @@ export default function CartPage() {
                     </div>
                     <div className="space-y-3">
                       {storeItems.map((item) => (
-                        <article key={item.id} className="group relative grid gap-4 rounded-[22px] bg-[#F5F6F9] p-4 transition-all duration-300 hover:bg-[#F1F4F7] sm:grid-cols-[88px_minmax(0,1fr)] sm:items-center sm:p-5">
-                          <div className="flex h-[104px] w-full items-center justify-center overflow-hidden rounded-[14px] bg-white sm:h-[112px] sm:w-[88px]">
-                            <Image src={item.image} alt={item.title} width={100} height={110} className="h-full w-full object-contain p-2" />
+                        <article key={item.id} className="group relative flex min-h-[112px] items-center gap-4 rounded-[18px] bg-[#F5F6F9] p-3 transition-all duration-300 hover:bg-[#F1F4F7] sm:min-h-[110px] sm:gap-5 sm:px-4 sm:py-3">
+                          <div className="flex h-[84px] w-[84px] shrink-0 items-center justify-center overflow-hidden rounded-[12px] bg-white sm:h-[82px] sm:w-[82px]">
+                            <Image src={item.image} alt={item.title} width={100} height={110} className="h-full w-full object-contain p-1.5" />
                           </div>
-                          <div className="min-w-0">
+                          <div className="min-w-0 flex-1">
                             <div className="flex flex-wrap items-start justify-between gap-2">
                               <h3 className="text-[13px] font-semibold leading-6 sm:text-[14px]">{item.title}</h3>
-                              <button type="button" onClick={() => setItems((current) => current.filter((product) => product.id !== item.id))} className="inline-flex items-center gap-1 rounded-full bg-white px-3 py-1.5 text-[10px] text-[#7D8791] transition hover:text-red-500"><Trash2 size={12}/> حذف محصول</button>
+                              <button type="button" onClick={() => setItems((current) => current.filter((product) => product.id !== item.id))} className="inline-flex shrink-0 items-center gap-1 rounded-full bg-white px-3 py-1.5 text-[10px] text-[#7D8791] transition hover:text-red-500"><Trash2 size={12}/> حذف محصول</button>
                             </div>
-                            <div className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2">
-                              <label className="flex h-9 items-center justify-between gap-2 rounded-[10px] border border-[#E8EDF1] bg-white px-3 text-[10px] text-[#6F7A84]">
-                                <span>{item.variantLabel}</span>
-                                <span className="relative flex items-center gap-1 font-semibold text-[#303943]">{item.selected}<ChevronDown size={12}/><select aria-label={item.variantLabel} value={item.selected} onChange={(e) => updateItem(item.id, {selected:e.target.value})} className="absolute inset-0 h-full w-full cursor-pointer opacity-0">{item.variants.map((v) => <option key={v}>{v}</option>)}</select></span>
-                              </label>
-                              <label className="flex h-9 items-center justify-between gap-2 rounded-[10px] border border-[#E8EDF1] bg-white px-3 text-[10px] text-[#6F7A84]">
-                                <span>{item.colorLabel}</span>
-                                <span className="relative flex items-center gap-1 font-semibold text-[#303943]">{item.color}<ChevronDown size={12}/><select aria-label={item.colorLabel} value={item.color} onChange={(e) => updateItem(item.id, {color:e.target.value})} className="absolute inset-0 h-full w-full cursor-pointer opacity-0">{item.colors.map((v) => <option key={v}>{v}</option>)}</select></span>
-                              </label>
+                            <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-[10px] text-[#9299A1]">
+                              <span>{item.variantLabel}: <strong className="font-semibold text-[#56616B]">{item.selected}</strong></span>
+                              <span>{item.colorLabel}: <strong className="font-semibold text-[#56616B]">{item.color}</strong></span>
                             </div>
-                            <div className="mt-3 flex flex-wrap items-center justify-between gap-3 border-t border-[#E5EAF0] pt-3">
+                            <div className="mt-2 flex flex-wrap items-center justify-between gap-3 border-t border-[#E5EAF0] pt-2">
                               <div className="flex h-9 items-center rounded-full bg-white px-1">
                                 <button type="button" aria-label="افزایش تعداد" onClick={() => updateItem(item.id,{quantity:item.quantity+1})} className="flex h-8 w-8 items-center justify-center text-[#64717D] transition hover:text-[#1684C4]"><Plus size={14}/></button>
                                 <span className="min-w-[24px] text-center text-[11px] font-semibold">{money(item.quantity)}</span>
