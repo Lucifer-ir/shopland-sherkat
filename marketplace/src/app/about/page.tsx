@@ -77,9 +77,9 @@ export default function AboutPage() {
       <style>{`
         .about-intro { isolation: isolate; }
         .about-stats { isolation: isolate; border-radius: 34px 34px 0 0; }
-        .about-stats::before, .about-stats::after { content: ""; position: absolute; z-index: 3; top: -36px; width: 72px; height: 72px; border-radius: 50%; background: #F5F6F9; pointer-events: none; }
-        .about-stats::before { left: -36px; }
-        .about-stats::after { right: -36px; }
+        .about-stats::before, .about-stats::after { content: ""; position: absolute; top: -1px; width: 40px; height: 40px; background: #F5F6F9; pointer-events: none; }
+        .about-stats::before { left: -40px; border-radius: 0 40px 0 0; }
+        .about-stats::after { right: -40px; border-radius: 40px 0 0 0; }
         .about-photo {
           background-image: url("https://images.unsplash.com/photo-1556761175-b413da4baf72?auto=format&fit=crop&w=1400&q=85");
           background-size: cover;
@@ -95,11 +95,10 @@ export default function AboutPage() {
         }
         @media (max-width: 639px) {
           .about-intro { min-height: 310px; padding-top: 40px; }
-
           .about-stats { width: calc(100% - 32px); }
-          .about-stats::before, .about-stats::after { top: -24px; width: 48px; height: 48px; }
-          .about-stats::before { left: -24px; }
-          .about-stats::after { right: -24px; }
+          .about-stats::before, .about-stats::after { width: 28px; height: 28px; }
+          .about-stats::before { left: -28px; border-radius: 0 28px 0 0; }
+          .about-stats::after { right: -28px; border-radius: 28px 0 0 0; }
         }
         @media (prefers-reduced-motion: reduce) {
           * { scroll-behavior: auto !important; }
