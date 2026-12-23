@@ -29,10 +29,6 @@ export default function AboutPage() {
           <Link href="/shops" className="mt-5 inline-flex h-10 items-center gap-2 rounded-full bg-[#1684C4] px-6 text-[11px] font-semibold text-white shadow-[0_5px_14px_rgba(22,132,196,.16)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#0877B8]">
             مشاهده فروشگاه‌ها <ArrowLeft size={14}/>
           </Link>
-          <svg aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 z-[1] h-[56px] w-full" viewBox="0 0 1000 56" preserveAspectRatio="none">
-            <path d="M0 56V56C0 37 15 22 34 22H238C257 22 272 37 272 56V56H0Z" fill="white"/>
-            <path d="M728 56V56C728 37 743 22 762 22H966C985 22 1000 37 1000 56V56H728Z" fill="white"/>
-          </svg>
           <div className="about-stats absolute bottom-0 left-1/2 z-[2] grid w-[min(100%-32px,440px)] -translate-x-1/2 grid-cols-3 gap-3 rounded-t-[34px] bg-white px-4 pb-4 pt-5 sm:w-[440px] sm:gap-5 sm:px-6">
             {stats.map(({value,label,icon:Icon})=>(
               <div key={label} className="flex flex-col items-center justify-center gap-1.5">
@@ -80,7 +76,10 @@ export default function AboutPage() {
       <SiteFooter />
       <style>{`
         .about-intro { isolation: isolate; }
-        .about-stats { box-shadow: 0 -2px 0 rgba(255,255,255,.3); }
+        .about-stats { isolation: isolate; box-shadow: 0 -2px 0 rgba(255,255,255,.3); border-radius: 34px 34px 0 0; }
+        .about-stats::before, .about-stats::after { content: ""; position: absolute; top: 0; width: 52px; height: 52px; background: transparent; pointer-events: none; }
+        .about-stats::before { left: -52px; border-radius: 0 0 34px 0; box-shadow: 17px 17px 0 0 #fff; }
+        .about-stats::after { right: -52px; border-radius: 0 0 0 34px; box-shadow: -17px 17px 0 0 #fff; }
         .about-photo {
           background-image: url("https://images.unsplash.com/photo-1556761175-b413da4baf72?auto=format&fit=crop&w=1400&q=85");
           background-size: cover;
@@ -98,6 +97,9 @@ export default function AboutPage() {
           .about-intro { min-height: 310px; padding-top: 40px; }
 
           .about-stats { width: calc(100% - 32px); }
+          .about-stats::before, .about-stats::after { width: 34px; height: 34px; }
+          .about-stats::before { left: -34px; box-shadow: 12px 12px 0 0 #fff; }
+          .about-stats::after { right: -34px; box-shadow: -12px 12px 0 0 #fff; }
         }
         @media (prefers-reduced-motion: reduce) {
           * { scroll-behavior: auto !important; }
