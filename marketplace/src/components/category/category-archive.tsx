@@ -16,7 +16,7 @@ const brandOptions = [
 
 const categoryOptions = ["تلویزیون", "لپ‌تاپ", "کنسول بازی", "لوازم جانبی"];
 
-export function CategoryArchive({ slug }: { slug: string }) {
+export function CategoryArchive({ slug, embedded = false, productIds }: { slug: string; embedded?: boolean; productIds?: string[] }) {
   const [favoriteIds, setFavoriteIds] = useState<string[]>([]);
   const [selectedBrands, setSelectedBrands] = useState<string[]>([]);
   const [selectedCategories, setSelectedCategories] = useState<string[]>([]);
@@ -39,7 +39,8 @@ export function CategoryArchive({ slug }: { slug: string }) {
 
   const categoryTitles: Record<string, string> = { digital: "کالای دیجیتال", "audio-visual": "صوتی و تصویری", mobile: "موبایل و تبلت", laptops: "لپ‌تاپ", gaming: "بازی و سرگرمی", fashion: "مد و پوشاک", home: "خانه و آشپزخانه", beauty: "زیبایی و سلامت", sports: "ورزش و سفر", supermarket: "کالاهای سوپرمارکتی", shop: "فروشگاه" };
   const categoryTitle = categoryTitles[slug] ?? "محصولات";
-  const filteredProducts = useMemo(() => products.filter((product) => {
+  const sourceProducts = useMemo(() => productIds ? products.filter((product) => productIds.includes(product.id)) : products, [productIds]);
+  const filteredProducts = useMemo(() => sourceProducts.filter((product) => {
     const brandMatch = selectedBrands.length === 0 || selectedBrands.some((brand) =>
       brand === "شیائومی" ? product.category === "xiaomi" :
       brand === "سامسونگ" ? product.category === "samsung" :
@@ -59,7 +60,7 @@ export function CategoryArchive({ slug }: { slug: string }) {
     const colorLabels: Record<string, string> = { black: "مشکی", white: "سفید", silver: "نقره‌ای", gray: "خاکستری" };
     const colorMatch = selectedColors.length === 0 || selectedColors.some((color) => product.options?.some((option) => option.label.includes(colorLabels[color])));
     return brandMatch && categoryMatch && searchMatch && priceMatch && discountMatch && colorMatch;
-  }), [selectedBrands, selectedCategories, query, appliedMinPrice, appliedMaxPrice, discountOnly, availableOnly, selectedColors]);
+  }), [sourceProducts, selectedBrands, selectedCategories, query, appliedMinPrice, appliedMaxPrice, discountOnly, availableOnly, selectedColors]);
 
   useEffect(() => { setVisibleCount(9); }, [selectedBrands, selectedCategories, query, appliedMinPrice, appliedMaxPrice, selectedColors, discountOnly, availableOnly, sortBy]);
 
@@ -117,21 +118,21 @@ export function CategoryArchive({ slug }: { slug: string }) {
   );
 
   return (
-    <main dir="rtl" className="min-h-screen bg-white pb-12">
-      <SiteHeader/>
-      <div className="mx-auto w-full max-w-[1580px] px-4 pt-5 sm:px-6 lg:px-8">
-        <nav aria-label="مسیر صفحه" className="mb-5 flex items-center gap-3 overflow-hidden whitespace-nowrap text-[12px] text-[#929BA5]" style={{fontFamily:'"Dana",sans-serif'}}>
+    <main dir="rtl" className={embedded ? "w-full min-w-0 bg-white" : "min-h-screen bg-white pb-12"}>
+      {!embedded && <SiteHeader/>}
+      <div className={embedded ? "w-full min-w-0" : "mx-auto w-full max-w-[1580px] px-4 pt-5 sm:px-6 lg:px-8"}>
+        {!embedded && <nav aria-label="مسیر صفحه" className="mb-5 flex items-center gap-3 overflow-hidden whitespace-nowrap text-[12px] text-[#929BA5]" style={{fontFamily:'"Dana",sans-serif'}}>
           <Link href="/" className="transition-colors hover:text-[#398BC5]">خانه</Link><span className="h-3.5 w-px shrink-0 bg-[#D8DDE3]"/>
           <Link href="/categories/digital/" className="transition-colors hover:text-[#398BC5]">کالای دیجیتال</Link><span className="h-3.5 w-px shrink-0 bg-[#D8DDE3]"/>
           <span className="truncate font-semibold text-[#303B46]">{categoryTitle}</span>
-        </nav>
+        </nav>}
         <div className="mb-4 lg:hidden">
           <button type="button" onClick={()=>setFiltersOpen(true)} className="flex h-10 w-full items-center justify-between rounded-[16px] bg-[#F4F6FA] px-4 text-right text-[13px] font-bold text-[#202833] transition-colors active:bg-[#EAF0F5]"><span>فیلترها</span><SlidersHorizontal size={15} className="text-[#303B46]"/></button>
         </div>
-        <div className="mt-8 grid grid-cols-1 items-start gap-6 lg:grid-cols-[312px_944px] lg:justify-center">
+        <div className={embedded ? "grid w-full min-w-0 grid-cols-1 items-start gap-5 lg:grid-cols-[312px_minmax(0,1fr)]" : "mt-8 grid grid-cols-1 items-start gap-6 lg:grid-cols-[312px_944px] lg:justify-center"}>
           <div className="hidden lg:sticky lg:top-28 lg:col-start-1 lg:row-start-1 lg:block lg:self-start">{renderFilters()}</div>
           <section className="order-2 min-w-0 lg:order-none lg:col-start-2 lg:row-start-1">
-            <div className="archive-sortbar mb-4 flex items-center gap-3 overflow-x-auto whitespace-nowrap pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden lg:mb-0 lg:justify-between lg:overflow-visible lg:pb-4" key={sortBy} dir="rtl"><div className="flex items-center gap-3 whitespace-nowrap text-[12px]"><span className="font-bold text-[#303B46]">مرتب‌سازی:</span>{[{value:"best",label:"پرفروش‌ترین"},{value:"discount",label:"بیشترین تخفیف"},{value:"cheap",label:"ارزان‌ترین"},{value:"expensive",label:"گران‌ترین"},{value:"newest",label:"جدیدترین"}].map((option)=><button key={option.value} type="button" onClick={()=>setSortBy(option.value)} className={`rounded-full px-1.5 py-1 transition-all duration-300 ${sortBy===option.value?"bg-[#EAF5FC] font-bold text-[#1684C4]":"text-[#687681] hover:bg-[#F3F7FA] hover:text-[#1684C4]"}`}>{option.label}</button>)}</div><span className="shrink-0 text-[11px] text-[#89949E]">{filteredProducts.length} کالا</span></div>
+            <div className="archive-sortbar mb-4 flex items-center gap-3 overflow-x-auto whitespace-nowrap pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden lg:mb-0 lg:gap-6 lg:overflow-visible lg:pb-4" key={sortBy} dir="rtl"><div className="flex items-center gap-3 whitespace-nowrap text-[12px]"><span className="font-bold text-[#303B46]">مرتب‌سازی:</span>{[{value:"best",label:"پرفروش‌ترین"},{value:"discount",label:"بیشترین تخفیف"},{value:"cheap",label:"ارزان‌ترین"},{value:"expensive",label:"گران‌ترین"},{value:"newest",label:"جدیدترین"}].map((option)=><button key={option.value} type="button" onClick={()=>setSortBy(option.value)} className={`rounded-full px-1.5 py-1 transition-all duration-300 ${sortBy===option.value?"bg-[#EAF5FC] font-bold text-[#1684C4]":"text-[#687681] hover:bg-[#F3F7FA] hover:text-[#1684C4]"}`}>{option.label}</button>)}</div><span className="shrink-0 text-[11px] text-[#89949E]">{filteredProducts.length} کالا</span></div>
             <div className="grid w-full grid-cols-1 justify-items-stretch gap-4 sm:grid-cols-2 sm:justify-items-center lg:grid-cols-3 lg:justify-items-start">
               {[...filteredProducts].sort((a,b)=>{const pa=Number(a.price.replace(/[۰-۹]/g,(digit)=>String("۰۱۲۳۴۵۶۷۸۹".indexOf(digit))).replace(/[^0-9]/g,""));const pb=Number(b.price.replace(/[۰-۹]/g,(digit)=>String("۰۱۲۳۴۵۶۷۸۹".indexOf(digit))).replace(/[^0-9]/g,""));if(sortBy==="cheap")return pa-pb;if(sortBy==="expensive")return pb-pa;if(sortBy==="discount"){const da=Number(a.oldPrice?.replace(/[۰-۹]/g,(digit)=>String("۰۱۲۳۴۵۶۷۸۹".indexOf(digit))).replace(/[^0-9]/g,"")||0)-pa;const db=Number(b.oldPrice?.replace(/[۰-۹]/g,(digit)=>String("۰۱۲۳۴۵۶۷۸۹".indexOf(digit))).replace(/[^0-9]/g,"")||0)-pb;return db-da;}return 0;}).slice(0, visibleCount).map((product,index)=><div key={product.id + "-" + sortBy + "-" + JSON.stringify([selectedBrands,selectedCategories,query,appliedMinPrice,appliedMaxPrice,selectedColors,discountOnly,availableOnly])} className="archive-product-enter w-full lg:w-auto" style={{animationDelay: (index % 9) * 45 + "ms"}}><ProductCard product={product} archiveCard isFavorite={favoriteIds.includes(product.id)} onToggleFavorite={()=>setFavoriteIds(current=>current.includes(product.id)?current.filter(id=>id!==product.id):[...current,product.id])} onQuickView={()=>{window.location.href=product.href;}}/></div>)}
             </div>
@@ -148,8 +149,8 @@ export function CategoryArchive({ slug }: { slug: string }) {
           <div className="shrink-0 border-t border-[#E9EDF1] bg-white p-4"><button type="button" onClick={()=>setFiltersOpen(false)} disabled={filterCountLoading} className="flex h-11 w-full items-center justify-center gap-2 rounded-full bg-[#1684C4] text-[13px] font-semibold text-white transition-colors disabled:cursor-wait"><span>{filterCountLoading ? "در حال محاسبه" : "مشاهده " + filteredProducts.length.toLocaleString("fa-IR") + " محصول"}</span>{filterCountLoading && <span className="flex items-center gap-1" aria-label="در حال بارگذاری"><i className="h-1 w-1 animate-bounce rounded-full bg-white [animation-delay:-0.2s]"/><i className="h-1 w-1 animate-bounce rounded-full bg-white [animation-delay:-0.1s]"/><i className="h-1 w-1 animate-bounce rounded-full bg-white"/></span>}</button><p className="mt-2 text-center text-[10px] text-[#89949E]">تعداد محصولات با فیلترهای فعال</p></div>
         </div>
       </div>}
-      <div className="h-12 lg:h-16" aria-hidden="true"/>
-      <SiteFooter/>
+      {!embedded && <div className="h-12 lg:h-16" aria-hidden="true"/>}
+      {!embedded && <SiteFooter/>}
       <style jsx global>{`@keyframes archiveRiseIn { from { opacity: 0; transform: translate3d(0, 18px, 0); } to { opacity: 1; transform: translate3d(0, 0, 0); } } .archive-product-enter { min-width: 0; animation: archiveRiseIn 520ms cubic-bezier(.2,.75,.25,1) both; } .archive-sortbar { animation: archiveRiseIn 320ms cubic-bezier(.2,.75,.25,1) both; } .archive-reveal { transform-origin: top; animation: archiveRiseIn 260ms cubic-bezier(.2,.75,.25,1) both; } @media (prefers-reduced-motion: reduce) { .archive-product-enter, .archive-reveal, .archive-sortbar { animation: none; } }`}</style>
     </main>
   );
