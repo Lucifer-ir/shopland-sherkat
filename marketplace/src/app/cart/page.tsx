@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { SiteHeader } from "@/components/layout/header/site-header";
 import { SiteFooter } from "@/components/layout/footer/site-footer";
+import { assetPath } from "@/lib/asset-path";
 import { Minus, Plus, ShoppingBag, Trash2, ShieldCheck, Truck } from "lucide-react";
 
 type CartProduct = {
@@ -75,18 +76,36 @@ export default function CartPage() {
                     </div>
                     <div className="space-y-3">
                       {storeItems.map((item) => (
-                        <article key={item.id} className="group relative flex min-h-[112px] items-center gap-4 rounded-[18px] bg-[#F5F6F9] p-3 transition-all duration-300 hover:bg-[#F1F4F7] sm:min-h-[110px] sm:gap-5 sm:px-4 sm:py-3">
+                        <article key={item.id} dir="rtl" className="group relative flex min-h-[112px] flex-row items-center gap-4 rounded-[18px] bg-[#F5F6F9] p-3 text-right transition-all duration-300 hover:bg-[#F1F4F7] sm:min-h-[110px] sm:gap-5 sm:px-4 sm:py-3">
                           <div className="flex h-[84px] w-[84px] shrink-0 items-center justify-center overflow-hidden rounded-[12px] bg-white sm:h-[82px] sm:w-[82px]">
-                            <Image src={item.image} alt={item.title} width={100} height={110} className="h-full w-full object-contain p-1.5" />
+                            <Image src={assetPath(item.image)} alt={item.title} width={100} height={110} className="h-full w-full object-contain p-1.5" />
                           </div>
                           <div className="min-w-0 flex-1">
                             <div className="flex flex-wrap items-start justify-between gap-2">
                               <h3 className="text-[13px] font-semibold leading-6 sm:text-[14px]">{item.title}</h3>
                               <button type="button" onClick={() => setItems((current) => current.filter((product) => product.id !== item.id))} className="inline-flex shrink-0 items-center gap-1 rounded-full bg-white px-3 py-1.5 text-[10px] text-[#7D8791] transition hover:text-red-500"><Trash2 size={12}/> حذف محصول</button>
                             </div>
-                            <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-[10px] text-[#9299A1]">
-                              <span>{item.variantLabel}: <strong className="font-semibold text-[#56616B]">{item.selected}</strong></span>
-                              <span>{item.colorLabel}: <strong className="font-semibold text-[#56616B]">{item.color}</strong></span>
+                            <div className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-3">
+                              <div className="flex flex-wrap items-center gap-2" role="group" aria-label={item.variantLabel}>
+                                <span className="text-[10px] font-medium text-[#9299A1]">{item.variantLabel}</span>
+                                {item.variants.map((variant) => (
+                                  <button key={variant} type="button" onClick={() => updateItem(item.id, { selected: variant })} aria-pressed={item.selected === variant} className={`rounded-full border px-3 py-1.5 text-[10px] font-semibold transition-all duration-200 ${item.selected === variant ? "border-[#1684C4] bg-[#E8F4FB] text-[#117CB8] shadow-[0_2px_8px_rgba(22,132,196,.10)]" : "border-[#E5EAF0] bg-white text-[#78838D] hover:border-[#9BCBE5] hover:text-[#1684C4]"}`}>
+                                    {variant}
+                                  </button>
+                                ))}
+                              </div>
+                              <div className="flex flex-wrap items-center gap-2" role="group" aria-label={item.colorLabel}>
+                                <span className="text-[10px] font-medium text-[#9299A1]">{item.colorLabel}</span>
+                                {item.colors.map((color) => {
+                                  const swatch = color === "مشکی" ? "#24282D" : color === "سفید" ? "#FFFFFF" : color === "نقره‌ای" ? "#C9CED4" : color === "خاکستری" ? "#7B8490" : "#D7E0E8";
+                                  return (
+                                    <button key={color} type="button" onClick={() => updateItem(item.id, { color })} aria-label={color} aria-pressed={item.color === color} title={color} className={`flex h-7 items-center gap-1.5 rounded-full border px-1.5 transition-all duration-200 ${item.color === color ? "border-[#1684C4] bg-[#E8F4FB] pr-2.5" : "border-[#E5EAF0] bg-white hover:border-[#9BCBE5]"}`}>
+                                      <span className={`h-4 w-4 rounded-full border border-black/10 shadow-inner ${item.color === color ? "ring-2 ring-[#1684C4] ring-offset-1" : ""}`} style={{ backgroundColor: swatch }} />
+                                      {item.color === color && <span className="text-[9px] font-semibold text-[#117CB8]">{color}</span>}
+                                    </button>
+                                  );
+                                })}
+                              </div>
                             </div>
                             <div className="mt-2 flex flex-wrap items-center justify-between gap-3 border-t border-[#E5EAF0] pt-2">
                               <div className="flex h-9 items-center rounded-full bg-white px-1">
