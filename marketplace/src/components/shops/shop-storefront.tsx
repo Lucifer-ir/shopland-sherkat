@@ -71,17 +71,13 @@ export function ShopStorefront({ slug }: { slug: string }) {
           </div>
         </section>
 
-        <section id="shop-products" className="scroll-mt-28 pt-10 sm:pt-12">
-          <div className="mb-5 flex items-end justify-between gap-3">
-            <div><h2 className="text-[20px] font-bold text-[#202833]" style={{fontFamily:'"KalamehFaNum",sans-serif'}}>محصولات فروشگاه</h2><p className="mt-1 text-[11px] text-[#89949E]">محصولات منتخب {shop.name}</p></div>
-            <span className="text-[11px] text-[#89949E]">{shopProducts.length.toLocaleString("fa-IR")} محصول</span>
-          </div>
-          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-4 xl:grid-cols-5">
-            {shopProducts.map((product) => <div key={product.id} className="min-w-0"><ProductCard product={product} isFavorite={favoriteIds.includes(product.id)} onToggleFavorite={()=>setFavoriteIds((current)=>current.includes(product.id)?current.filter((id)=>id!==product.id):[...current,product.id])} onQuickView={()=>{}} /></div>)}
-          </div>
-
-        </section>
-
+        <div className="mb-5 flex items-center justify-between gap-3" dir="rtl">
+          <nav className="inline-flex items-center gap-1 rounded-full bg-[#F4F6F8] p-1 text-[11px]">
+            <a href="#shop-products" className="rounded-full bg-white px-4 py-2 font-semibold text-[#1684C4] shadow-sm transition-colors">ویترین</a>
+            <a href="#shop-products" className="rounded-full px-4 py-2 text-[#687681] transition-colors hover:bg-white hover:text-[#1684C4]">محصولات</a>
+          </nav>
+          <button type="button" aria-label="اشتراک‌گذاری فروشگاه" onClick={()=>{if(typeof navigator!=="undefined"&&navigator.share) void navigator.share({title:shop.name,url:window.location.href}).catch(()=>{});}} className="flex h-8 w-8 items-center justify-center rounded-full bg-[#F4F6F8] text-[#89949E] transition-colors hover:text-[#1684C4]"><Share2 size={15}/></button>
+        </div>
         <section id="shop-reviews" className="mt-8 scroll-mt-28 rounded-[22px] bg-[#F4F6FA] p-4 sm:mt-10 sm:p-5 lg:p-6" dir="rtl">
           <div className="mb-5 flex items-start justify-between gap-3">
             <div className="text-right">
@@ -123,6 +119,19 @@ export function ShopStorefront({ slug }: { slug: string }) {
           </div>
           <button type="button" className="mt-4 flex w-full items-center justify-end gap-2 text-[11px] font-medium text-[#1684C4] transition-all duration-300 hover:gap-3" style={{fontFamily:'"DanaFaNum",sans-serif'}}>مشاهده همه نظرات <ArrowLeft size={14}/></button>
         </section>
+
+        <section id="shop-products" className="scroll-mt-28 pt-10 sm:pt-12">
+          <div className="mb-5 flex items-end justify-between gap-3">
+            <div><h2 className="text-[20px] font-bold text-[#202833]" style={{fontFamily:'"KalamehFaNum",sans-serif'}}>پرفروش‌ترین محصولات فروشگاه</h2><p className="mt-1 text-[11px] text-[#89949E]">انتخابی از محصولات محبوب و پرفروش {shop.name}</p></div>
+            <span className="text-[11px] text-[#89949E]">{shopProducts.length.toLocaleString("fa-IR")} محصول</span>
+          </div>
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-4 xl:grid-cols-5">
+            {shopProducts.map((product) => <div key={product.id} className="min-w-0"><ProductCard product={product} isFavorite={favoriteIds.includes(product.id)} onToggleFavorite={()=>setFavoriteIds((current)=>current.includes(product.id)?current.filter((id)=>id!==product.id):[...current,product.id])} onQuickView={()=>{}} /></div>)}
+          </div>
+
+        </section>
+
+
       </div>
       <SiteFooter/>
     </main>
