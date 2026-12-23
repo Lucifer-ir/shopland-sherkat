@@ -80,7 +80,7 @@ export default function CheckoutPage() {
       const province=matchedProvince??a.state??a.province??"";
       const city=matchedCity??cityCandidate;
       const road=[a.neighbourhood,a.suburb,a.quarter,a.road,a.residential,a.pedestrian,a.house_number?`پلاک ${a.house_number}`:"",a.building,a.entrance,a.floor? `طبقه ${a.floor}`:"",a.unit?`واحد ${a.unit}`:""].filter(Boolean).join("، ");
-      const completeDetail=[province,city,road].filter(Boolean).join("، ")||data.display_name||current.detail;
+      const completeDetail=[province,city,road].filter(Boolean).join("، ")||data.display_name||"";
       setForm((current)=>({...current,province:matchedProvince??current.province,city:matchedCity??current.city,detail:completeDetail,postal:a.postcode??current.postal}));
       setMapAddress(data.display_name??completeDetail??"موقعیت انتخاب شد");
     } catch { setMapAddress("موقعیت روی نقشه انتخاب شد؛ نشانی را در صورت نیاز تکمیل کنید."); }
