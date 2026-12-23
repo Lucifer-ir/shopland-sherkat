@@ -30,7 +30,7 @@ export default function PaymentPage() {
   return (
     <main dir="rtl" className="min-h-screen bg-white text-[#252D35]">
       <SiteHeader />
-      <div className="mx-auto w-full max-w-[1280px] px-3 pb-12 pt-5 sm:px-5 sm:pt-8 lg:px-8">
+      <div className="mx-auto w-full max-w-[1440px] px-3 pb-12 pt-5 sm:px-5 sm:pt-8 lg:px-8">
         <div className="mb-5 flex items-center justify-between gap-3">
           <div className="flex items-center gap-2 text-[11px] text-[#8A949D] sm:text-xs">
             <Link href="/checkout" className="inline-flex items-center gap-1 transition hover:text-[#1684C4]"><ArrowRight size={14}/> بازگشت</Link>
