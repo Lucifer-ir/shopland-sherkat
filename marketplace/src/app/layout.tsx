@@ -1,6 +1,7 @@
 
 import type { Metadata } from "next";
 import "./globals.css";
+import { NavigationProgress } from "@/components/layout/navigation-progress";
 
 export const metadata: Metadata = {
   title: "LODO | فروشگاه اینترنتی",
