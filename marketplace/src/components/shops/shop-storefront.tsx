@@ -24,6 +24,7 @@ export function ShopStorefront({ slug }: { slug: string }) {
   const [activeTab, setActiveTab] = useState<"showcase" | "products">("showcase");
   const [shareCopied, setShareCopied] = useState(false);
   const [reviewVotes, setReviewVotes] = useState<Record<number, "up" | "down" | null>>({});
+  const [carouselIndex, setCarouselIndex] = useState(0);
   const shopProducts = useMemo(() => {
     const ids: Record<number, string[]> = {
       1: ["tv", "laptop", "ps5", "adapter"],
@@ -143,8 +144,19 @@ export function ShopStorefront({ slug }: { slug: string }) {
             <div><h2 className="text-[20px] font-bold text-[#202833]" style={{fontFamily:'"KalamehFaNum",sans-serif'}}>پرفروش‌ترین محصولات فروشگاه</h2><p className="mt-1 text-[11px] text-[#89949E]">انتخابی از محصولات محبوب و پرفروش {shop.name}</p></div>
             <span className="text-[11px] text-[#89949E]">{shopProducts.length.toLocaleString("fa-IR")} محصول</span>
           </div>
-          <div className="flex w-full min-w-0 flex-col items-stretch gap-4 sm:flex-row sm:flex-wrap sm:justify-start sm:gap-6">
-            {shopProducts.map((product) => <div key={product.id} className="w-full min-w-0 sm:w-[304px] sm:min-w-[304px]"><ProductCard archiveCard product={product} isFavorite={favoriteIds.includes(product.id)} onToggleFavorite={()=>setFavoriteIds((current)=>current.includes(product.id)?current.filter((id)=>id!==product.id):[...current,product.id])} onQuickView={()=>{window.location.href=product.href;}} /></div>)}
+          <div className="relative w-full min-w-0">
+            <div className="flex w-full min-w-0 snap-x snap-mandatory gap-3 overflow-x-auto scroll-smooth pb-3 sm:gap-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden" dir="rtl">
+              {shopProducts.map((product,index) => <div key={product.id} className="w-[calc(100vw-48px)] min-w-[calc(100vw-48px)] shrink-0 snap-start sm:w-[304px] sm:min-w-[304px]">
+                <ProductCard archiveCard product={product} isFavorite={favoriteIds.includes(product.id)} onToggleFavorite={()=>setFavoriteIds((current)=>current.includes(product.id)?current.filter((id)=>id!==product.id):[...current,product.id])} onQuickView={()=>{window.location.href=product.href;}} />
+              </div>)}
+            </div>
+            <div className="mt-2 flex items-center justify-between gap-3">
+              <span className="text-[10px] text-[#929AA3]">{shopProducts.length.toLocaleString("fa-IR")} محصول</span>
+              <div className="flex items-center gap-2" dir="ltr">
+                <button type="button" aria-label="محصول قبلی" onClick={()=>setCarouselIndex((value)=>Math.max(0,value-1))} className="flex h-8 w-8 items-center justify-center rounded-full border border-[#E8EDF1] text-[#687783] transition hover:border-[#1684C4] hover:text-[#1684C4]"><ArrowLeft size={14}/></button>
+                <button type="button" aria-label="محصول بعدی" onClick={()=>setCarouselIndex((value)=>Math.min(shopProducts.length-1,value+1))} className="flex h-8 w-8 items-center justify-center rounded-full border border-[#E8EDF1] text-[#687783] transition hover:border-[#1684C4] hover:text-[#1684C4]"><ArrowLeft size={14} className="rotate-180"/></button>
+              </div>
+            </div>
           </div>
         </section> : <section key="products-panel" id="shop-products" className="scroll-mt-28 pt-2"><CategoryArchive slug="shop" embedded productIds={shopProducts.map((product)=>product.id)} /></section>}
 
