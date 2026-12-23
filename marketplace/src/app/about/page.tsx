@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowLeft, ArrowUpLeft, PackageCheck, ShoppingBag, Store } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
 import { SiteHeader } from "@/components/layout/header/site-header";
 import { SiteFooter } from "@/components/layout/footer/site-footer";
 import { AboutStats } from "@/components/about/about-stats";
@@ -26,9 +26,7 @@ export default function AboutPage() {
           <Link href="/shops" className="mt-5 inline-flex h-10 items-center gap-2 rounded-full bg-[#1684C4] px-6 text-[11px] font-semibold text-white shadow-[0_5px_14px_rgba(22,132,196,.16)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#0877B8]">
             مشاهده فروشگاه‌ها <ArrowLeft size={14}/>
           </Link>
-          <AboutStats />    </div>
-            ))}
-          </div>
+          <AboutStats />
         </section>
 
         <section className="mt-14 grid items-center gap-8 sm:mt-16 lg:grid-cols-2 lg:gap-12">
