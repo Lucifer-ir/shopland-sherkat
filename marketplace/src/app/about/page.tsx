@@ -74,7 +74,7 @@ export default function AboutPage() {
         </section>
       </div>
       <SiteFooter />
-      <style jsx>{`
+      <style>{`
         .about-intro { isolation: isolate; }
         .about-intro::before, .about-intro::after { content: ""; position: absolute; z-index: -1; bottom: -1px; width: 23%; height: 46px; background: white; }
         .about-intro::before { left: 0; border-top-right-radius: 48px; }
