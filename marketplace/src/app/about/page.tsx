@@ -29,7 +29,11 @@ export default function AboutPage() {
           <Link href="/shops" className="mt-5 inline-flex h-10 items-center gap-2 rounded-full bg-[#1684C4] px-6 text-[11px] font-semibold text-white shadow-[0_5px_14px_rgba(22,132,196,.16)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#0877B8]">
             مشاهده فروشگاه‌ها <ArrowLeft size={14}/>
           </Link>
-          <div className="about-stats absolute bottom-0 left-1/2 grid w-[min(100%-32px,440px)] -translate-x-1/2 grid-cols-3 gap-3 rounded-t-[34px] bg-white px-4 pb-4 pt-5 sm:w-[440px] sm:gap-5 sm:px-6">
+          <svg aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 z-[1] h-[48px] w-full" viewBox="0 0 1000 48" preserveAspectRatio="none">
+            <path d="M0 48V48C0 21.5 21.5 0 48 0H238C264.5 0 286 21.5 286 48V48H0Z" fill="white"/>
+            <path d="M714 48V48C714 21.5 735.5 0 762 0H952C978.5 0 1000 21.5 1000 48V48H714Z" fill="white"/>
+          </svg>
+          <div className="about-stats absolute bottom-0 left-1/2 z-[2] grid w-[min(100%-32px,440px)] -translate-x-1/2 grid-cols-3 gap-3 rounded-t-[34px] bg-white px-4 pb-4 pt-5 sm:w-[440px] sm:gap-5 sm:px-6">
             {stats.map(({value,label,icon:Icon})=>(
               <div key={label} className="flex flex-col items-center justify-center gap-1.5">
                 <strong className="text-[14px] font-bold text-[#202833] sm:text-[16px]">{value}</strong>
@@ -76,9 +80,6 @@ export default function AboutPage() {
       <SiteFooter />
       <style>{`
         .about-intro { isolation: isolate; }
-        .about-intro::before, .about-intro::after { content: ""; position: absolute; z-index: -1; bottom: -1px; width: 23%; height: 46px; background: white; }
-        .about-intro::before { left: 0; border-top-right-radius: 48px; }
-        .about-intro::after { right: 0; border-top-left-radius: 48px; }
         .about-stats { box-shadow: 0 -2px 0 rgba(255,255,255,.3); }
         .about-photo {
           background-image: url("https://images.unsplash.com/photo-1556761175-b413da4baf72?auto=format&fit=crop&w=1400&q=85");
@@ -95,7 +96,7 @@ export default function AboutPage() {
         }
         @media (max-width: 639px) {
           .about-intro { min-height: 310px; padding-top: 40px; }
-          .about-intro::before, .about-intro::after { width: 12%; height: 28px; }
+
           .about-stats { width: calc(100% - 32px); }
         }
         @media (prefers-reduced-motion: reduce) {
