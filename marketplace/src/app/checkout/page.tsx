@@ -1,23 +1,26 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowLeft, ArrowRight, MapPin, Plus, Check, LoaderCircle, Truck, ShieldCheck, LocateFixed, CalendarDays, Clock3, ChevronDown } from "lucide-react";
+import { ArrowLeft, ArrowRight, MapPin, Plus, Check, LoaderCircle, Truck, ShieldCheck, LocateFixed, CalendarDays, Clock3, ChevronDown, Navigation, Package, Timer } from "lucide-react";
 import { SiteHeader } from "@/components/layout/header/site-header";
 import { SiteFooter } from "@/components/layout/footer/site-footer";
 import { assetPath } from "@/lib/asset-path";
+import iranLocations from "@/data/iran-provinces-cities.json";
 
 const money = (value: number) => new Intl.NumberFormat("fa-IR").format(value);
 const toman = (value: number) => `${money(value)} تومان`;
 
 type Address = { id: number; title: string; recipient: string; phone: string; detail: string; postal: string; selected: boolean; lat?: number; lon?: number };
 
-type ShippingOption = { id: string; label: string; price: number; dates: string[]; times: string[] };
+type IranProvince = { province: string; cities: string[] };
+const iranProvinces = iranLocations as IranProvince[];
+type ShippingOption = { id: string; label: string; price: number; dates: string[]; times: string[]; description: string };
 const shippingOptions: ShippingOption[] = [
-  { id: "courier", label: "ارسال اکسپرس", price: 450000, dates: ["شنبه ۶ دی", "یکشنبه ۷ دی"], times: ["۹ تا ۱۲", "۱۲ تا ۱۵", "۱۵ تا ۱۸"] },
-  { id: "free", label: "ارسال عادی رایگان", price: 0, dates: ["یکشنبه ۷ دی", "دوشنبه ۸ دی"], times: ["۹ تا ۱۴", "۱۴ تا ۱۸"] },
-  { id: "freight", label: "ارسال با باربری", price: 750000, dates: ["دوشنبه ۸ دی", "سه‌شنبه ۹ دی"], times: ["۹ تا ۱۷"] },
+  { id: "courier", label: "ارسال اکسپرس", description: "تحویل سریع در بازه انتخابی", price: 450000, dates: ["شنبه ۶ دی", "یکشنبه ۷ دی"], times: ["۹ تا ۱۲", "۱۲ تا ۱۵", "۱۵ تا ۱۸"] },
+  { id: "free", label: "ارسال عادی رایگان", description: "ارسال اقتصادی فروشنده", price: 0, dates: ["یکشنبه ۷ دی", "دوشنبه ۸ دی"], times: ["۹ تا ۱۴", "۱۴ تا ۱۸"] },
+  { id: "freight", label: "ارسال با باربری", description: "مناسب کالاهای حجیم و سنگین", price: 750000, dates: ["دوشنبه ۸ دی", "سه‌شنبه ۹ دی"], times: ["۹ تا ۱۷"] },
 ];
 const products = [
   { id: 1, title: "یخچال فریزر سامسونگ RT62", image: "/images/home/top-category/Refrigerator.png", price: 78500000, shippingOptions: ["courier", "free"] },
@@ -26,26 +29,18 @@ const products = [
 ];
 
 
-function MapPicker({lat,lon,zoom,onZoom,onPick}:{lat:number;lon:number;zoom:number;onZoom:(v:number)=>void;onPick:(p:{lat:number;lon:number})=>void}) {
-  const n=2**zoom;
-  const x=(lon+180)/360*n;
-  const rad=lat*Math.PI/180;
-  const y=(1-Math.asinh(Math.tan(rad))/Math.PI)/2*n;
-  const tileX=Math.floor(x), tileY=Math.floor(y);
-  const tiles=useMemo(()=>[-1,0,1].flatMap(dy=>[-1,0,1].map(dx=>({x:tileX+dx,y:tileY+dy}))),[tileX,tileY]);
-  const pick=(event:React.MouseEvent<HTMLDivElement>)=>{
-    const rect=event.currentTarget.getBoundingClientRect();
-    const px=event.clientX-rect.left-rect.width/2+256;
-    const py=event.clientY-rect.top-rect.height/2+256;
-    const wx=tileX*256+px, wy=tileY*256+py;
-    const lon2=wx/(256*n)*360-180;
-    const merc=Math.PI*(1-2*wy/(256*n));
-    onPick({lat:Math.atan(Math.sinh(merc))*180/Math.PI,lon:lon2});
-  };
-  return <div className="relative overflow-hidden rounded-[14px] border border-[#E4EAF0] bg-[#E8EEF0]">
-    <div onClick={pick} className="relative grid aspect-square cursor-crosshair grid-cols-3 grid-rows-3 overflow-hidden">{tiles.map((t,i)=><img key={i} draggable={false} src={`https://tile.openstreetmap.org/${zoom}/${t.x}/${t.y}.png`} alt="" className="h-full w-full select-none object-cover"/>)}<div className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-full"><MapPin size={34} fill="#1684C4" stroke="white" strokeWidth={1.8} className="drop-shadow-md"/></div><span className="pointer-events-none absolute bottom-2 right-2 rounded bg-white/90 px-2 py-1 text-[9px] text-[#53616C]">© OpenStreetMap</span></div>
-    <div className="absolute left-2 top-2 flex flex-col overflow-hidden rounded-lg bg-white shadow"><button type="button" onClick={()=>onZoom(Math.min(18,zoom+1))} className="h-8 w-8 text-[18px]">+</button><span className="h-px bg-[#E5EAF0]"/><button type="button" onClick={()=>onZoom(Math.max(3,zoom-1))} className="h-8 w-8 text-[18px]">−</button></div>
-  </div>;
+function MapPicker({lat,lon,zoom,onZoom,onPick,onLocate,locating}:{lat:number;lon:number;zoom:number;onZoom:(v:number)=>void;onPick:(p:{lat:number;lon:number})=>void;onLocate:()=>void;locating:boolean}) {
+  const size=420,n=2**zoom,centerX=(lon+180)/360*256*n,sin=Math.sin(lat*Math.PI/180),centerY=(0.5-Math.log((1+sin)/(1-sin))/(4*Math.PI))*256*n;
+  const originX=centerX-size/2,originY=centerY-size/2,firstX=Math.floor(originX/256),firstY=Math.floor(originY/256);
+  const tiles=useMemo(()=>Array.from({length:4},(_,row)=>Array.from({length:4},(_,col)=>({x:firstX+col,y:firstY+row,key:`${firstX+col}-${firstY+row}`}))).flat(),[firstX,firstY]);
+  const drag=useRef<{pointerId:number;x:number;y:number;centerX:number;centerY:number}|null>(null);const [dragging,setDragging]=useState(false);
+  const toPoint=(x:number,y:number)=>{const longitude=x/(256*n)*360-180,merc=Math.PI*(1-2*y/(256*n));return {lat:Math.atan(Math.sinh(merc))*180/Math.PI,lon:longitude};};
+  const finish=(event:React.PointerEvent<HTMLDivElement>)=>{const current=drag.current;if(!current||current.pointerId!==event.pointerId)return;const dx=event.clientX-current.x,dy=event.clientY-current.y;event.currentTarget.releasePointerCapture(event.pointerId);drag.current=null;setDragging(false);if(Math.abs(dx)+Math.abs(dy)>3)onPick(toPoint(current.centerX-dx,current.centerY-dy));};
+  return <div className="overflow-hidden rounded-[18px] border border-[#E2EAF0] bg-[#EAF0F3] shadow-[0_8px_24px_rgba(27,48,67,.06)]"><div className="relative aspect-square touch-none select-none cursor-grab overflow-hidden active:cursor-grabbing" onPointerDown={(event)=>{if(event.button!==0)return;drag.current={pointerId:event.pointerId,x:event.clientX,y:event.clientY,centerX,centerY};event.currentTarget.setPointerCapture(event.pointerId);setDragging(true);}} onPointerUp={finish} onPointerCancel={()=>{drag.current=null;setDragging(false);}} onDoubleClick={()=>onZoom(Math.min(18,zoom+1))}>
+  <div className="absolute inset-0">{tiles.map((tile)=>{const y=Math.max(0,Math.min(n-1,tile.y));return <img key={tile.key} draggable={false} src={`https://tile.openstreetmap.org/${zoom}/${((tile.x%n)+n)%n}/${y}.png`} alt="" className="pointer-events-none absolute h-64 w-64 max-w-none" style={{left:tile.x*256-originX,top:tile.y*256-originY}}/>;})}</div>
+  <div className="pointer-events-none absolute left-1/2 top-1/2 z-10 -translate-x-1/2 -translate-y-full"><MapPin size={38} fill="#1684C4" stroke="white" strokeWidth={1.8} className="drop-shadow-md"/></div><span className="pointer-events-none absolute bottom-2 right-2 z-10 rounded-md bg-white/90 px-2 py-1 text-[9px] text-[#53616C]">© OpenStreetMap</span>
+  <div className="absolute left-3 top-3 z-20 flex flex-col gap-2"><div className="flex flex-col overflow-hidden rounded-xl border border-[#E6EBEF] bg-white shadow-sm"><button type="button" onPointerDown={(e)=>e.stopPropagation()} onClick={()=>onZoom(Math.min(18,zoom+1))} className="h-9 w-9 text-lg hover:bg-[#F1F8FC]">+</button><span className="h-px bg-[#E8EDF1]"/><button type="button" onPointerDown={(e)=>e.stopPropagation()} onClick={()=>onZoom(Math.max(3,zoom-1))} className="h-9 w-9 text-lg hover:bg-[#F1F8FC]">−</button></div><button type="button" onPointerDown={(e)=>e.stopPropagation()} onClick={onLocate} disabled={locating} title="موقعیت فعلی من" className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#E6EBEF] bg-white text-[#1684C4] shadow-sm hover:bg-[#EFF8FD] disabled:opacity-60">{locating?<LoaderCircle size={17} className="animate-spin"/>:<Navigation size={17}/>}</button></div>
+  {dragging&&<div className="pointer-events-none absolute inset-x-0 top-3 z-10 text-center"><span className="rounded-full bg-[#202833]/75 px-3 py-1.5 text-[10px] text-white">نقشه را بکشید تا موقعیت تغییر کند</span></div>}</div><div className="flex items-center justify-between gap-2 border-t border-white/80 bg-white/80 px-3 py-2"><span className="text-[9px] text-[#77838D]">نقشه را با ماوس یا لمس جابه‌جا کنید.</span><button type="button" onClick={()=>onPick({lat,lon})} className="text-[10px] font-semibold text-[#1684C4]">ثبت این موقعیت</button></div></div>;
 }
 
 export default function CheckoutPage() {
@@ -57,6 +52,7 @@ export default function CheckoutPage() {
   const [mapPoint, setMapPoint] = useState({lat:35.7219,lon:51.3347});
   const [mapZoom, setMapZoom] = useState(15);
   const [mapPicked, setMapPicked] = useState(false);
+  const [locating, setLocating] = useState(false);
   const [addressLookup, setAddressLookup] = useState(false);
   const [mapAddress, setMapAddress] = useState("");
   const [selectedShipping, setSelectedShipping] = useState<Record<string,string>>({ "1":"courier", "2":"courier", "3":"freight" });
@@ -66,8 +62,8 @@ export default function CheckoutPage() {
   const subtotal = products.reduce((sum, product) => sum + product.price, 0);
   const shipping = products.reduce((sum, product) => { const option=shippingOptions.find((item)=>item.id===selectedShipping[String(product.id)]); return sum+(option?.price??0); }, 0);
   const total = subtotal + shipping;
-  const provinces = ["تهران","البرز","اصفهان","فارس","خراسان رضوی","آذربایجان شرقی","آذربایجان غربی","گیلان","مازندران","قم","قزوین","کرمان","یزد","خوزستان","هرمزگان","کرمانشاه","همدان","مرکزی","گلستان","اردبیل","زنجان","کردستان","لرستان","بوشهر","سمنان","چهارمحال و بختیاری","کهگیلویه و بویراحمد","خراسان شمالی","خراسان جنوبی","ایلام","سیستان و بلوچستان"];
-  const citiesByProvince: Record<string,string[]> = { "تهران":["تهران","ری","اسلامشهر","شهریار","پردیس"], "البرز":["کرج","فردیس","نظرآباد","هشتگرد"], "اصفهان":["اصفهان","کاشان","نجف‌آباد"], "فارس":["شیراز","مرودشت","جهرم"], "خراسان رضوی":["مشهد","نیشابور","سبزوار"], "گیلان":["رشت","انزلی","لاهیجان"], "مازندران":["ساری","آمل","بابل","بابلسر"] };
+  const provinces = iranProvinces.map((item)=>item.province);
+  const citiesByProvince = Object.fromEntries(iranProvinces.map((item)=>[item.province,item.cities])) as Record<string,string[]>;
 
   const handleMapPick = async (point: {lat:number;lon:number}) => {
     setMapPoint(point); setMapPicked(true); setAddressLookup(true); setMapAddress("در حال دریافت نشانی از نقشه...");
@@ -81,6 +77,12 @@ export default function CheckoutPage() {
       setMapAddress(data.display_name??"موقعیت انتخاب شد");
     } catch { setMapAddress("موقعیت روی نقشه انتخاب شد؛ نشانی را در صورت نیاز تکمیل کنید."); }
     finally { setAddressLookup(false); }
+  };
+
+  const locateMe = () => {
+    if(!navigator.geolocation){setMapAddress("مرورگر شما از دریافت موقعیت پشتیبانی نمی‌کند.");return;}
+    setLocating(true);
+    navigator.geolocation.getCurrentPosition((position)=>{setMapZoom(16);void handleMapPick({lat:position.coords.latitude,lon:position.coords.longitude});setLocating(false);},(error)=>{setMapAddress(error.code===1?"دسترسی به موقعیت مکانی داده نشد. از تنظیمات مرورگر اجازه دهید.":"دریافت موقعیت فعلی ناموفق بود؛ نقشه را دستی جابه‌جا کنید.");setLocating(false);},{enableHighAccuracy:true,timeout:12000,maximumAge:0});
   };
 
   const addAddress = (event: React.FormEvent<HTMLFormElement>) => {
@@ -137,7 +139,7 @@ export default function CheckoutPage() {
                       <button type="submit" disabled={saving || !mapPicked} className="col-span-2 flex h-10 items-center justify-center gap-2 rounded-full bg-[#1684C4] text-[11px] font-semibold text-white disabled:opacity-50">{saving?<><LoaderCircle size={14} className="animate-spin"/> در حال ذخیره...</>:<><Check size={14}/> ذخیره و انتخاب آدرس</>}</button>
                       {!mapPicked && <p className="col-span-2 text-[10px] text-[#D18A2E]">برای ذخیره، موقعیت را روی نقشه انتخاب کنید.</p>}
                     </form>
-                    <div><div className="mb-2 flex items-center justify-between"><span className="text-[11px] font-semibold">انتخاب موقعیت روی نقشه</span><button type="button" onClick={()=>handleMapPick({lat:35.7219,lon:51.3347})} className="flex items-center gap-1 text-[10px] text-[#1684C4]"><LocateFixed size={13}/> نقطه پیش‌فرض</button></div><MapPicker lat={mapPoint.lat} lon={mapPoint.lon} zoom={mapZoom} onZoom={setMapZoom} onPick={handleMapPick}/><p className="mt-2 text-[9px] text-[#87919B]">{addressLookup?"در حال تشخیص نشانی...":mapAddress||"روی نقشه کلیک کنید تا نشانگر در محل دقیق تحویل قرار بگیرد."}</p><p dir="ltr" className="mt-1 text-left text-[9px] tabular-nums text-[#A0A8B0]">{mapPoint.lat.toFixed(5)} , {mapPoint.lon.toFixed(5)}</p></div>
+                    <div><div className="mb-2 flex items-center justify-between"><span className="text-[11px] font-semibold">انتخاب موقعیت روی نقشه</span><button type="button" onClick={()=>handleMapPick({lat:35.7219,lon:51.3347})} className="flex items-center gap-1 text-[10px] text-[#1684C4]"><LocateFixed size={13}/> نقطه پیش‌فرض</button></div><MapPicker lat={mapPoint.lat} lon={mapPoint.lon} zoom={mapZoom} onZoom={setMapZoom} onPick={handleMapPick} onLocate={locateMe} locating={locating}/><p className="mt-2 text-[9px] text-[#87919B]">{addressLookup?"در حال تشخیص نشانی...":mapAddress||"روی نقشه کلیک کنید تا نشانگر در محل دقیق تحویل قرار بگیرد."}</p><p dir="ltr" className="mt-1 text-left text-[9px] tabular-nums text-[#A0A8B0]">{mapPoint.lat.toFixed(5)} , {mapPoint.lon.toFixed(5)}</p></div>
                   </div>
                 </div>
               )}
@@ -166,10 +168,15 @@ export default function CheckoutPage() {
             </section>
 
             <section className="checkout-enter rounded-[18px] bg-[#F5F6F9] p-4 sm:p-5" style={{animationDelay:"180ms"}}>
-              <div className="mb-3 flex items-center gap-2"><Truck size={17} className="text-[#1684C4]"/><span className="text-[12px] font-semibold">روش ارسال هر کالا</span></div>
-              <div className="space-y-4">{Array.from(new Set(products.map((product)=>product.shippingOptions.join("|")))).map((signature)=>{const group=products.filter((product)=>product.shippingOptions.join("|")===signature);const available=group[0].shippingOptions.map((id)=>shippingOptions.find((option)=>option.id===id)!).filter(Boolean);const groupKey=group.map((product)=>product.id).join("-");const selected=selectedShipping[String(group[0].id)]??available[0].id;return <div key={groupKey} className="rounded-[14px] border border-[#E4EAF0] bg-white p-3.5"><div className="mb-3 flex flex-wrap items-center justify-between gap-2"><strong className="text-[11px]">{group.length>1?"ارسال مشترک این محصولات":"روش ارسال محصول"}</strong><span className="text-[9px] text-[#8A949D]">{group.length} کالا</span></div><div className="mb-3 flex flex-wrap gap-2">{group.map((product)=><span key={product.id} className="rounded-full bg-[#F3F6F9] px-2.5 py-1 text-[9px] text-[#56616B]">{product.title}</span>)}</div><div className="grid gap-2 sm:grid-cols-2">{available.map((option)=>{const active=selected===option.id;return <button key={option.id} type="button" onClick={()=>{setSelectedShipping((current)=>({...current,...Object.fromEntries(group.map((product)=>[String(product.id),option.id]))}));setDeliverySlots((current)=>({...current,[groupKey]:{date:option.dates[0],time:option.times[0]}}));}} className={`flex items-center justify-between gap-2 rounded-[11px] border px-3 py-2.5 text-right transition ${active?"border-[#1684C4] bg-[#EDF7FC]":"border-[#E8EDF1] bg-white hover:border-[#B9D8E9]"}`}><span className="flex items-center gap-2 text-[10px]"><span className={`flex h-4 w-4 items-center justify-center rounded-full border ${active?"border-[#1684C4] bg-[#1684C4]":"border-[#C6CFD6]"}`}>{active&&<Check size={10} className="text-white"/>}</span>{option.label}</span><strong className="text-[10px]">{option.price?toman(option.price):"رایگان"}</strong></button>})}</div><div className="mt-3 grid gap-2 sm:grid-cols-2"><label className="text-[9px] text-[#7D8791]">روز تحویل<div className="relative mt-1"><CalendarDays size={13} className="absolute right-3 top-3 text-[#89939D]"/><select value={deliverySlots[groupKey]?.date??available.find((o)=>o.id===selected)!.dates[0]} onChange={(e)=>setDeliverySlots((current)=>({...current,[groupKey]:{date:e.target.value,time:current[groupKey]?.time??available.find((o)=>o.id===selected)!.times[0]}}))} className="h-10 w-full appearance-none rounded-[10px] border border-[#E5EAF0] bg-white px-8 text-[10px] text-[#303943]"><option value="">انتخاب روز</option>{available.find((o)=>o.id===selected)!.dates.map((date)=><option key={date}>{date}</option>)}</select><ChevronDown size={13} className="pointer-events-none absolute left-3 top-3 text-[#89939D]"/></div></label><label className="text-[9px] text-[#7D8791]">بازه زمانی<div className="relative mt-1"><Clock3 size={13} className="absolute right-3 top-3 text-[#89939D]"/><select value={deliverySlots[groupKey]?.time??available.find((o)=>o.id===selected)!.times[0]} onChange={(e)=>setDeliverySlots((current)=>({...current,[groupKey]:{date:current[groupKey]?.date??available.find((o)=>o.id===selected)!.dates[0],time:e.target.value}}))} className="h-10 w-full appearance-none rounded-[10px] border border-[#E5EAF0] bg-white px-8 text-[10px] text-[#303943]">{available.find((o)=>o.id===selected)!.times.map((time)=><option key={time}>{time}</option>)}</select><ChevronDown size={13} className="pointer-events-none absolute left-3 top-3 text-[#89939D]"/></div></label></div></div>})}</div>
-              <div className="mt-3 flex items-center justify-between border-t border-[#E3E8ED] pt-3 text-[11px]"><span className="text-[#78838D]">مجموع هزینه ارسال</span><strong>{toman(shipping)}</strong></div>
-            </section>
+<div className="mb-4 flex items-center gap-2"><Truck size={18} className="text-[#1684C4]"/><div><h2 className="text-[13px] font-bold">انتخاب روش و زمان ارسال</h2><p className="mt-1 text-[9px] text-[#9299A1]">محصولات با روش ارسال یکسان، در یک ارسال گروه‌بندی می‌شوند.</p></div></div>
+<div className="space-y-3">{Array.from(new Set(products.map((product)=>product.shippingOptions.slice().sort().join("|")))).map((signature)=>{
+const group=products.filter((product)=>product.shippingOptions.slice().sort().join("|")===signature),options=group[0].shippingOptions.map((id)=>shippingOptions.find((option)=>option.id===id)!).filter(Boolean),groupKey=group.map((product)=>product.id).join("-"),selectedId=selectedShipping[String(group[0].id)]??options[0].id,selected=options.find((option)=>option.id===selectedId)??options[0],slot=deliverySlots[groupKey]??{date:selected.dates[0],time:selected.times[0]};
+return <article key={groupKey} className="overflow-hidden rounded-[16px] border border-[#E5EAF0] bg-white transition duration-300 hover:border-[#D5E4ED]">
+<div className="flex items-center justify-between gap-3 border-b border-[#EDF0F3] px-4 py-3"><div className="flex items-center gap-2"><span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#EDF7FC] text-[#1684C4]"><Package size={16}/></span><div><p className="text-[11px] font-bold">{group.length>1?"ارسال یکجای محصولات":"روش ارسال محصول"}</p><p className="mt-0.5 text-[9px] text-[#9299A1]">{group.length} کالا از سفارش شما</p></div></div><span className="text-[9px] text-[#9299A1]">{group.map((product)=>product.title).join("، ")}</span></div>
+<div className="space-y-2 p-3 sm:p-4">{options.map((option)=>{const active=option.id===selected.id;return <button key={option.id} type="button" onClick={()=>{setSelectedShipping((current)=>({...current,...Object.fromEntries(group.map((product)=>[String(product.id),option.id]))}));setDeliverySlots((current)=>({...current,[groupKey]:{date:option.dates[0],time:option.times[0]}}));}} className={`flex w-full items-center gap-3 rounded-[13px] border p-3 text-right transition-all duration-200 ${active?"border-[#1684C4] bg-[#F1F9FD] shadow-[0_3px_12px_rgba(22,132,196,.07)]":"border-[#E9EDF1] bg-white hover:border-[#C8DDEA] hover:bg-[#FAFCFD]"}`}>
+<span className={`flex h-[18px] w-[18px] shrink-0 items-center justify-center rounded-full border-2 ${active?"border-[#1684C4]":"border-[#C9D1D8]"}`}>{active&&<span className="h-2 w-2 rounded-full bg-[#1684C4]"/>}</span><span className="min-w-0 flex-1"><span className="block text-[11px] font-bold">{option.label}</span><span className="mt-1 block text-[9px] text-[#89939D]">{option.description}</span></span><span className="shrink-0 text-left"><strong className="block text-[10px]">{option.price?toman(option.price):"رایگان"}</strong><span className="mt-1 block text-[9px] text-[#9299A1]">{option.dates[0]}</span></span></button>})}</div>
+<div className="grid gap-3 border-t border-[#EDF0F3] bg-[#FBFCFD] p-3 sm:grid-cols-2 sm:px-4"><label className="text-[9px] font-semibold text-[#66727D]">روز دریافت کالا<div className="relative mt-1.5"><CalendarDays size={14} className="absolute right-3 top-3 text-[#1684C4]"/><select value={slot.date} onChange={(e)=>setDeliverySlots((current)=>({...current,[groupKey]:{...slot,date:e.target.value}}))} className="h-10 w-full appearance-none rounded-[11px] border border-[#E3E9EE] bg-white px-9 text-[10px] outline-none transition focus:border-[#1684C4] focus:ring-2 focus:ring-[#1684C4]/10">{selected.dates.map((date)=><option key={date} value={date}>{date}</option>)}</select><ChevronDown size={13} className="pointer-events-none absolute left-3 top-3 text-[#89939D]"/></div></label><label className="text-[9px] font-semibold text-[#66727D]">بازه زمانی تحویل<div className="relative mt-1.5"><Timer size={14} className="absolute right-3 top-3 text-[#1684C4]"/><select value={slot.time} onChange={(e)=>setDeliverySlots((current)=>({...current,[groupKey]:{...slot,time:e.target.value}}))} className="h-10 w-full appearance-none rounded-[11px] border border-[#E3E9EE] bg-white px-9 text-[10px] outline-none transition focus:border-[#1684C4] focus:ring-2 focus:ring-[#1684C4]/10">{selected.times.map((time)=><option key={time} value={time}>{time}</option>)}</select><ChevronDown size={13} className="pointer-events-none absolute left-3 top-3 text-[#89939D]"/></div></label></div></article>;
+})}</div><div className="mt-4 flex items-center justify-between border-t border-[#E3E8ED] pt-3 text-[11px]"><span className="text-[#78838D]">مجموع هزینه ارسال</span><strong>{toman(shipping)}</strong></div></section>
           </section>
 
           <aside className="checkout-enter rounded-[22px] bg-[#F5F6F9] p-5 lg:sticky lg:top-28" style={{animationDelay:"80ms"}}>
