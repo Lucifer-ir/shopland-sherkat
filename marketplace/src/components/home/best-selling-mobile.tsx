@@ -194,8 +194,8 @@ export function BestSellingMobile() {
     >
       <div className="relative z-20 mb-4 flex flex-col gap-3 sm:mb-5 sm:flex-row sm:items-end sm:justify-between">
         <div className="min-w-0 text-right">
-          <h2 id="best-selling-mobile-title" className="text-right text-[20px] font-bold leading-[1] text-[#202833] lg:text-white" style={{ fontFamily: '"KalamehFaNum", sans-serif', fontWeight: 700 }}>پرفروش‌ترین‌های موبایل</h2>
-          <p className="mt-[15px] mb-[10px] text-right text-[16px] font-medium leading-[1] text-[#9299A1] lg:text-white/85" style={{ fontFamily: '"DanaFaNum", sans-serif', fontWeight: 500 }}>برترین‌ها را با بهترین قیمت بخرید</p>
+          <h2 id="best-selling-mobile-title" className="text-right text-[20px] font-bold leading-[1] text-[#202833] lg:text-white" style={{ fontFamily: '"KalamehFaNum", sans-serif', fontWeight: 700 }}>پرفروش‌ترین محصولات فروشگاه</h2>
+          <p className="mt-[15px] mb-[10px] text-right text-[16px] font-medium leading-[1] text-[#9299A1] lg:text-white/85" style={{ fontFamily: '"DanaFaNum", sans-serif', fontWeight: 500 }}>انتخابی متنوع از محصولات پرفروش برای هر سلیقه و هر خانه.</p>
         </div>
         <div role="tablist" aria-label="دسته‌بندی پرفروش‌ها" className="flex h-[50px] w-full items-center gap-0 overflow-x-auto rounded-[22px] border border-[#E8EAED] bg-[#F5F6F8] p-[4px] sm:h-auto sm:w-auto sm:gap-1 sm:rounded-full sm:border-0 sm:bg-[#F4F6F8] sm:p-1">
           {filters.map((filter) => {
@@ -227,7 +227,7 @@ export function BestSellingMobile() {
               key={`${activeFilter}-${product.id}`}
               data-best-selling-slide
               style={{ animationDelay: `${Math.min(index * 70, 560)}ms` }}
-              className="best-selling-card-enter w-[308px] min-w-[308px] shrink-0 snap-start sm:w-[302px] sm:min-w-[302px]"
+              className="best-selling-card-enter w-[calc(100vw-32px)] min-w-[calc(100vw-32px)] shrink-0 snap-start sm:w-[302px] sm:min-w-[302px]"
             >
               {renderProduct(product)}
             </div>
@@ -238,7 +238,7 @@ export function BestSellingMobile() {
         </div>
       </div>
 
-      <div className="mt-3 flex items-center justify-between">
+      <div className="mt-3 hidden items-center justify-between sm:flex">
         <p className="text-[9px] text-[#9AA1A9]">برای جابه‌جایی محصولات، اسلایدر را بکشید یا از دکمه‌ها استفاده کنید.</p>
         <div className="flex items-center gap-2" dir="ltr">
           <button type="button" onClick={() => moveSlide("previous")} aria-label="اسلاید قبلی" className="flex h-8 w-8 items-center justify-center rounded-full border border-[#E8EDF1] bg-white text-[#687783] transition-colors hover:border-[#398BC5] hover:text-[#398BC5]"><ArrowLeft size={15} /></button>
