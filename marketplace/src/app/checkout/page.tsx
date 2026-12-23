@@ -25,7 +25,8 @@ function MapPicker({lat,lon,zoom,onZoom,onPick}:{lat:number;lon:number;zoom:numb
   const x=(lon+180)/360*n;
   const rad=lat*Math.PI/180;
   const y=(1-Math.asinh(Math.tan(rad))/Math.PI)/2*n;
-  const tileX=Math.floor(x), tileY=Math.floor(y);\n  const tiles=useMemo(()=>[-1,0,1].flatMap(dy=>[-1,0,1].map(dx=>({x:tileX+dx,y:tileY+dy}))),[tileX,tileY]);
+  const tileX=Math.floor(x), tileY=Math.floor(y);
+  const tiles=useMemo(()=>[-1,0,1].flatMap(dy=>[-1,0,1].map(dx=>({x:tileX+dx,y:tileY+dy}))),[tileX,tileY]);
   const pick=(event:React.MouseEvent<HTMLDivElement>)=>{
     const rect=event.currentTarget.getBoundingClientRect();
     const px=event.clientX-rect.left-rect.width/2+256;
