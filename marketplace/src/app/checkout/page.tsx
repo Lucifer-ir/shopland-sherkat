@@ -3,7 +3,7 @@
 import { useMemo, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowLeft, ArrowRight, MapPin, Plus, Check, LoaderCircle, Truck, ShieldCheck, LocateFixed, PackageCheck } from "lucide-react";
+import { ArrowLeft, ArrowRight, MapPin, Plus, Check, LoaderCircle, Truck, ShieldCheck, LocateFixed, PackageCheck, CalendarDays, Clock3, ChevronDown } from "lucide-react";
 import { SiteHeader } from "@/components/layout/header/site-header";
 import { SiteFooter } from "@/components/layout/footer/site-footer";
 import { assetPath } from "@/lib/asset-path";
@@ -13,10 +13,16 @@ const toman = (value: number) => `${money(value)} تومان`;
 
 type Address = { id: number; title: string; recipient: string; phone: string; detail: string; postal: string; selected: boolean; lat?: number; lon?: number };
 
+type ShippingOption = { id: string; label: string; price: number; dates: string[]; times: string[] };
+const shippingOptions: ShippingOption[] = [
+  { id: "courier", label: "ارسال اکسپرس", price: 450000, dates: ["شنبه ۶ دی", "یکشنبه ۷ دی"], times: ["۹ تا ۱۲", "۱۲ تا ۱۵", "۱۵ تا ۱۸"] },
+  { id: "free", label: "ارسال عادی رایگان", price: 0, dates: ["یکشنبه ۷ دی", "دوشنبه ۸ دی"], times: ["۹ تا ۱۴", "۱۴ تا ۱۸"] },
+  { id: "freight", label: "ارسال با باربری", price: 750000, dates: ["دوشنبه ۸ دی", "سه‌شنبه ۹ دی"], times: ["۹ تا ۱۷"] },
+];
 const products = [
-  { id: 1, title: "یخچال فریزر سامسونگ RT62", image: "/images/home/top-category/Refrigerator.png", price: 78500000, shippingLabel: "ارسال فروشنده", shippingPrice: 450000 },
-  { id: 2, title: "یخچال فریزر سامسونگ RT62", image: "/images/home/top-category/Refrigerator.png", price: 78500000, shippingLabel: "ارسال رایگان", shippingPrice: 0 },
-  { id: 3, title: "یخچال فریزر سامسونگ RT62", image: "/images/home/top-category/Refrigerator.png", price: 78500000, shippingLabel: "ارسال باربری", shippingPrice: 750000 },
+  { id: 1, title: "یخچال فریزر سامسونگ RT62", image: "/images/home/top-category/Refrigerator.png", price: 78500000, shippingOptions: ["courier", "free"] },
+  { id: 2, title: "یخچال فریزر سامسونگ RT62", image: "/images/home/top-category/Refrigerator.png", price: 78500000, shippingOptions: ["courier", "free"] },
+  { id: 3, title: "یخچال فریزر سامسونگ RT62", image: "/images/home/top-category/Refrigerator.png", price: 78500000, shippingOptions: ["freight"] },
 ];
 
 
@@ -50,19 +56,19 @@ export default function CheckoutPage() {
   const [saving, setSaving] = useState(false);
   const [mapPoint, setMapPoint] = useState({lat:35.7219,lon:51.3347});
   const [mapZoom, setMapZoom] = useState(15);
-  const [mapPicked, setMapPicked] = useState(false);
+  const [mapPicked, setMapPicked] = useState(false);\n  const [addressLookup, setAddressLookup] = useState(false);\n  const [mapAddress, setMapAddress] = useState("");\n  const [selectedShipping, setSelectedShipping] = useState<Record<string,string>>({ "1":"courier", "2":"courier", "3":"freight" });\n  const [deliverySlots, setDeliverySlots] = useState<Record<string,{date:string;time:string}>>({});
   const [form, setForm] = useState({ title: "خانه", recipient: "", phone: "", province: "تهران", city: "تهران", detail: "", postal: "" });
   const selectedAddress = addresses.find((address) => address.selected);
   const subtotal = products.reduce((sum, product) => sum + product.price, 0);
-  const shipping = products.reduce((sum, product) => sum + product.shippingPrice, 0);
-  const total = subtotal + shipping;
+  const shipping = products.reduce((sum, product) => { const option=shippingOptions.find((item)=>item.id===selectedShipping[String(product.id)]); return sum+(option?.price??0); }, 0);
+  const total = subtotal + shipping;\n  const provinces = ["تهران","البرز","اصفهان","فارس","خراسان رضوی","آذربایجان شرقی","آذربایجان غربی","گیلان","مازندران","قم","قزوین","کرمان","یزد","خوزستان","هرمزگان","کرمانشاه","همدان","مرکزی","گلستان","اردبیل","زنجان","کردستان","لرستان","بوشهر","سمنان","چهارمحال و بختیاری","کهگیلویه و بویراحمد","خراسان شمالی","خراسان جنوبی","ایلام","سیستان و بلوچستان"];\n  const citiesByProvince: Record<string,string[]> = { "تهران":["تهران","ری","اسلامشهر","شهریار","پردیس"], "البرز":["کرج","فردیس","نظرآباد","هشتگرد"], "اصفهان":["اصفهان","کاشان","نجف‌آباد"], "فارس":["شیراز","مرودشت","جهرم"], "خراسان رضوی":["مشهد","نیشابور","سبزوار"], "گیلان":["رشت","انزلی","لاهیجان"], "مازندران":["ساری","آمل","بابل","بابلسر"] };
 
-  const addAddress = (event: React.FormEvent<HTMLFormElement>) => {
+  const handleMapPick = async (point: {lat:number;lon:number}) => {\n    setMapPoint(point); setMapPicked(true); setAddressLookup(true); setMapAddress("در حال دریافت نشانی از نقشه...");\n    try {\n      const response=await fetch(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${point.lat}&lon=${point.lon}&accept-language=fa`);\n      if(!response.ok) throw new Error("reverse geocode failed");\n      const data=await response.json(); const a=data.address??{};\n      const province=a.state??a.province??"تهران"; const city=a.city??a.town??a.county??a.village??province;\n      const road=[a.road,a.neighbourhood,a.suburb,a.house_number?`پلاک ${a.house_number}`:""].filter(Boolean).join("، ");\n      setForm((current)=>({...current,province,city:city,detail:road||data.display_name||current.detail,postal:a.postcode??current.postal}));\n      setMapAddress(data.display_name??"موقعیت انتخاب شد");\n    } catch { setMapAddress("موقعیت روی نقشه انتخاب شد؛ نشانی را در صورت نیاز تکمیل کنید."); }\n    finally { setAddressLookup(false); }\n  };\n\n  const addAddress = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     setSaving(true);
     window.setTimeout(() => {
       setAddresses((current) => [{ id: Date.now(), title: form.title, recipient: form.recipient, phone: form.phone, detail: `${form.province}، ${form.city}، ${form.detail}`, postal: form.postal, selected: true, lat: mapPoint.lat, lon: mapPoint.lon }, ...current.map((address) => ({ ...address, selected: false }))]);
-      setForm({ title: "خانه", recipient: "", phone: "", province: "", city: "", detail: "", postal: "" });
+      setForm({ title: "خانه", recipient: "", phone: "", province: "تهران", city: "تهران", detail: "", postal: "" });
       setSaving(false);
       setShowAddressForm(false);
     }, 500);
@@ -111,7 +117,7 @@ export default function CheckoutPage() {
                       <button type="submit" disabled={saving || !mapPicked} className="col-span-2 flex h-10 items-center justify-center gap-2 rounded-full bg-[#1684C4] text-[11px] font-semibold text-white disabled:opacity-50">{saving?<><LoaderCircle size={14} className="animate-spin"/> در حال ذخیره...</>:<><Check size={14}/> ذخیره و انتخاب آدرس</>}</button>
                       {!mapPicked && <p className="col-span-2 text-[10px] text-[#D18A2E]">برای ذخیره، موقعیت را روی نقشه انتخاب کنید.</p>}
                     </form>
-                    <div><div className="mb-2 flex items-center justify-between"><span className="text-[11px] font-semibold">انتخاب موقعیت روی نقشه</span><button type="button" onClick={()=>{setMapPoint({lat:35.7219,lon:51.3347});setMapPicked(true);}} className="flex items-center gap-1 text-[10px] text-[#1684C4]"><LocateFixed size={13}/> نقطه پیش‌فرض</button></div><MapPicker lat={mapPoint.lat} lon={mapPoint.lon} zoom={mapZoom} onZoom={setMapZoom} onPick={(point)=>{setMapPoint(point);setMapPicked(true);}}/><p className="mt-2 text-[9px] text-[#87919B]">روی نقشه کلیک کنید تا نشانگر در محل دقیق تحویل قرار بگیرد.</p><p dir="ltr" className="mt-1 text-left text-[9px] tabular-nums text-[#A0A8B0]">{mapPoint.lat.toFixed(5)} , {mapPoint.lon.toFixed(5)}</p></div>
+                    <div><div className="mb-2 flex items-center justify-between"><span className="text-[11px] font-semibold">انتخاب موقعیت روی نقشه</span><button type="button" onClick={()=>handleMapPick({lat:35.7219,lon:51.3347})} className="flex items-center gap-1 text-[10px] text-[#1684C4]"><LocateFixed size={13}/> نقطه پیش‌فرض</button></div><MapPicker lat={mapPoint.lat} lon={mapPoint.lon} zoom={mapZoom} onZoom={setMapZoom} onPick={handleMapPick}/><p className="mt-2 text-[9px] text-[#87919B]">{addressLookup?"در حال تشخیص نشانی...":mapAddress||"روی نقشه کلیک کنید تا نشانگر در محل دقیق تحویل قرار بگیرد."}</p><p dir="ltr" className="mt-1 text-left text-[9px] tabular-nums text-[#A0A8B0]">{mapPoint.lat.toFixed(5)} , {mapPoint.lon.toFixed(5)}</p></div>
                   </div>
                 </div>
               )}
@@ -141,7 +147,7 @@ export default function CheckoutPage() {
 
             <section className="checkout-enter rounded-[18px] bg-[#F5F6F9] p-4 sm:p-5" style={{animationDelay:"180ms"}}>
               <div className="mb-3 flex items-center gap-2"><Truck size={17} className="text-[#1684C4]"/><span className="text-[12px] font-semibold">روش ارسال هر کالا</span></div>
-              <div className="space-y-3">{products.map((product)=><div key={product.id} className="flex flex-wrap items-center justify-between gap-2 border-t border-[#E3E8ED] pt-3 text-[10px]"><span>{product.title}</span><div className="flex items-center gap-3"><span className="text-[#78838D]">{product.shippingLabel}</span><strong>{product.shippingPrice?toman(product.shippingPrice):"رایگان"}</strong></div></div>)}</div>
+              <div className="space-y-4">{Array.from(new Set(products.map((product)=>product.shippingOptions.join("|")))).map((signature)=>{const group=products.filter((product)=>product.shippingOptions.join("|")===signature);const available=group[0].shippingOptions.map((id)=>shippingOptions.find((option)=>option.id===id)!).filter(Boolean);const groupKey=group.map((product)=>product.id).join("-");const selected=selectedShipping[String(group[0].id)]??available[0].id;return <div key={groupKey} className="rounded-[14px] border border-[#E4EAF0] bg-white p-3.5"><div className="mb-3 flex flex-wrap items-center justify-between gap-2"><strong className="text-[11px]">{group.length>1?"ارسال مشترک این محصولات":"روش ارسال محصول"}</strong><span className="text-[9px] text-[#8A949D]">{group.length} کالا</span></div><div className="mb-3 flex flex-wrap gap-2">{group.map((product)=><span key={product.id} className="rounded-full bg-[#F3F6F9] px-2.5 py-1 text-[9px] text-[#56616B]">{product.title}</span>)}</div><div className="grid gap-2 sm:grid-cols-2">{available.map((option)=>{const active=selected===option.id;return <button key={option.id} type="button" onClick={()=>setSelectedShipping((current)=>({...current,...Object.fromEntries(group.map((product)=>[String(product.id),option.id]))}))} className={`flex items-center justify-between gap-2 rounded-[11px] border px-3 py-2.5 text-right transition ${active?"border-[#1684C4] bg-[#EDF7FC]":"border-[#E8EDF1] bg-white hover:border-[#B9D8E9]"}`}><span className="flex items-center gap-2 text-[10px]"><span className={`flex h-4 w-4 items-center justify-center rounded-full border ${active?"border-[#1684C4] bg-[#1684C4]":"border-[#C6CFD6]"}`}>{active&&<Check size={10} className="text-white"/>}</span>{option.label}</span><strong className="text-[10px]">{option.price?toman(option.price):"رایگان"}</strong></button>})}</div><div className="mt-3 grid gap-2 sm:grid-cols-2"><label className="text-[9px] text-[#7D8791]">روز تحویل<div className="relative mt-1"><CalendarDays size={13} className="absolute right-3 top-3 text-[#89939D]"/><select value={deliverySlots[groupKey]?.date??available.find((o)=>o.id===selected)!.dates[0]} onChange={(e)=>setDeliverySlots((current)=>({...current,[groupKey]:{date:e.target.value,time:current[groupKey]?.time??available.find((o)=>o.id===selected)!.times[0]}}))} className="h-10 w-full appearance-none rounded-[10px] border border-[#E5EAF0] bg-white px-8 text-[10px] text-[#303943]"><option value="">انتخاب روز</option>{available.find((o)=>o.id===selected)!.dates.map((date)=><option key={date}>{date}</option>)}</select><ChevronDown size={13} className="pointer-events-none absolute left-3 top-3 text-[#89939D]"/></div></label><label className="text-[9px] text-[#7D8791]">بازه زمانی<div className="relative mt-1"><Clock3 size={13} className="absolute right-3 top-3 text-[#89939D]"/><select value={deliverySlots[groupKey]?.time??available.find((o)=>o.id===selected)!.times[0]} onChange={(e)=>setDeliverySlots((current)=>({...current,[groupKey]:{date:current[groupKey]?.date??available.find((o)=>o.id===selected)!.dates[0],time:e.target.value}}))} className="h-10 w-full appearance-none rounded-[10px] border border-[#E5EAF0] bg-white px-8 text-[10px] text-[#303943]">{available.find((o)=>o.id===selected)!.times.map((time)=><option key={time}>{time}</option>)}</select><ChevronDown size={13} className="pointer-events-none absolute left-3 top-3 text-[#89939D]"/></div></label></div></div>})}</div>
               <div className="mt-3 flex items-center justify-between border-t border-[#E3E8ED] pt-3 text-[11px]"><span className="text-[#78838D]">مجموع هزینه ارسال</span><strong>{toman(shipping)}</strong></div>
             </section>
           </section>
