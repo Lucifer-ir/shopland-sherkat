@@ -56,14 +56,34 @@ export default function CheckoutPage() {
   const [saving, setSaving] = useState(false);
   const [mapPoint, setMapPoint] = useState({lat:35.7219,lon:51.3347});
   const [mapZoom, setMapZoom] = useState(15);
-  const [mapPicked, setMapPicked] = useState(false);\n  const [addressLookup, setAddressLookup] = useState(false);\n  const [mapAddress, setMapAddress] = useState("");\n  const [selectedShipping, setSelectedShipping] = useState<Record<string,string>>({ "1":"courier", "2":"courier", "3":"freight" });\n  const [deliverySlots, setDeliverySlots] = useState<Record<string,{date:string;time:string}>>({});
+  const [mapPicked, setMapPicked] = useState(false);
+  const [addressLookup, setAddressLookup] = useState(false);
+  const [mapAddress, setMapAddress] = useState("");
+  const [selectedShipping, setSelectedShipping] = useState<Record<string,string>>({ "1":"courier", "2":"courier", "3":"freight" });
+  const [deliverySlots, setDeliverySlots] = useState<Record<string,{date:string;time:string}>>({});
   const [form, setForm] = useState({ title: "خانه", recipient: "", phone: "", province: "تهران", city: "تهران", detail: "", postal: "" });
   const selectedAddress = addresses.find((address) => address.selected);
   const subtotal = products.reduce((sum, product) => sum + product.price, 0);
   const shipping = products.reduce((sum, product) => { const option=shippingOptions.find((item)=>item.id===selectedShipping[String(product.id)]); return sum+(option?.price??0); }, 0);
-  const total = subtotal + shipping;\n  const provinces = ["تهران","البرز","اصفهان","فارس","خراسان رضوی","آذربایجان شرقی","آذربایجان غربی","گیلان","مازندران","قم","قزوین","کرمان","یزد","خوزستان","هرمزگان","کرمانشاه","همدان","مرکزی","گلستان","اردبیل","زنجان","کردستان","لرستان","بوشهر","سمنان","چهارمحال و بختیاری","کهگیلویه و بویراحمد","خراسان شمالی","خراسان جنوبی","ایلام","سیستان و بلوچستان"];\n  const citiesByProvince: Record<string,string[]> = { "تهران":["تهران","ری","اسلامشهر","شهریار","پردیس"], "البرز":["کرج","فردیس","نظرآباد","هشتگرد"], "اصفهان":["اصفهان","کاشان","نجف‌آباد"], "فارس":["شیراز","مرودشت","جهرم"], "خراسان رضوی":["مشهد","نیشابور","سبزوار"], "گیلان":["رشت","انزلی","لاهیجان"], "مازندران":["ساری","آمل","بابل","بابلسر"] };
+  const total = subtotal + shipping;
+  const provinces = ["تهران","البرز","اصفهان","فارس","خراسان رضوی","آذربایجان شرقی","آذربایجان غربی","گیلان","مازندران","قم","قزوین","کرمان","یزد","خوزستان","هرمزگان","کرمانشاه","همدان","مرکزی","گلستان","اردبیل","زنجان","کردستان","لرستان","بوشهر","سمنان","چهارمحال و بختیاری","کهگیلویه و بویراحمد","خراسان شمالی","خراسان جنوبی","ایلام","سیستان و بلوچستان"];
+  const citiesByProvince: Record<string,string[]> = { "تهران":["تهران","ری","اسلامشهر","شهریار","پردیس"], "البرز":["کرج","فردیس","نظرآباد","هشتگرد"], "اصفهان":["اصفهان","کاشان","نجف‌آباد"], "فارس":["شیراز","مرودشت","جهرم"], "خراسان رضوی":["مشهد","نیشابور","سبزوار"], "گیلان":["رشت","انزلی","لاهیجان"], "مازندران":["ساری","آمل","بابل","بابلسر"] };
 
-  const handleMapPick = async (point: {lat:number;lon:number}) => {\n    setMapPoint(point); setMapPicked(true); setAddressLookup(true); setMapAddress("در حال دریافت نشانی از نقشه...");\n    try {\n      const response=await fetch(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${point.lat}&lon=${point.lon}&accept-language=fa`);\n      if(!response.ok) throw new Error("reverse geocode failed");\n      const data=await response.json(); const a=data.address??{};\n      const province=a.state??a.province??"تهران"; const city=a.city??a.town??a.county??a.village??province;\n      const road=[a.road,a.neighbourhood,a.suburb,a.house_number?`پلاک ${a.house_number}`:""].filter(Boolean).join("، ");\n      setForm((current)=>({...current,province,city:city,detail:road||data.display_name||current.detail,postal:a.postcode??current.postal}));\n      setMapAddress(data.display_name??"موقعیت انتخاب شد");\n    } catch { setMapAddress("موقعیت روی نقشه انتخاب شد؛ نشانی را در صورت نیاز تکمیل کنید."); }\n    finally { setAddressLookup(false); }\n  };\n\n  const addAddress = (event: React.FormEvent<HTMLFormElement>) => {
+  const handleMapPick = async (point: {lat:number;lon:number}) => {
+    setMapPoint(point); setMapPicked(true); setAddressLookup(true); setMapAddress("در حال دریافت نشانی از نقشه...");
+    try {
+      const response=await fetch(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${point.lat}&lon=${point.lon}&accept-language=fa`);
+      if(!response.ok) throw new Error("reverse geocode failed");
+      const data=await response.json(); const a=data.address??{};
+      const province=a.state??a.province??"تهران"; const city=a.city??a.town??a.county??a.village??province;
+      const road=[a.road,a.neighbourhood,a.suburb,a.house_number?`پلاک ${a.house_number}`:""].filter(Boolean).join("، ");
+      setForm((current)=>({...current,province,city:city,detail:road||data.display_name||current.detail,postal:a.postcode??current.postal}));
+      setMapAddress(data.display_name??"موقعیت انتخاب شد");
+    } catch { setMapAddress("موقعیت روی نقشه انتخاب شد؛ نشانی را در صورت نیاز تکمیل کنید."); }
+    finally { setAddressLookup(false); }
+  };
+
+  const addAddress = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     setSaving(true);
     window.setTimeout(() => {
