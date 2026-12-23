@@ -154,7 +154,8 @@ export default function CartPage() {
           <div dir="rtl" className="flex min-h-[300px] flex-col items-center justify-center rounded-[24px] bg-[#F5F6F9] text-center"><ShoppingBag size={36} className="text-[#AAB4BD]"/><h2 className="mt-4 text-[17px] font-bold">سبد خرید شما خالی است</h2><p className="mt-2 text-[12px] text-[#89939D]">برای شروع، محصولات مورد علاقه‌تان را انتخاب کنید.</p><Link href="/shop" className="mt-5 rounded-full bg-[#1684C4] px-6 py-3 text-[11px] font-semibold text-white">مشاهده محصولات</Link></div>
         )}
       </div>
-      <style>{`@keyframes cartFadeUp { from { opacity: 0; transform: translate3d(0, 14px, 0); } to { opacity: 1; transform: translate3d(0, 0, 0); } } .cart-enter { animation: cartFadeUp .58s cubic-bezier(.2,.75,.25,1) both; } @media (prefers-reduced-motion: reduce) { .cart-enter { animation: none; } }`}</style>\n      <SiteFooter />
+      <style>{`@keyframes cartFadeUp { from { opacity: 0; transform: translate3d(0, 14px, 0); } to { opacity: 1; transform: translate3d(0, 0, 0); } } .cart-enter { animation: cartFadeUp .58s cubic-bezier(.2,.75,.25,1) both; } @media (prefers-reduced-motion: reduce) { .cart-enter { animation: none; } }`}</style>
+      <SiteFooter />
     </main>
   );
 }
