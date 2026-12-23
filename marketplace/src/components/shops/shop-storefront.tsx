@@ -3,7 +3,7 @@
 import { useMemo, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowLeft, MessageCircle, ShieldCheck, Star, Store, Truck, ThumbsUp, ThumbsDown, Share2 } from "lucide-react";
+import { ArrowLeft, MessageCircle, ShieldCheck, Star, Store, Truck, ThumbsUp, ThumbsDown, Share2, Copy, Check } from "lucide-react";
 import { SiteHeader } from "@/components/layout/header/site-header";
 import { SiteFooter } from "@/components/layout/footer/site-footer";
 import { ProductCard, products } from "@/components/home/amazing-products";
@@ -22,6 +22,7 @@ export function ShopStorefront({ slug }: { slug: string }) {
   const shop = shopDirectory.find((item) => String(item.id) === slug);
   const [favoriteIds, setFavoriteIds] = useState<string[]>([]);
   const [activeTab, setActiveTab] = useState<"showcase" | "products">("showcase");
+  const [shareCopied, setShareCopied] = useState(false);
   const shopProducts = useMemo(() => {
     const ids: Record<number, string[]> = {
       1: ["tv", "laptop", "ps5", "adapter"],
@@ -78,7 +79,7 @@ export function ShopStorefront({ slug }: { slug: string }) {
             <button type="button" onClick={()=>setActiveTab("showcase")} aria-pressed={activeTab==="showcase"} className={`rounded-full px-4 py-2 transition-colors ${activeTab==="showcase"?"bg-white font-semibold text-[#1684C4] shadow-sm":"text-[#687681] hover:bg-white hover:text-[#1684C4]"}`}>ویترین</button>
             <button type="button" onClick={()=>setActiveTab("products")} aria-pressed={activeTab==="products"} className={`rounded-full px-4 py-2 transition-colors ${activeTab==="products"?"bg-white font-semibold text-[#1684C4] shadow-sm":"text-[#687681] hover:bg-white hover:text-[#1684C4]"}`}>محصولات</button>
           </nav>
-          <button type="button" aria-label="اشتراک‌گذاری فروشگاه" onClick={()=>{if(typeof navigator!=="undefined"&&navigator.share) void navigator.share({title:shop.name,url:window.location.href}).catch(()=>{});}} className="flex h-8 w-8 items-center justify-center rounded-full bg-[#F4F6F8] text-[#89949E] transition-colors hover:text-[#1684C4]"><Share2 size={15}/></button>
+          <button type="button" aria-label="اشتراک‌گذاری فروشگاه" onClick={async()=>{const url=window.location.href;if(typeof navigator!=="undefined"&&navigator.share){try{await navigator.share({title:shop.name,url});}catch{return;}}else if(navigator.clipboard){try{await navigator.clipboard.writeText(url);setShareCopied(true);window.setTimeout(()=>setShareCopied(false),1800);}catch{}}}} className="flex h-8 w-8 items-center justify-center rounded-full bg-[#F4F6F8] text-[#89949E] transition-colors hover:bg-[#EAF4FA] hover:text-[#1684C4]" title="اشتراک‌گذاری فروشگاه">{shareCopied?<Check size={15}/>:<Share2 size={15}/>}</button>
         </div>
         {activeTab === "showcase" && <section id="shop-reviews" className="scroll-mt-28 rounded-[22px] bg-[#F4F6FA] p-4 sm:p-5 lg:p-6" dir="rtl">
           <div className="mb-5 text-right">
@@ -124,8 +125,8 @@ export function ShopStorefront({ slug }: { slug: string }) {
             <div><h2 className="text-[20px] font-bold text-[#202833]" style={{fontFamily:'"KalamehFaNum",sans-serif'}}>پرفروش‌ترین محصولات فروشگاه</h2><p className="mt-1 text-[11px] text-[#89949E]">انتخابی از محصولات محبوب و پرفروش {shop.name}</p></div>
             <span className="text-[11px] text-[#89949E]">{shopProducts.length.toLocaleString("fa-IR")} محصول</span>
           </div>
-          <div className="grid w-full min-w-0 grid-cols-1 items-stretch gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3 xl:grid-cols-3">
-            {shopProducts.map((product) => <div key={product.id} className="min-w-0 w-full"><ProductCard archiveCard product={product} isFavorite={favoriteIds.includes(product.id)} onToggleFavorite={()=>setFavoriteIds((current)=>current.includes(product.id)?current.filter((id)=>id!==product.id):[...current,product.id])} onQuickView={()=>{}} /></div>)}
+          <div className="flex w-full min-w-0 flex-col items-stretch gap-4 sm:flex-row sm:flex-wrap sm:justify-start sm:gap-6">
+            {shopProducts.map((product) => <div key={product.id} className="w-full min-w-0 sm:w-[304px] sm:min-w-[304px]"><ProductCard archiveCard product={product} isFavorite={favoriteIds.includes(product.id)} onToggleFavorite={()=>setFavoriteIds((current)=>current.includes(product.id)?current.filter((id)=>id!==product.id):[...current,product.id])} onQuickView={()=>{window.location.href=product.href;}} /></div>)}
           </div>
         </section> : <section id="shop-products" className="scroll-mt-28 pt-2"><CategoryArchive slug="shop" embedded productIds={shopProducts.map((product)=>product.id)} /></section>}
 
