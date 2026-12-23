@@ -78,7 +78,7 @@ export default function CartPage() {
         {items.length ? (
           <div dir="rtl" className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_312px]">
             <section dir="rtl" className="min-w-0 space-y-7 text-right">
-              <div dir="rtl" className="flex justify-start cart-enter" style={{ animationDelay: "80ms" }}>
+              <div dir="rtl" className="flex justify-end cart-enter" style={{ animationDelay: "80ms" }}>
                 <button type="button" onClick={() => runLoadingAction("clear", () => setItems([]), 450)} disabled={!items.length || Boolean(pendingAction)} className="inline-flex items-center gap-2 text-[11px] text-[#89939D] transition hover:text-red-500 disabled:opacity-40">
                   {pendingAction === "clear" ? <LoaderCircle size={14} className="animate-spin"/> : <Trash2 size={14}/>} حذف کل سبد خرید
                 </button>
@@ -112,14 +112,14 @@ export default function CartPage() {
                               </span>
                             </div>
                             <div className="mt-2 flex flex-wrap items-center justify-between gap-3 border-t border-[#E5EAF0] pt-2">
+                              <div dir="rtl" className="text-right">
+                                <p dir="rtl" className="text-right text-[9px] text-[#A3AAB1] line-through">{toman(item.oldPrice * item.quantity)}</p>
+                                <p dir="rtl" className="mt-0.5 text-right text-[14px] font-bold">{toman(item.price * item.quantity)}</p>
+                              </div>
                               <div className="flex h-9 items-center rounded-full bg-white px-1">
                                 <button type="button" aria-label="افزایش تعداد" disabled={Boolean(pendingAction)} onClick={() => runLoadingAction(`qty-${item.id}`, () => updateItem(item.id,{quantity:item.quantity+1}))} className="flex h-8 w-8 items-center justify-center text-[#64717D] transition hover:text-[#1684C4]">{pendingAction === `qty-${item.id}` ? <LoaderCircle size={14} className="animate-spin"/> : <Plus size={14}/>}</button>
                                 <span className="min-w-[24px] text-center text-[11px] font-semibold">{money(item.quantity)}</span>
                                 <button type="button" aria-label="کاهش تعداد" disabled={Boolean(pendingAction)} onClick={() => runLoadingAction(`qty-${item.id}`, () => item.quantity === 1 ? setItems((current) => current.filter((p) => p.id !== item.id)) : updateItem(item.id,{quantity:item.quantity-1}))} className="flex h-8 w-8 items-center justify-center text-[#64717D] transition hover:text-[#1684C4]">{pendingAction === `qty-${item.id}` ? <LoaderCircle size={13} className="animate-spin"/> : item.quantity === 1 ? <Trash2 size={13}/> : <Minus size={14}/>}</button>
-                              </div>
-                              <div dir="rtl" className="text-right">
-                                <p dir="rtl" className="text-right text-[9px] text-[#A3AAB1] line-through">{toman(item.oldPrice * item.quantity)}</p>
-                                <p dir="rtl" className="mt-0.5 text-right text-[14px] font-bold">{toman(item.price * item.quantity)}</p>
                               </div>
                             </div>
                           </div>
