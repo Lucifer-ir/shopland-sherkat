@@ -13,6 +13,7 @@ import {
   Minus,
   Plus,
   Search,
+  Share2,
   ShoppingCart,
   Trash2,
   X,
@@ -267,6 +268,7 @@ export function ProductCard({
   const [showOptions, setShowOptions] = useState(false);
   const [expandedQuantity, setExpandedQuantity] = useState(false);
   const [selectedOption, setSelectedOption] = useState<ProductOption | null>(null);
+  const [shareCopied, setShareCopied] = useState(false);
   const collapseTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const isLimited = product.maxQuantity === 1;
   const hasOptions = Boolean(product.options?.length);
@@ -383,6 +385,26 @@ export function ProductCard({
             className="flex h-7 w-7 items-center justify-center rounded-full bg-white/90 text-[#7E8790] shadow-sm backdrop-blur transition hover:scale-110 hover:text-[#398BC5]"
           >
             <Search size={14} />
+          </button>
+          <button
+            type="button"
+            onClick={async () => {
+              const url = new URL(product.href, window.location.origin).toString();
+              if (navigator.share) {
+                try { await navigator.share({ title: product.title, url }); } catch { return; }
+              } else if (navigator.clipboard) {
+                try {
+                  await navigator.clipboard.writeText(url);
+                  setShareCopied(true);
+                  window.setTimeout(() => setShareCopied(false), 1800);
+                } catch { /* clipboard permission unavailable */ }
+              }
+            }}
+            aria-label="اشتراک‌گذاری محصول"
+            title={shareCopied ? "لینک کپی شد" : "اشتراک‌گذاری محصول"}
+            className="flex h-7 w-7 items-center justify-center rounded-full bg-white/90 text-[#7E8790] shadow-sm backdrop-blur transition hover:scale-110 hover:text-[#398BC5]"
+          >
+            {shareCopied ? <Check size={14} /> : <Share2 size={14} />}
           </button>
         </div>
 
