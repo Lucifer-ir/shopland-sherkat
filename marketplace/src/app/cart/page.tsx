@@ -77,7 +77,12 @@ export default function CartPage() {
 
         {items.length ? (
           <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_312px]">
-            <section className="min-w-0 space-y-7">\n              <div className="flex justify-start cart-enter" style={{ animationDelay: "80ms" }}>{clearBtn}</div>
+            <section className="min-w-0 space-y-7">
+              <div className="flex justify-start cart-enter" style={{ animationDelay: "80ms" }}>
+                <button type="button" onClick={() => runLoadingAction("clear", () => setItems([]), 450)} disabled={!items.length || Boolean(pendingAction)} className="inline-flex items-center gap-2 text-[11px] text-[#89939D] transition hover:text-red-500 disabled:opacity-40">
+                  {pendingAction === "clear" ? <LoaderCircle size={14} className="animate-spin"/> : <Trash2 size={14}/>} حذف کل سبد خرید
+                </button>
+              </div>
               {stores.map((store) => {
                 const storeItems = items.filter((item) => item.store === store);
                 return (
