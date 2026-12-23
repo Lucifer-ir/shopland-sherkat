@@ -23,6 +23,7 @@ export function ShopStorefront({ slug }: { slug: string }) {
   const [favoriteIds, setFavoriteIds] = useState<string[]>([]);
   const [activeTab, setActiveTab] = useState<"showcase" | "products">("showcase");
   const [shareCopied, setShareCopied] = useState(false);
+  const [reviewVotes, setReviewVotes] = useState<Record<number, "up" | "down" | null>>({});
   const shopProducts = useMemo(() => {
     const ids: Record<number, string[]> = {
       1: ["tv", "laptop", "ps5", "adapter"],
@@ -113,8 +114,8 @@ export function ShopStorefront({ slug }: { slug: string }) {
               <p className="mt-3 text-right text-[10px] font-normal leading-[1.8] text-[#687681] sm:text-[11px]" style={{fontFamily:'"DanaFaNum",sans-serif'}}>{review.body}</p>
               <div className="mt-3 flex items-center justify-start gap-3 text-[10px] text-[#89949E]" style={{fontFamily:'"DanaFaNum",sans-serif'}}>
                 <span>آیا این نظر برایتان مفید بود؟</span>
-                <button type="button" aria-label="نظر مفید بود" className="flex h-6 w-6 items-center justify-center rounded-full bg-[#F7F9FB] transition-colors hover:bg-[#EAF4FA] hover:text-[#1684C4]"><ThumbsUp size={12}/></button>
-                <button type="button" aria-label="نظر مفید نبود" className="flex h-6 w-6 items-center justify-center rounded-full bg-[#F7F9FB] transition-colors hover:bg-[#EAF4FA] hover:text-[#1684C4]"><ThumbsDown size={12}/></button>
+                <button type="button" aria-label="نظر مفید بود" aria-pressed={reviewVotes[index] === "up"} onClick={()=>setReviewVotes((current)=>({...current,[index]:current[index] === "up" ? null : "up"}))} className={`flex h-6 w-6 items-center justify-center rounded-full transition-colors ${reviewVotes[index] === "up" ? "bg-[#1684C4] text-white" : "bg-[#F7F9FB] hover:bg-[#EAF4FA] hover:text-[#1684C4]"}`}><ThumbsUp size={12}/></button>
+                <button type="button" aria-label="نظر مفید نبود" aria-pressed={reviewVotes[index] === "down"} onClick={()=>setReviewVotes((current)=>({...current,[index]:current[index] === "down" ? null : "down"}))} className={`flex h-6 w-6 items-center justify-center rounded-full transition-colors ${reviewVotes[index] === "down" ? "bg-[#1684C4] text-white" : "bg-[#F7F9FB] hover:bg-[#EAF4FA] hover:text-[#1684C4]"}`}><ThumbsDown size={12}/></button>
               </div>
             </article>)}
           </div>
