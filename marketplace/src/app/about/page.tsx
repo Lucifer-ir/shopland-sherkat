@@ -2,12 +2,9 @@ import Link from "next/link";
 import { ArrowLeft, ArrowUpLeft, PackageCheck, ShoppingBag, Store } from "lucide-react";
 import { SiteHeader } from "@/components/layout/header/site-header";
 import { SiteFooter } from "@/components/layout/footer/site-footer";
+import { AboutStats } from "@/components/about/about-stats";
 
-const stats = [
-  { value: "+۹۰۰", label: "فروشگاه مورد اعتماد", icon: Store },
-  { value: "+۵۰۰۰", label: "کالای اورجینال", icon: ShoppingBag },
-  { value: "+۵۰٬۰۰۰", label: "سفارش ثبت‌شده", icon: PackageCheck },
-];
+
 
 export default function AboutPage() {
   return (
@@ -29,19 +26,14 @@ export default function AboutPage() {
           <Link href="/shops" className="mt-5 inline-flex h-10 items-center gap-2 rounded-full bg-[#1684C4] px-6 text-[11px] font-semibold text-white shadow-[0_5px_14px_rgba(22,132,196,.16)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#0877B8]">
             مشاهده فروشگاه‌ها <ArrowLeft size={14}/>
           </Link>
-          <div className="about-stats absolute -bottom-6 left-1/2 z-[2] grid w-[min(100%-32px,440px)] -translate-x-1/2 grid-cols-3 gap-3 rounded-t-[48px] rounded-b-[28px] bg-white px-4 pb-4 pt-5 sm:w-[440px] sm:gap-5 sm:px-6">
-            {stats.map(({value,label,icon:Icon})=>(
-              <div key={label} className="flex flex-col items-center justify-center gap-1.5">
-                <strong className="text-[14px] font-bold text-[#202833] sm:text-[16px]">{value}</strong>
-                <span className="text-center text-[9px] leading-5 text-[#9299A1] sm:text-[10px]">{label}</span>
-              </div>
+          <AboutStats />    </div>
             ))}
           </div>
         </section>
 
         <section className="mt-14 grid items-center gap-8 sm:mt-16 lg:grid-cols-2 lg:gap-12">
-          <div className="about-photo order-2 aspect-[1.45] overflow-hidden rounded-[22px] bg-[#E8EDF1] shadow-sm lg:order-1" role="img" aria-label="تیم فروشگاه در حال آماده‌سازی و ارسال سفارش‌ها" />
-          <div className="order-1 text-right lg:order-2">
+          <div className="about-photo order-2 aspect-[1.45] overflow-hidden rounded-[22px] bg-[#E8EDF1] shadow-sm lg:order-2" role="img" aria-label="تیم فروشگاه در حال آماده‌سازی و ارسال سفارش‌ها" />
+          <div className="order-1 text-right lg:order-1">
             <span className="text-[11px] font-semibold text-[#1684C4]">داستان ما</span>
             <h2 className="mt-3 text-[20px] font-bold leading-[1.6] sm:text-[22px]" style={{fontFamily:'"KalamehFaNum",sans-serif'}}>داستان ما از یک ایده شروع شد</h2>
             <p className="mt-4 text-[12px] leading-[2.1] text-[#858D95] sm:text-[13px]">
@@ -76,6 +68,13 @@ export default function AboutPage() {
       <SiteFooter />
       <style>{`
         .about-intro { isolation: isolate; }
+        .about-stat-item { opacity: 0; transform: translateY(10px); animation: aboutStatEnter .65s cubic-bezier(.2,.75,.25,1) forwards; }
+        @keyframes aboutStatEnter { to { opacity: 1; transform: translateY(0); } }
+        .about-intro h1, .about-intro p, .about-intro a { animation: aboutFadeUp .7s cubic-bezier(.2,.75,.25,1) both; }
+        .about-intro p { animation-delay: .08s; }
+        .about-intro a { animation-delay: .16s; }
+        @keyframes aboutFadeUp { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+        .about-photo, .about-intro, section > article { transition: opacity .45s ease, transform .45s ease; }
         .about-stats { isolation: isolate; border-radius: 48px 48px 32px 32px; overflow: hidden; }
         .about-stats::before, .about-stats::after { content: none; }
         .about-photo {
