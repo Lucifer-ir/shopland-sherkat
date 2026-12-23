@@ -29,7 +29,7 @@ export default function AboutPage() {
           <AboutStats />
         </section>
 
-        <section className="mt-14 grid items-center gap-8 sm:mt-16 lg:grid-cols-2 lg:gap-12">
+        <section className="about-story mt-14 grid items-center gap-6 sm:mt-16 sm:gap-8 lg:grid-cols-2 lg:gap-12">
           <div className="about-photo order-2 aspect-[1.45] overflow-hidden rounded-[22px] bg-[#E8EDF1] shadow-sm lg:order-2" role="img" aria-label="تیم فروشگاه در حال آماده‌سازی و ارسال سفارش‌ها" />
           <div className="order-1 text-right lg:order-1">
             <span className="text-[11px] font-semibold text-[#1684C4]">داستان ما</span>
@@ -43,17 +43,17 @@ export default function AboutPage() {
           </div>
         </section>
 
-        <section className="mt-14 sm:mt-16">
+        <section className="about-mission mt-12 sm:mt-16">
           <h2 className="text-right text-[19px] font-bold sm:text-[21px]" style={{fontFamily:'"KalamehFaNum",sans-serif'}}>ماموریت و چشم‌انداز</h2>
           <div className="mt-6 grid gap-8 sm:grid-cols-2 sm:gap-10">
-            <article className="grid items-center gap-4 sm:grid-cols-[minmax(0,1fr)_194px] sm:gap-5">
+            <article className="about-mission-card order-2 grid items-center gap-3 sm:order-1 sm:grid-cols-[minmax(0,1fr)_194px] sm:gap-5">
               <div className="order-2 aspect-[1.45] overflow-hidden rounded-[18px] bg-[#E8EDF1] sm:order-2 sm:aspect-[1.05]" role="img" aria-label="فروشنده در حال مدیریت فروشگاه آنلاین"/>
               <div className="order-1 text-right">
                 <h3 className="text-[15px] font-bold">ماموریت ما</h3>
                 <p className="mt-3 text-[11px] leading-[2.1] text-[#858D95]">ایجاد تجربه‌ای آسان، شفاف و مطمئن برای خرید و فروش آنلاین و فراهم کردن بستری مناسب برای ارتباط میان مشتریان و فروشندگان.</p>
               </div>
             </article>
-            <article className="grid items-center gap-4 sm:grid-cols-[minmax(0,1fr)_194px] sm:gap-5">
+            <article className="about-vision-card order-1 grid items-center gap-3 sm:order-2 sm:grid-cols-[minmax(0,1fr)_194px] sm:gap-5">
               <div className="order-2 aspect-[1.45] overflow-hidden rounded-[18px] bg-[#E8EDF1] sm:order-2 sm:aspect-[1.05]" role="img" aria-label="مشتری در حال خرید اینترنتی در خانه"/>
               <div className="order-1 text-right">
                 <h3 className="text-[15px] font-bold">چشم‌انداز ما</h3>
@@ -66,6 +66,10 @@ export default function AboutPage() {
       <SiteFooter />
       <style>{`
         .about-intro { isolation: isolate; }
+        .about-story, .about-mission { animation: aboutSectionEnter .8s cubic-bezier(.2,.75,.25,1) both; }
+        .about-story { animation-delay: .12s; }
+        .about-mission { animation-delay: .2s; }
+        @keyframes aboutSectionEnter { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
         .about-stat-item { opacity: 0; transform: translateY(10px); animation: aboutStatEnter .65s cubic-bezier(.2,.75,.25,1) forwards; }
         @keyframes aboutStatEnter { to { opacity: 1; transform: translateY(0); } }
         .about-intro h1, .about-intro p, .about-intro a { animation: aboutFadeUp .7s cubic-bezier(.2,.75,.25,1) both; }
@@ -90,6 +94,19 @@ export default function AboutPage() {
         }
         @media (max-width: 639px) {
           .about-intro { min-height: 310px; padding-top: 40px; padding-bottom: 132px; }
+          .about-story { margin-top: 52px; gap: 18px; }
+          .about-story .about-photo { width: 100%; aspect-ratio: 1.48; border-radius: 18px; }
+          .about-story > div:not(.about-photo) { text-align: right; }
+          .about-story h2 { margin-top: 8px; font-size: 19px; }
+          .about-story p { margin-top: 10px; font-size: 11px; line-height: 2; }
+          .about-story > div:not(.about-photo) > div { margin-top: 14px; padding: 14px 16px; font-size: 10px; line-height: 2; }
+          .about-mission { margin-top: 38px; }
+          .about-mission > h2 { font-size: 18px; }
+          .about-mission > div { margin-top: 18px; gap: 26px; }
+          .about-mission-card, .about-vision-card { gap: 10px; }
+          .about-mission-card > div[role="img"], .about-vision-card > div[role="img"] { width: 100%; aspect-ratio: 1.48; border-radius: 18px; }
+          .about-mission-card h3, .about-vision-card h3 { font-size: 14px; }
+          .about-mission-card p, .about-vision-card p { margin-top: 8px; font-size: 10px; line-height: 2; }
           .about-stats { width: calc(100% - 32px); border-radius: 36px 36px 24px 24px; }
           .about-stats { border-radius: 36px 36px 22px 22px; }
         }
