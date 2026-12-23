@@ -36,10 +36,13 @@ const toman = (value: number) => `${money(value)} تومان`;
 export default function CartPage() {
   const [items, setItems] = useState(initialProducts);
   const [coupon, setCoupon] = useState("");
-  const [couponApplied, setCouponApplied] = useState(false);\n  const [pendingAction, setPendingAction] = useState<string | null>(null);\n  const [checkoutNotice, setCheckoutNotice] = useState(false);
+  const [couponApplied, setCouponApplied] = useState(false);
+  const [pendingAction, setPendingAction] = useState<string | null>(null);
+  const [checkoutNotice, setCheckoutNotice] = useState(false);
   const subtotal = useMemo(() => items.reduce((sum, item) => sum + item.price * item.quantity, 0), [items]);
   const discount = useMemo(() => items.reduce((sum, item) => sum + Math.max(0, item.oldPrice - item.price) * item.quantity, 0), [items]);
-  const tax = Math.round(subtotal * 0.1);\n  const total = subtotal + tax;
+  const tax = Math.round(subtotal * 0.1);
+  const total = subtotal + tax;
   const stores = [...new Set(items.map((item) => item.store))];
 
   const updateItem = (id: number, patch: Partial<CartProduct>) =>
@@ -119,7 +122,8 @@ export default function CartPage() {
               <div className="space-y-4 text-[12px]">
                 <div className="flex items-center justify-between gap-2"><span className="text-[#75808A]">قیمت محصولات</span><strong>{toman(subtotal)}</strong></div>
                 <div className="flex items-center justify-between gap-2"><span className="text-[#75808A]">هزینه ارسال</span><strong>محاسبه در مرحله بعد</strong></div>
-                <div className="flex items-center justify-between gap-2 text-[#D34B4B]"><span>تخفیف محصولات</span><strong>{toman(discount)}</strong></div>\n                <div className="flex items-center justify-between gap-2"><span className="text-[#75808A]">مالیات بر ارزش افزوده (۱۰٪)</span><strong>{toman(tax)}</strong></div>
+                <div className="flex items-center justify-between gap-2 text-[#D34B4B]"><span>تخفیف محصولات</span><strong>{toman(discount)}</strong></div>
+                <div className="flex items-center justify-between gap-2"><span className="text-[#75808A]">مالیات بر ارزش افزوده (۱۰٪)</span><strong>{toman(tax)}</strong></div>
                 <div className="border-t border-[#E2E8ED] pt-4"><div className="flex items-center justify-between gap-2 text-[14px] font-bold"><span>جمع کل</span><span>{toman(total)}</span></div></div>
               </div>
               <form onSubmit={(e) => {e.preventDefault(); runLoadingAction("coupon", () => setCouponApplied(Boolean(coupon.trim())));}} className="mt-5 flex gap-2">
@@ -127,7 +131,8 @@ export default function CartPage() {
                 <button disabled={Boolean(pendingAction) || !coupon.trim()} className="flex h-10 min-w-[58px] items-center justify-center rounded-full bg-white px-4 text-[10px] font-semibold text-[#1684C4] transition hover:bg-[#EAF5FB] disabled:opacity-60">{pendingAction === "coupon" ? <LoaderCircle size={14} className="animate-spin"/> : "اعمال"}</button>
               </form>
               {couponApplied && <p className="mt-2 text-[10px] text-[#1684C4]">کد واردشده ثبت آزمایشی شد؛ اتصال تخفیف به سرویس فروشگاه نیاز دارد.</p>}
-              <button type="button" disabled={Boolean(pendingAction)} onClick={() => runLoadingAction("checkout", () => setCheckoutNotice(true), 800)} className="mt-4 flex h-11 w-full items-center justify-center gap-2 rounded-full bg-[#1684C4] text-[12px] font-semibold text-white shadow-[0_5px_14px_rgba(22,132,196,.16)] transition hover:-translate-y-0.5 hover:bg-[#0877B8] disabled:cursor-wait disabled:opacity-80">{pendingAction === "checkout" ? <><LoaderCircle size={16} className="animate-spin"/> در حال آماده‌سازی...</> : "ادامه فرایند خرید"}</button>\n              {checkoutNotice && <p className="mt-2 text-center text-[10px] text-[#87919B]">اتصال به درگاه و ثبت سفارش پس از اتصال بک‌اند فعال می‌شود.</p>}
+              <button type="button" disabled={Boolean(pendingAction)} onClick={() => runLoadingAction("checkout", () => setCheckoutNotice(true), 800)} className="mt-4 flex h-11 w-full items-center justify-center gap-2 rounded-full bg-[#1684C4] text-[12px] font-semibold text-white shadow-[0_5px_14px_rgba(22,132,196,.16)] transition hover:-translate-y-0.5 hover:bg-[#0877B8] disabled:cursor-wait disabled:opacity-80">{pendingAction === "checkout" ? <><LoaderCircle size={16} className="animate-spin"/> در حال آماده‌سازی...</> : "ادامه فرایند خرید"}</button>
+              {checkoutNotice && <p className="mt-2 text-center text-[10px] text-[#87919B]">اتصال به درگاه و ثبت سفارش پس از اتصال بک‌اند فعال می‌شود.</p>}
               <div className="mt-4 space-y-2 border-t border-[#E2E8ED] pt-4 text-[10px] text-[#87919B]"><p className="flex items-center gap-2"><ShieldCheck size={14}/> خرید امن از فروشگاه‌های معتبر</p><p className="flex items-center gap-2"><Truck size={14}/> زمان ارسال در مرحله بعد مشخص می‌شود</p></div>
             </aside>
           </div>
