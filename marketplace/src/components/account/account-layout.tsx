@@ -16,6 +16,7 @@ const items=[
 ];
 
 export function AccountLayout({active,title,description,children}:{active:string;title:string;description?:string;children:ReactNode}){
+ const [mobileMenuOpen,setMobileMenuOpen]=useState(false);
  return <main dir="rtl" className="min-h-screen bg-white text-[#252D35]">
   <SiteHeader/>
   <div className="relative mx-auto mt-3 flex w-[calc(100%-24px)] items-center gap-3 rounded-[18px] bg-[#F5F6F9] p-3 lg:hidden">
