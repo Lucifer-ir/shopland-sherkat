@@ -35,7 +35,8 @@ const menu = [
 ];
 
 export default function AccountDashboardPage(){
-  const [activePage,setActivePage]=useState("داشبورد");\n  const [mobileMenuOpen,setMobileMenuOpen]=useState(false);
+  const [activePage,setActivePage]=useState("داشبورد");
+  const [mobileMenuOpen,setMobileMenuOpen]=useState(false);
   return <main dir="rtl" className="account-page min-h-screen bg-white text-[#252D35]">
     <SiteHeader/>
     <div className="mx-auto grid w-full max-w-[1440px] gap-3 px-3 py-4 sm:px-5 lg:grid-cols-[250px_minmax(0,1fr)] lg:gap-5 lg:px-7 lg:py-6">
