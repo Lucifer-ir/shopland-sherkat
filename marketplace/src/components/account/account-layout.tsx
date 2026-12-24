@@ -1,7 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";\nimport type { ReactNode } from "react";
+import { useState } from "react";
+import type { ReactNode } from "react";
 import { Bell, ChevronLeft, ClipboardList, Heart, House, LogOut, MapPin, ShoppingBag, UserRound, Menu } from "lucide-react";
 import { SiteHeader } from "@/components/layout/header/site-header";
 import { SiteFooter } from "@/components/layout/footer/site-footer";
